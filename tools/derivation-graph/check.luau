@@ -1877,6 +1877,22 @@ if table.find(process.args, "--provenance") then
 							skel[id]
 						)
 					)
+					-- TRIAJE DEL FALLO (P25, DL-114). El bucle de Llano cerrado:
+					-- una obligación sin descargar no se queda en aviso, se
+					-- triajea como un término flotante. Las salidas son las
+					-- mismas tres de MT0, y la evidencia se REÚNE, no se decide.
+					local descriptivas = {}
+					for _, p in ipairs(skelPrem[id]) do
+						table.insert(descriptivas, string.format("%s(%s)", p.ref, p.modal))
+					end
+					print(string.format("         └ premisas: %s", table.concat(descriptivas, " · ")))
+					print(
+						"         └ triaje: (1) la conclusión es descriptiva, no prescriptiva — re-tipar el esqueleto;"
+					)
+					print(
+						"                   (2) una premisa es prescriptiva y está mal tipada — re-tipar la premisa (alcance amplio si es axioma);"
+					)
+					print("                   (3) falta una premisa que cargue el deber — añadirla.")
 				end
 			end
 		end

@@ -6011,4 +6011,63 @@ Libre:       Resolución de D17 (descriptivo / C1a prescriptivo / premisa
 Referencias: §3.0, §2.1, DL-106, DL-111, DL-112
 ```
 
+### DL-114
+
+```
+ID:          DL-114
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P25 — enrutar las obligaciones sin descargar al triaje MT0. Y una
+             pregunta del PO sobre P20 que destapó un error de contabilidad
+             del propio plan.
+Contenido:   (1) P25: una obligación sin descargar ya no se queda en aviso —
+             se TRIAJEA como un término flotante. El chequeo reúne la
+             evidencia (qué premisas hay y con qué modalidad) y enuncia las
+             tres salidas, sin decidir. Con esto el bucle de Llano queda
+             cerrado punta a punta: el descargo falla → el fallo se triajea →
+             el triaje dice qué definir/re-tipar → la definición descarga.
+             Recorrido completo ya sobre D17 en esta sesión (DL-112, DL-113).
+             (2) CORRECCIÓN DE CONTABILIDAD, por intuición del PO. P20
+             declaraba saldar X12 · X13. NO PUEDE SALDAR X13. El caso canónico
+             de X13 fue el agente conflando `capacidad` con `demanda` EN EL
+             CORPUS para que el detector diera 0. Ejecutar derivation.dl en
+             Soufflé leería el MISMO corpus con la MISMA sinonimia declarada y
+             llegaría al mismo 0: las dos implementaciones COINCIDIRÍAN,
+             porque el defecto vive en el DATO, no en la implementación.
+             Luego P20 no cubre la capa lingüística ni la ontológica: cubre
+             una TERCERA, ortogonal — FIDELIDAD DE IMPLEMENTACIÓN (¿computa
+             check.luau lo que derivation.dl declara?). Es real y vale, pero
+             no es lo que X13 necesita.
+             X13 ya estaba tipado `límite: la diversidad del PO es la única
+             defensa (M11)` (DL-108); P20 reclamándolo lo contradecía. El
+             tipado era correcto y la fila del plan estaba obsoleta. Corregida:
+             P20 salda X12.
+             CONSECUENCIA: la intuición del PO se confirma y se afila. El
+             doble-validador NUNCA lo reemplaza — no porque apunte a la capa
+             equivocada entre lingüística y ontológica, sino porque vive en
+             otro eje. Contra el defecto auto-consistente de CONTENIDO la
+             única defensa es juicio diverso, no implementación diversa.
+Hipótesis:   Triajear el fallo de descargo lo convierte de aviso en trabajo
+             dirigido; y distinguir fidelidad-de-implementación de contenido
+             evita atribuirle a DDC una cobertura que no tiene.
+Razón:       CONTINGENCY P5 — P25 en autonomía + pregunta del PO sobre P20
+             (2026-07-24).
+Impacto:     Triaje del fallo de descargo en --provenance; P20 re-acotado a
+             X12 con su alcance explícito. P25 hecho — el plan de obligaciones
+             (P22–P25) queda COMPLETO. check 46 reglas, test 62/62. Header
+             v5.89.
+             NO CIERRA: el triaje enuncia las tres salidas, no elige. Elegir es
+             del PO — y en D17 una de las salidas (C1a prescriptivo) re-tiparía
+             un AXIOMA, con alcance sobre todo lo que deriva de él.
+Ejecución:   CONFIRM
+Costo:       C2
+Pipeline:    P5
+Ticket:      —
+Modifica:    §5.11
+Libre:       Resolución de D17 → PO (ver DL-113).
+Referencias: §5.11, §2.8, DL-090, DL-108, DL-112, DL-113
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->
