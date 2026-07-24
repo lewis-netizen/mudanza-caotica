@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.93 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.94 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -459,14 +459,14 @@ Esto **no** vuelve el entailment "no binarizable" (corrección de metamodelado, 
 |---|---|---|---|---|
 | D8 | regla que impide iniciar la interacción | está prohibida | prohibitivo | universal |
 | ↑ [D23] | lo que no cuenta como acoplamiento | no puede ser restricción impuesta | prohibitivo | universal |
-| ↑ C1a | jugadores / sistemas | son el contenido; existen para provocar la interacción | descriptivo | universal |
+| ↑ C1a | jugadores / sistemas | son el contenido; los sistemas existen SOLO PARA provocar su interacción | prescriptivo | universal |
 | ↑ C3 | restricción | intrínseca se vive oportunidad, impuesta se vive cerradura | descriptivo | universal |
 | D14 | el juego ante el fallo | no castiga | prohibitivo | universal |
 | ↑ C3 | restricción | (ídem) | descriptivo | universal |
 | ↑ E3 | tratamiento de la derrota (A3) | `ausente` | electivo | universal |
 | D17 | el estado del juego | es legible para el jugador | obligatorio | universal |
 | ↑ C2′ | la decisión compartida | vive entre lo determinado y lo aleatorio | descriptivo | universal |
-| ↑ C1a | jugadores / sistemas | son el contenido; existen para provocar la interacción | descriptivo | universal |
+| ↑ C1a | jugadores / sistemas | son el contenido; los sistemas existen SOLO PARA provocar su interacción | prescriptivo | universal |
 
 **Descargo del piloto, corrido a mano.** Tres resultados, y los tres informativos:
 
@@ -1297,7 +1297,7 @@ Todos los contratos de Nivel 1 corren en dos momentos:
 | — | Formato de código uniforme | StyLua |
 | — | Convención de commits | commitlint (Lefthook commit-msg) |
 | §5.10 | PR `class:a` referencia un `DL-xxx` y toca `docs/` (trazabilidad, DL-041) | github-script en CI (labels + cuerpo/commits + archivos del PR) — solo CI, requiere contexto de PR |
-| §5.4/§5.5 | Grafo de derivación: integridad (`dangling`), procedencia (`orphan`, DL-032), frescura (`stale` — con diferimientos autorizados y acotados por fecha en `deferrals.txt`; vencido = violación), cobertura (`uncovered`: DL que modifica §3/§4 sin declarar derivación) altitud (`level_skip`: implementación sin fuente §3/§4/DL; `domain_mismatch`: Domain del DL incoherente con lo que Modifica; `impl_leak`: módulos de `src/` nombrados en §1–§3) determinación (`undeclared_free`: DL que modifica el master sin declarar `Libre:` — el juicio determinado-vs-libre es un acto explícito), código (`module_undeclared`: módulo en `src/` no declarado en §4) y gluing claim→§4 (`unglued_claim`: claim de §3.0 sin realización en §4.15; `glue_dangling`: claim de módulo inexistente) — DL-048/049/050/051/053/054/062. `uncovered` exime §3: §3.1–§3.9 no son normativas (derivado de DL-061) y §3.0 queda acotada por la zona Z4 — DL-062 | `lune run tools/derivation-graph/check.luau` (modelo: `tools/derivation-graph/derivation.dl`) |
+| §5.4/§5.5 | Grafo de derivación: integridad (`dangling`), procedencia (`orphan`, DL-032), frescura (`stale` — con diferimientos autorizados y acotados por fecha en `deferrals.txt`; vencido = violación), cobertura (`uncovered`: DL que modifica §3/§4 sin declarar derivación) altitud (`level_skip`: implementación sin fuente §3/§4/DL — **exentos los `QA-xxx`** (ratificado PO 2026-07-24, DL-122): §5.5 ya declara que QA «no es un dominio: son hitos transversales de integración, playtest y publicación», luego NO implementan un claim y exigirles fuente de diseño produciría una derivación falsa; `domain_mismatch`: Domain del DL incoherente con lo que Modifica; `impl_leak`: módulos de `src/` nombrados en §1–§3) determinación (`undeclared_free`: DL que modifica el master sin declarar `Libre:` — el juicio determinado-vs-libre es un acto explícito), código (`module_undeclared`: módulo en `src/` no declarado en §4) y gluing claim→§4 (`unglued_claim`: claim de §3.0 sin realización en §4.15; `glue_dangling`: claim de módulo inexistente) — DL-048/049/050/051/053/054/062. `uncovered` exime §3: §3.1–§3.9 no son normativas (derivado de DL-061) y §3.0 queda acotada por la zona Z4 — DL-062 | `lune run tools/derivation-graph/check.luau` (modelo: `tools/derivation-graph/derivation.dl`) |
 | — | Ningún artefacto pinnea versión del master (`AI_CONTEXT_MASTER vN.N` prohibido — se lee siempre vigente; entradas históricas del log exentas) — DL-050 | mismo runner (escaneo de `docs/`) |
 | — | Meta-frontera: un PR que toca rutas de enforcement (`tools/derivation-graph/`, `.github/workflows/`, `lefthook.yml`) lleva la etiqueta `enforcement-change` — evolucionar el sistema formal es explícito, nunca silencioso (DL-052) | github-script en CI — solo CI, requiere contexto de PR |
 | — | El validador demuestra su detección: cada regla enciende ante una violación mínima de su clase inyectada sobre copia del corpus real, más control en verde (DL-056) | `lune run tools/derivation-graph/test.luau` |

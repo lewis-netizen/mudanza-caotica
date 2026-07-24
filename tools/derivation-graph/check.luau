@@ -334,6 +334,11 @@ for _, e in ipairs(derives) do
 	end
 end
 local levelSkip = {}
+-- Exención `QA-`: §5.5 declara que QA «no es un dominio: son hitos
+-- transversales de integración, playtest y publicación» — no implementan un
+-- claim, luego exigirles fuente §3/§4 forzaría una derivación FALSA. Estuvo
+-- aquí SIN declarar hasta que Soufflé la destapó (DL-119); ratificada por el
+-- PO el 2026-07-24 (DL-122).
 for id, kind in pairs(nodes) do
 	if kind == "ticket" and hasSource[id] and not ticketHasDT[id] and not id:match("^QA%-") then
 		table.insert(levelSkip, id)
@@ -1917,7 +1922,12 @@ if table.find(process.args, "--provenance") then
 		end
 	end
 	local function bearsNorm(m)
-		return m == "prohibitivo" or m == "obligatorio" or m == "electivo"
+		-- `prescriptivo` cuenta (DL-122): un enunciado teleológico —«los sistemas
+		-- existen SOLO PARA provocar la interacción»— fija un fin que restringe
+		-- lo que puede ser un sistema. Es fuerza normativa en indicativo, y
+		-- leerlo como descripción fue el error que el PO corrigió: se clasificó
+		-- por GRAMÁTICA donde no había marcador, y por FUERZA donde sí lo había.
+		return m == "prohibitivo" or m == "obligatorio" or m == "electivo" or m == "prescriptivo"
 	end
 	local skelFlags, skelChecked = 0, 0
 	do

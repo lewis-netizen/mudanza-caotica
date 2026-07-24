@@ -147,11 +147,21 @@ local cases = {
 		-- no marcadores léxicos. D17 concluye `obligatorio` desde dos premisas
 		-- `descriptivo` — salto ser→deber que la deóntica léxica no ve porque
 		-- «es legible» no lleva marcador. Fija que el chequeo lo siga viendo.
-		name = "descargo: obligación sin premisa que cargue norma (D17)",
+		-- Regresión de DL-122: C1a es PRESCRIPTIVO (ratificado por el PO) y por
+		-- eso D17 descarga. Volver a leerlo como descripción —el error de
+		-- clasificar por gramática donde no hay marcador— debe reencender el
+		-- fallo de descargo.
+		name = "descargo: obligación desde premisas descriptivas (regresión C1a)",
 		mode = "--provenance",
 		expect = "⚠ DESCARGO D17",
 		expectPass = true,
-		apply = function() end,
+		apply = function()
+			replaceOnce(
+				MASTER,
+				"| ↑ C1a | jugadores / sistemas | son el contenido; los sistemas existen SOLO PARA provocar su interacción | prescriptivo | universal |\n\n**Descargo",
+				"| ↑ C1a | jugadores / sistemas | son el contenido; los sistemas existen SOLO PARA provocar su interacción | descriptivo | universal |\n\n**Descargo"
+			)
+		end,
 	},
 	{
 		name = "X9: bloqueo con premisas ya disponibles (regresión D18)",

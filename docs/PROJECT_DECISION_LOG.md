@@ -6505,4 +6505,71 @@ Libre:       Curva de degradación → playtest.
 Referencias: §2.3, §4.13, DL-027, DL-047, DL-120
 ```
 
+### DL-122
+
+```
+ID:          DL-122
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Resello:     cosmético
+Contexto:    Dos ratificaciones del PO sobre hallazgos abiertos: la exención
+             QA que Soufflé destapó (DL-119) y la modalidad de C1a, que el
+             chequeo de descargo señaló sin poder resolver (DL-113).
+Contenido:   (1) EXENCIÓN QA — DECLARADA (PO 2026-07-24). El dato que la
+             decide: afecta a UN solo ticket. QA-001/002/003 ya citan §3.x;
+             solo QA-004 (publicar) carece de fuente §3/§4/DL. Y su base ya
+             estaba escrita en §5.5: «QA-xxx no es un dominio: son hitos
+             transversales de integración, playtest y publicación». No
+             implementan un claim, luego exigirles fuente de diseño produciría
+             una DERIVACIÓN FALSA — habría que inventar un claim que
+             «publicar» realiza, metiendo una arista espuria en el grafo.
+             Lo que faltaba no era la exención: era su CITA a nivel de regla.
+             Declarada en §5.4/§5.5, en el código y en el .dl.
+             (2) C1a ES PRESCRIPTIVO (PO 2026-07-24). Con ello D17 DESCARGA:
+             0 obligaciones sin descargar. `bearsNorm` acepta ahora
+             `prescriptivo`.
+             DIAGNÓSTICO DEL ERROR, que el PO pidió: el agente aplicó DOS
+             CRITERIOS DISTINTOS en la misma tabla sin advertirlo. Para los
+             claims leyó la FUERZA (D8 dice «está prohibida» → prohibitivo);
+             para los axiomas, al no haber marcador, cayó de vuelta a la
+             GRAMÁTICA: «los jugadores SON el contenido» es cópula, luego
+             descriptivo. Pero «los sistemas existen SOLO PARA provocar su
+             interacción» es TELEOLÓGICO: fija un fin que restringe qué puede
+             ser un sistema. Es fuerza normativa en indicativo.
+             O sea: fuerza donde estaba marcada, gramática donde no — y donde
+             no había marcador es justo donde hacía falta el juicio.
+             CAUSA DE FONDO: no existía criterio para asignar modalidad. Se
+             leyó la frase y se eligió etiqueta. Es la clase que la auditoría
+             nombró (DL-115): celda a mano, computable en principio, escrita a
+             ojo. Es el argumento más fuerte a favor de P28 — con convención
+             marcada, la modalidad de C1a viviría EN EL AXIOMA, no en el
+             criterio del agente.
+             LO QUE SÍ FUNCIONÓ: el chequeo de descargo (P24) cazó el SÍNTOMA
+             —D17 concluía obligatorio desde premisas descriptivas— pero no
+             podía decir cuál de las tres salidas era la verdadera. La máquina
+             halló la inconsistencia; el PO resolvió la causa. Esa división es
+             exactamente el techo declarado en DL-110.
+Hipótesis:   Clasificar por gramática donde falta marcador es sistemáticamente
+             erróneo para enunciados teleológicos; marcar la modalidad en el
+             enunciado (P28) elimina el punto donde el criterio puede
+             bifurcarse sin que nadie lo note.
+Razón:       Ratificación del PO (2026-07-24).
+Impacto:     Exención QA declarada en §5.4/§5.5 + código + .dl; C1a
+             prescriptivo; `bearsNorm` acepta prescriptivo; D17 DESCARGA.
+             Mutación de regresión: revertir C1a a descriptivo reenciende el
+             fallo. check 47 reglas, test 65/65. Header v5.94.
+             NO CIERRA: solo C1a fue ratificado. C1b, C2′ y C3 siguen sin
+             modalidad declarada, y P28 (la convención) sigue pendiente — esto
+             resuelve una instancia, no la clase.
+Ejecución:   CONFIRM
+Costo:       C2
+Pipeline:    P5
+Ticket:      —
+Modifica:    §3.0, §5.4
+Libre:       Modalidad de C1b, C2′ y C3 → PO (P28).
+Referencias: §3.0, §5.4, §5.5, DL-110, DL-113, DL-115, DL-119
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->
