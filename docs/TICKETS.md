@@ -293,6 +293,7 @@ Implementado en PR #31. Estado real: IN_PROGRESS hasta merge. Ticket de alta ret
 ### GAM-001 — ObjectDefinitions: Datos de objetos small/medium/large
 
 ```
+DL-Ref:      DL-121 (Demand instanciado)
 Deriva de:   §2.3 (Entidad Object: ObjectDefinition) + §4.1 (Definitions)
 Domain:      TECH
 Estado:      IN_PROGRESS
@@ -306,8 +307,8 @@ Crear al menos un ObjectDefinition concreto por cada Size (`small`, `medium`, `l
 **Criterios de Aceptación**
 - [ ] Existe al menos un ObjectDefinition para cada Size: small, medium, large
 - [ ] Cada definición tiene `ObjectId` único (string), `Size` y `Properties`
-- [ ] `Properties` de medium incluye `carrySpeedMultiplier` (número entre 0 y 1)
-- [ ] `Properties` de large incluye `supportRange` (studs) y `supportTimeout` (segundos)
+- [ ] Cada definición declara `Demand` (cargadores que exige, ≤ 2 — §2.3, DL-047): 1 para small/medium, 2 para large. NO hay multiplicador por tamaño: la fricción es de pooling (D6, DL-120)
+- [ ] `Properties` de large incluye `supportRange` (studs). `supportTimeout` es residuo del modelo de caída derogado (DL-120): sin caída forzada no hay nada que temporizar
 - [ ] Ningún valor de Properties está hardcodeado en módulos de Sistema — todo viene de la definición
 - [ ] Los ObjectIds son strings identificadores, nunca nombres de objetos en Studio
 
@@ -394,7 +395,7 @@ Implementar `src/server/TruckManager.lua`. Zona de entrega detectada server-side
 
 ```
 Deriva de:   §3.3 (pooling, no penalización individual) + §4.4 (CarryManager) + DL-027 (WalkSpeed) [D6]
-DL-Ref:      DL-046, DL-047, DL-092, DL-101 (núcleo puro carryEfficiency)
+DL-Ref:      DL-046, DL-047, DL-092, DL-101, DL-121 (núcleo puro carryEfficiency)
 Domain:      TECH
 Estado:      TODO
 Semana:      2
@@ -405,10 +406,10 @@ Depende de:  GAM-003, GAM-001
 CarryManager aplica `CarryRules.carryEfficiency(demand, carriers)` como factor de `WalkSpeed`, server-side. **Reemplaza el modelo viejo de penalización individual por multiplicador (DL-047):** un objeto de demanda 1 (small/medium) va **normal con un cargador** — sin penalización. La fricción no vive en el medium sino en el **pooling** de los objetos de demanda > 1 (GAM-006).
 
 **Criterios de Aceptación**
-- [ ] `WalkSpeed` efectivo = previo guardado × `carryEfficiency(demand, carriers)`; restaurado al soltar/entregar (DL-027), nunca a constante
-- [ ] `demand` viene de `ObjectDefinition.Demand` (§2.3) — no hardcodeado
-- [ ] Un objeto de demanda 1 con un cargador da factor 1 (sin penalización — D6)
-- [ ] El factor nunca es 0 con ≥1 cargador: el líder siempre puede mover (D8)
+- [x] `WalkSpeed` efectivo = previo guardado × `carryEfficiency(demand, carriers)`; restaurado al soltar/entregar (DL-027), nunca a constante
+- [x] `demand` viene de `ObjectDefinition.Demand` (§2.3) — no hardcodeado
+- [x] Un objeto de demanda 1 con un cargador da factor 1 (sin penalización — D6)
+- [x] El factor nunca es 0 con ≥1 cargador: el líder siempre puede mover (D8)
 - [ ] No pisa otras modificaciones activas de velocidad (DL-027)
 ### GAM-006 — CarryManager: pooling líder/soporte para objetos large
 

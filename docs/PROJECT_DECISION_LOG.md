@@ -6451,4 +6451,58 @@ Libre:       Curva de degradación (0.5) → playtest.
 Referencias: §4.13, §3.0, DL-047, DL-092, DL-101
 ```
 
+### DL-121
+
+```
+ID:          DL-121
+Fecha:       2026-07-24
+Domain:      TECH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    GAM-005. Tras DL-120 la degradación se DECIDÍA y se NARRABA, pero
+             no se SENTÍA: nada aplicaba `carryEfficiency` a la velocidad.
+             Cargar un large solo era mecánicamente idéntico a cargarlo
+             acompañado.
+Contenido:   DOS DERIVAS declaración↔código halladas al implementarlo (clase
+             X5, que P7 había dado por saldada):
+             · `Demand` está en el contrato de §2.3 desde DL-047 y NO EXISTÍA
+               en ninguna de las tres definiciones. Añadida: 1 a small/medium
+               (un cargador la cubre → factor 1, sin penalización, D6), 2 a
+               large (su exceso sobre la capacidad individual ES lo que genera
+               el pooling, D6).
+             · CarryManager seguía leyendo `carrySpeedMultiplier` — el
+               penalizador POR TAMAÑO que DL-047 reemplazó. Ahora aplica
+               `carryEfficiency(demand, carriers)`.
+             RECOMPUTACIÓN, que es lo que hace que la degradación se sienta:
+             el factor se recalcula en `applySupport`, el punto donde cambia el
+             conjunto de cargadores. Y CarrySupport lo invoca TAMBIÉN al
+             degradar, no solo al reasignar — sin eso, perder soporte se
+             narraba pero no cambiaba nada. Siempre sobre `previousWalkSpeed`,
+             nunca sobre la velocidad ya modificada (DL-027).
+             RESIDUO RETIRADO: `carrySpeedMultiplier = 0.6` seguía en
+             SofaMedium junto a `Demand = 1`, que dice «sin penalización». Un
+             fichero afirmando las dos cosas es la misma contradicción que
+             DL-120 halló en CarryRules; se retira en vez de dejarse morir. Los
+             criterios de GAM-001 que lo exigían, actualizados.
+Hipótesis:   Un contrato de entidad que el código no instancia (`Demand`) hace
+             indetectable la deriva: el módulo lee lo que hay, no lo que se
+             declaró, y ambos «funcionan».
+Razón:       CONTINGENCY P5 — GAM-005, continuación de X17 (PO, 2026-07-24).
+Impacto:     `Demand` en las 3 definiciones; CarryManager aplica pooling;
+             recomputación al cambiar cargadores; `carrySpeedMultiplier`
+             retirado. 87 specs. GAM-005 con 4 criterios cumplidos.
+             NO CIERRA: el efecto solo se comprueba con manos — un large solo
+             a 0.5 y a 1 con soporte es EXACTAMENTE lo que QA-002 debe sentir.
+             Y si 0.5 es la curva correcta sigue siendo Libre del playtest
+             (DL-101). CarryManager es cáscara: no tiene specs, su verificación
+             es de comportamiento (X17).
+Ejecución:   CONFIRM
+Costo:       C2
+Pipeline:    P2
+Ticket:      GAM-005, GAM-001
+Modifica:    —
+Libre:       Curva de degradación → playtest.
+Referencias: §2.3, §4.13, DL-027, DL-047, DL-120
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

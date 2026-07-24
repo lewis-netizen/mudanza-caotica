@@ -103,6 +103,11 @@ local function checkTick(ctx: Ctx)
 
         if action == "reassign" then
             ctx.applySupport(userId, entry, replacementId)
+        elseif action == "degraded" and not wasDegraded then
+            -- Perder el soporte TAMBIÉN cambia el conjunto de cargadores, luego
+            -- también recomputa la eficiencia (GAM-005). Sin esto la
+            -- degradación se decidiría y se narraría, pero no se SENTIRÍA.
+            ctx.applySupport(userId, entry, nil)
         end
 
         -- El objeto NUNCA cae por perder soporte (D8, DL-047): degrada y sigue.

@@ -18,7 +18,7 @@ type CarryEntry = {
     weld: any,
     player: any,
     supportId: number?, -- soporte actual si el objeto es large (GAM-006)
-    lostSince: number?, -- inicio de la pérdida de soporte (os.clock), nil = con soporte (GAM-007)
+    degraded: boolean?, -- sin soporte: eficiencia reducida, NUNCA caída (GAM-007, DL-120)
 }
 
 -- ─── Estado interno ────────────────────────────────────────────────────────────
@@ -143,11 +143,16 @@ local function pickup(player: any, instanceId: string, supportId: number?)
     weld.Part1 = part
     weld.Parent = part
 
-    -- DL-027: guardar la velocidad vigente ANTES de modificarla; el cálculo
-    -- del multiplicador es puro (CarryRules.carrySpeed).
+    -- DL-027: guardar la velocidad vigente ANTES de modificarla. El factor es
+    -- de POOLING (GAM-005, DL-047): función de la demanda del objeto y de
+    -- cuántos lo cargan — NO un multiplicador por tamaño. Un objeto de demanda
+    -- 1 con un cargador da factor 1: sin penalización (D6). Un large solo da
+    -- 0.5: se mueve pobre, nunca se queda quieto (D8).
     local previousWalkSpeed = humanoid.WalkSpeed
-    local multiplier = if def then def.Properties.carrySpeedMultiplier else nil
-    humanoid.WalkSpeed = getCarryRules().carrySpeed(previousWalkSpeed, multiplier)
+    local demand = if def then def.Demand else nil
+    local carriers = if supportId then 2 else 1
+    humanoid.WalkSpeed =
+        getCarryRules().carrySpeed(previousWalkSpeed, getCarryRules().carryEfficiency(demand, carriers))
 
     carriersByUserId[player.UserId] = {
         instanceId = instanceId,
@@ -208,6 +213,20 @@ local function buildSupportCtx(): any
         applySupport = function(userId: number, entry: any, supportId: number?)
             entry.supportId = supportId
             getObjectManager().setState(entry.instanceId, states().BEING_CARRIED, userId, supportId)
+            -- Cambió el conjunto de cargadores → la eficiencia se RECOMPUTA
+            -- (GAM-005/007, DL-047). Es lo que hace que perder soporte se
+            -- SIENTA como degradación en vez de como caída: el líder sigue
+            -- moviéndolo, más lento. Siempre sobre `previousWalkSpeed`, nunca
+            -- sobre la velocidad ya modificada (DL-027).
+            local _, humanoid = getCharacterParts(entry.player)
+            if humanoid then
+                local Catalog = require(game:GetService("ReplicatedStorage").Shared.Definitions.Objects)
+                local obj = getObjectManager().getObject(entry.instanceId)
+                local def = if obj then Catalog.get(obj.ObjectId) else nil
+                local carriers = if supportId then 2 else 1
+                local factor = getCarryRules().carryEfficiency(if def then def.Demand else nil, carriers)
+                humanoid.WalkSpeed = getCarryRules().carrySpeed(entry.previousWalkSpeed, factor)
+            end
         end,
         drop = drop,
         recordStoryEvent = recordStoryEvent,
