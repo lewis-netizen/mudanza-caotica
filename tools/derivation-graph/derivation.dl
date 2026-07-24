@@ -149,11 +149,19 @@ module_undeclared(M) :- src_module(M), !declared_module(M).
 //      Existencia: todo claim de módulo (backticks CamelCase) resuelve.
 //      Construido ANTES del holístico (DL-053): un claim re-derivado sin
 //      re-glue dispara unglued/dangling — el gluing GENERA obligaciones.
-.decl glue(claim:symbol, target:symbol)
+// Dos relaciones, no una (DL-119). El modelo original conflacionaba «el claim
+// TIENE realización declarada» con «la realización NOMBRA un módulo», y por eso
+// no podía representar las realizaciones en PROSA que DL-062 admitió («—
+// empírico → playtest»). Un claim realizado en prosa está glueado y no tiene
+// módulo que pueda colgar. Deriva del modelo destapada al ejecutarlo por
+// primera vez: nunca se había corrido, luego nada lo mantenía al día.
+.decl glue_row(claim:symbol)              // hay fila de gluing (prosa o módulo)
+.input glue_row
+.decl glue(claim:symbol, target:symbol)   // la fila NOMBRA un módulo concreto
 .input glue
 
 .decl glued(claim:symbol)
-glued(D) :- glue(D, _).
+glued(D) :- glue_row(D).
 
 .decl unglued_claim(claim:symbol)
 unglued_claim(D) :- design_claim(D, _, _), !glued(D).

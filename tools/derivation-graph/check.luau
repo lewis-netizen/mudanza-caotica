@@ -2032,7 +2032,10 @@ if table.find(process.args, "--facts") then
 	for _, n in ipairs(sortedKeys(nodes)) do
 		table.insert(rNode, { n, nodes[n] })
 		if nodes[n] == "section" then
-			local maj = tonumber(n:match("^(%d+)"))
+			-- los nodos de sección llevan el § en el nombre («§3.8»): sin
+			-- quitarlo el patrón no casa y section_major sale VACÍA, que fue
+			-- el defecto que Soufflé destapó en la primera corrida (DL-119).
+			local maj = tonumber(n:match("^§?(%d+)"))
 			if maj then
 				table.insert(rMajor, { n, maj })
 				if maj == 3 or maj == 4 then
@@ -2068,6 +2071,11 @@ if table.find(process.args, "--facts") then
 	dump("src_module", rSrc)
 	dump("declared_module", rDecl)
 	dump("glue", glueTargets)
+	local rGlueRow = {}
+	for _, d in ipairs(sortedKeys(gluedClaims)) do
+		table.insert(rGlueRow, { d })
+	end
+	dump("glue_row", rGlueRow)
 
 	local rClaim, rPrem = {}, {}
 	for _, name in ipairs(sortedKeys(f8Claims)) do
@@ -2112,7 +2120,7 @@ if table.find(process.args, "--facts") then
 	-- tiene filas. Emitir el fichero vacío es correcto, omitirlo rompería Soufflé.
 	dump("deferral", {})
 
-	print(string.format("EDB volcado en %s/ — 17 relaciones.", dir))
+	print(string.format("EDB volcado en %s/ — 18 relaciones.", dir))
 	process.exit(0)
 end
 
