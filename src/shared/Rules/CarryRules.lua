@@ -55,11 +55,11 @@ function CarryRules.decideInteraction(
         return "ignore"
     end
 
-    -- large: el carry no comienza sin soporte (GAM-006)
-    if facts.isLarge and not facts.supportAvailable then
-        return "ignore"
-    end
-
+    -- Un large es PICKUP por el líder aun sin soporte (§4.13, D8). NO hay
+    -- compuerta: una regla que impide iniciar la interacción está prohibida —
+    -- impone lo que no emana de la entidad (D8 · C3). La resistencia es
+    -- intrínseca y la aporta `carryEfficiency`: solo, el líder lo mueve a 0.5;
+    -- con soporte, a 1. Se mueve pobre, no se queda quieto.
     return "pickup"
 end
 
@@ -81,31 +81,25 @@ end
 export type SupportFacts = {
     currentSupportInRange: boolean, -- el soporte actual sigue dentro de supportRange
     replacementId: number?, -- otro candidato en rango (chooseSupport), si lo hay
-    lostSince: number?, -- timestamp del inicio de la pérdida (nil = con soporte)
-    now: number,
-    timeout: number, -- ObjectDefinition.Properties.supportTimeout
 }
 
---- Evalúa el soporte de un carry large en un tick del loop (GAM-007).
---- Retorna (acción, lostSince'):
----   "keep"     el soporte actual sigue válido            → lostSince' = nil
----   "reassign" otro jugador en rango toma el relevo      → lostSince' = nil
----   "grace"    sin soporte, dentro de la tolerancia      → lostSince' arranca/persiste
----   "drop"     sin soporte por ≥ timeout → el objeto cae
---- Si el soporte vuelve (keep/reassign) antes del timeout, el carry continúa
---- sin interrupción — la tolerancia se resetea. Puro.
-function CarryRules.evaluateSupport(facts: SupportFacts): (string, number?)
+--- Evalúa el soporte de un carry large (GAM-007). Retorna la acción:
+---   "keep"     el soporte actual sigue válido
+---   "reassign" otro jugador en rango toma el relevo
+---   "degraded" sin soporte: la eficiencia baja a `carryEfficiency(demand, 1)`
+---              y el objeto PERMANECE cargado
+--- Perder el soporte DEGRADA, nunca obliga a soltar (DL-047): forzar la caída
+--- es la misma cerradura que D8 prohíbe. Por eso NO hay tolerancia ni timeout —
+--- no queda nada que temporizar: la eficiencia es función del número de
+--- cargadores presentes, y se recomputa al cambiar ese conjunto. Puro.
+function CarryRules.evaluateSupport(facts: SupportFacts): string
     if facts.currentSupportInRange then
-        return "keep", nil
+        return "keep"
     end
     if facts.replacementId ~= nil then
-        return "reassign", nil
+        return "reassign"
     end
-    local lostSince = facts.lostSince or facts.now
-    if facts.now - lostSince >= facts.timeout then
-        return "drop", lostSince
-    end
-    return "grace", lostSince
+    return "degraded"
 end
 
 --- Eficiencia de transporte por POOLING (§4.13, DL-047; claims D6 y D8).

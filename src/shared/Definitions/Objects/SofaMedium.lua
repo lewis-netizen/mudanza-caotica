@@ -2,8 +2,8 @@
 return {
     ObjectId = "sofa_medium",
     Size = "medium",
-    Properties = {
-        -- Multiplicador de WalkSpeed mientras se carga (0–1). GAM-005.
-        carrySpeedMultiplier = 0.6,
-    },
+    -- Demanda 1: un medium NO penaliza a un cargador solo (D6). La fricción
+    -- vive en el pooling de los objetos de demanda > 1, no en el tamaño.
+    Demand = 1,
+    Properties = {},
 }
