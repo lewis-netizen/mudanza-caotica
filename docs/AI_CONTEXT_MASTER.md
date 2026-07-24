@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.84 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.92 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -243,12 +243,16 @@ Cómo se deriva el diseño desde los Principios Congelados (§2.1). Es transvers
 
 La capa normativa del diseño se **autora directamente en forma** (DL-055): cada claim derivado cita una regla de este catálogo. Las reglas son **sintácticas** — su aplicabilidad se decide desde la estructura del claim (aridad y clase de las premisas), no por juicio. Un paso que no pueda expresarse con una regla del catálogo **se descompone hasta que pueda**. Añadir o cambiar una regla es un acto constitucional (validación del PO) y exige soporte en el validador (tripwire DL-052 + mutation test DL-056).
 
-| Regla | Forma | Condición sintáctica |
-|---|---|---|
-| R-POST | postulado | 0 premisas. Se ratifica, no se deriva (axiomas N0; método/arquitectura N2). |
-| R-ESP | especialización | exactamente 1 premisa (axioma o claim), sin elecciones; restringe su alcance. |
-| R-COMP | composición | ≥ 2 premisas (axiomas o claims), sin elecciones. |
-| R-ELEC | composición con elección | ≥ 2 premisas: ≥ 1 axioma/claim y ≥ 1 elección (E-n). La conclusión se marca ⚠ composite. |
+| Regla | Forma | Condición sintáctica | Condición de descargo (qué hace VÁLIDA la inferencia) |
+|---|---|---|---|
+| R-POST | postulado | 0 premisas. Se ratifica, no se deriva (axiomas N0; método/arquitectura N2). | **Ratificación registrada.** Un postulado no se prueba: se asume. Su descargo es que la asunción sea un acto declarado y atribuible, nunca un supuesto silencioso. |
+| R-ESP | especialización | exactamente 1 premisa (axioma o claim), sin elecciones; restringe su alcance. | **Sin predicado nuevo, alcance estrictamente menor.** Si la conclusión introduce un predicado ausente de la premisa, no es especialización: es un claim nuevo disfrazado (y el predicado nuevo no tiene fundamento). |
+| R-COMP | composición | ≥ 2 premisas (axiomas o claims), sin elecciones. | **Cobertura y contribución.** (a) todo elemento de la conclusión proviene de alguna premisa; (b) CADA premisa aporta — una premisa que no aporta nada que las otras no den ya vuelve decorativa la composición. |
+| R-ELEC | composición con elección | ≥ 2 premisas: ≥ 1 axioma/claim y ≥ 1 elección (E-n). La conclusión se marca ⚠ composite. | **La elección debe cargar.** Si la conclusión se sostiene igual con otro valor del eje, la elección es decorativa y el claim no es electivo: está mal tipado. |
+
+**Estado del descargo (P22, DL-110).** Estas condiciones se declaran aquí para que su incumplimiento sea NOMBRABLE; el validador hoy comprueba solo la columna sintáctica. Distinguirlas importa: la sintáctica dice si la regla *aplica*, la de descargo si la inferencia *vale*. Sin la segunda no hay fallo de prueba que minar — que es justo la señal que dirige el descubrimiento de invariantes en la literatura (Llano–Ireland–Pease: el análisis de proof-failure guía qué conjeturar).
+
+**Resultado negativo medido, no supuesto (DL-110).** Se intentó descargar la contribución de R-COMP por vía léxica, dos veces: (1) sobre el vocabulario controlado → 20 flags, dominados por su ~31% de cobertura; (2) sobre palabras de contenido con raíz de 6 bytes → 12 flags, dominados por morfología irregular (`impone`/`impuesta` en D8←D23) y por axiomas que aportan FUNDAMENTO sin compartir superficie (C1b en D1, D2, D5). **La contribución no es descargable léxicamente**: medir superficie donde el aporte es profundo es el error que Maiden–Sutcliffe documentan como propio del novato. El detector se retiró en vez de shipear ruido. El descargo exige el esqueleto formal de P23.
 
 **Registro de Ejes (Z2, DL-064).** Un eje es un **tipo**: un nombre y el **dominio** de valores que admite. Sin dominio enumerado, "el valor elegido pertenece a su eje" no es comprobable, y "¿es el mejor valor?" no es una pregunta respondible — de ahí que el registro de ejes preceda a cualquier juicio de optimalidad. Un eje con un solo valor no es un eje: es una consecuencia disfrazada de elección (`axis_domain_thin`).
 
@@ -407,6 +411,7 @@ Los claims se construyen de **términos**. Un defecto puede vivir no en ningún 
 | interdependencia | predicado | Que el resultado de un jugador dependa del de otro (C1b). | — | `acoplamiento` · `resultados acoplados` · `resultados de los jugadores` | — | — |
 | decisión compartida | predicado | Elegir juntos bajo criterio, entre lo determinado y lo aleatorio (C2′). | — | `coordinación decisional` · `decisión conjunta` · `decidir juntos` · `coordinación` | — | — |
 | ambigüedad | predicado | El margen interpretable donde vive la decisión (C2′). | — | — | — | — |
+| legibilidad | predicado | El estado permite al jugador obtener **criterio** sobre él. Extensión conservativa: `criterio` viene de C2′ (lo aleatorio es «donde no hay criterio»), el jugador de C1a — no añade primitivo. Propuesta por el fallo de descargo de D17 (DL-112). | — | — | D17 | — |
 | restricción intrínseca | predicado | Límite que emana de la naturaleza de una entidad, no de una regla externa (C3). | — | `intrínseco` · `intrínseca` | — | — |
 | contenido | predicado | Lo que el juego ofrece como experiencia; los jugadores lo son (C1a). | — | `contenido principal` | — | — |
 | ventaja | predicado | Ruteo del resultado por el sistema en vez de por la interacción (anti-poder, §2.1). | — | `ventaja competitiva` · `ventaja de gameplay` | D11 | — |
@@ -448,6 +453,31 @@ Esto **no** vuelve el entailment "no binarizable" (corrección de metamodelado, 
 
 **Esta tabla es la capa normativa de §3.** Los claims se autoran en forma (M4): cada uno cita una regla del catálogo §2.7 sobre premisas que resuelven a axiomas (`C1a`…), elecciones (`E1`…) o claims (`[D-n]`, `[Nombre]` de §2.1). Las subsecciones §3.1–§3.9 son **comentario no normativo**: explican y ejemplifican estos claims, no fundan nada. Verificado por las mismas reglas F8 que §2.1 (`claim_*`) más totalidad (`unclaimed_section`: toda subsección de §3 tiene ≥1 claim o marcador legítimo).
 
+**Esqueletos formales — PILOTO (P23, DL-111).** El descargo de §2.1 no es comprobable sobre prosa: hace falta el mínimo de estructura que lo vuelva decidible. El esqueleto no formaliza el claim entero (no es lógica completa) — extrae las cuatro coordenadas de las que dependen las condiciones de descargo. Piloto sobre 3 claims, uno por regla, elegidos por poner a prueba justo donde la vía léxica falló.
+
+| Claim | Sujeto | Predicado | Modalidad | Alcance |
+|---|---|---|---|---|
+| D8 | regla que impide iniciar la interacción | está prohibida | prohibitivo | universal |
+| ↑ [D23] | lo que no cuenta como acoplamiento | no puede ser restricción impuesta | prohibitivo | universal |
+| ↑ C1a | jugadores / sistemas | son el contenido; existen para provocar la interacción | descriptivo | universal |
+| ↑ C3 | restricción | intrínseca se vive oportunidad, impuesta se vive cerradura | descriptivo | universal |
+| D14 | el juego ante el fallo | no castiga | prohibitivo | universal |
+| ↑ C3 | restricción | (ídem) | descriptivo | universal |
+| ↑ E3 | tratamiento de la derrota (A3) | `ausente` | electivo | universal |
+| D17 | el estado del juego | es legible para el jugador | obligatorio | universal |
+| ↑ C2′ | la decisión compartida | vive entre lo determinado y lo aleatorio | descriptivo | universal |
+| ↑ C1a | jugadores / sistemas | son el contenido; existen para provocar la interacción | descriptivo | universal |
+
+**Descargo del piloto, corrido a mano.** Tres resultados, y los tres informativos:
+
+- **D8 (R-COMP) — DESCARGA.** Cobertura: el predicado prohibitivo viene de `[D23]`; el sujeto toma `interacción` de C1a y el par intrínseco/impuesto de C3. Contribución: `[D23]` aporta la MODALIDAD, C1a el objeto del acto impedido, C3 la distinción que sostiene «impone lo que no emana». **Las tres aportan estructuralmente** — y `[D23]` es justo la que el chequeo léxico marcó ociosa (por `impone`/`impuesta`). El esqueleto corrige ese falso positivo: la vía estructural ve lo que la de superficie no.
+- **D14 (R-ELEC) — DESCARGA.** La prueba de «la elección debe cargar» es contrafáctica y decidible sobre el dominio del eje: con `E3 = castigada`, el enunciado «no castiga» sería FALSO. Luego la elección carga y el claim está bien tipado como electivo.
+- **D17 (R-ESP) — NO DESCARGABA (señal), resuelto por definición (DL-112).** R-ESP exige *sin predicado nuevo*, y `es legible` no estaba en C2′. Parecía disyuntiva entre re-tipar o ampliar el catálogo §2.7 — pero al intentar la descomposición que §2.7 YA MANDA (*«un paso que no pueda expresarse se descompone hasta que pueda»*) apareció la causa real: **`legibilidad` no estaba definida en ninguna parte**. No faltaba una regla ni una premisa: faltaba una **definición**. Es una extensión conservativa —`criterio` viene de C2′ («lo aleatorio, donde no hay criterio»), el jugador de C1a— y no añade primitivo. D17 pasa a `R-COMP · C2′ + C1a`.
+
+Este es el fallo de prueba que la vía de obligaciones buscaba, y su resolución es el bucle completo de Llano–Ireland–Pease: **el fallo de la prueba dijo qué definir.** No un error de forma —el validador daba D17 por bueno, aridad 1 y premisa existente— sino una inferencia cuya validez no se sostenía bajo la regla declarada, invisible a toda regla léxica.
+
+**Pendiente de ratificación:** `legibilidad` entra en §2.9 SIN ratificar, luego es inerte (DL-086) y el detector la sigue marcando `PRIMITIVO?` — honesto, porque la palabra no vive en ningún otro nodo y el detector no usa definiciones sin ratificar. Ratificarla la vuelve definicional y cierra el descargo. Ese desacuerdo entre el análisis (REDUCIBLE por definición) y el detector (PRIMITIVO? por superficie) **es el techo de mecanización**: el agente propone la definición, el PO la ratifica.
+
 **Sello (DL-063).** Cada claim porta el hash de su propio enunciado. Lo sellado es el **enunciado**, no la fila: reubicar un claim no altera su sello, reescribirlo sí (`claim_seal_mismatch`). Re-sellar es el acto que declara una **remodelación** — sin él, cambiar un compromiso de diseño es indistinguible de un refactor cosmético. Al remodelar legítimamente, `lune run tools/derivation-graph/check.luau --seals` emite los sellos nuevos. El sello no dice que el contenido sea correcto (eso es Z1): dice que el cambio se hizo visible.
 
 **Procedencia (DL-073).** Cada claim declara además **qué DL lo selló**, y esa declaración es **auto-consistente sin necesitar historia**: el DL debe existir y debe declarar `§3.0` en su `Modifica:`. Un DL que nunca tocó los claims no pudo sellarlos, luego una procedencia que miente se cae sola (`seal_unprovenanced`, `seal_provenance_inconsistent`). Con esto, remodelar deja de ser solo **visible** y pasa a ser **atribuible**, y el churn de claims por DL —cuánta normatividad movió cada decisión— se computa desde el corpus en vez de reconstruirse contra git.
@@ -470,7 +500,7 @@ Esto **no** vuelve el entailment "no binarizable" (corrección de metamodelado, 
 | D14 | §3.5 | El juego no castiga el fallo. | R-ELEC · C3 + E3 | c62b2b | DL-063 |
 | D15 | §3.5 | Las estadísticas históricas son infraestructura de producto, no progresión: lo prohibido es que otorguen ventaja. | R-ESP · [D11] | d7f44c | DL-063 |
 | D16 | §3.6 | La monetización futura emana de identidad y creación, nunca de ventaja en gameplay. | R-ESP · [Expresión sobre Ventaja] | d6ac66 | DL-063 |
-| D17 | §3.7 | El estado del juego es legible para el jugador: sin legibilidad la ambigüedad es ruido, no decisión. | R-ESP · C2′ | 85e3a8 | DL-063 |
+| D17 | §3.7 | El estado del juego es legible para el jugador: sin legibilidad la ambigüedad es ruido, no decisión. | R-COMP · C2′ + C1a — C2′ aporta el criterio (lo aleatorio es donde NO lo hay), C1a el jugador que lo obtiene; `legibilidad` es su extensión conservativa (§2.9) | 85e3a8 | DL-063 |
 | D18 | §3.7 | Los contratos de UX son condiciones binarias verificables, no juicios de gusto. | R-COMP · [D17] + [MT0] — un contrato de UX es relación, luego su titular es la máquina: binario o no es criterio | a01d00 | DL-068 |
 | D19 | §3.7 | El Summary Screen narra lo ocurrido entre jugadores: su contenido es la interacción, no la puntuación. | R-ESP · C1a | ecff83 | DL-069 |
 | D20 | §3.8 | Los criterios de éxito del MVP se miden; no se derivan. | — empírico → playtest | ac7a1f | DL-063 |
@@ -1773,7 +1803,7 @@ election_axis_unregistered · election_unratified_cited
 axis_malformed · axis_domain_thin · closure_unjustified
 meta_law_malformed · zone_malformed · zone_expired
 blocked_claim_dangling · vocab_banned_term · vocab_malformed · contract_missing
-plan_dangling · plan_uncovered_debt · table_shape · module_underived · ticket_design_prose · reseal_undeclared
+plan_dangling · plan_uncovered_debt · plan_limit_unsound · table_shape · module_underived · ticket_design_prose · reseal_undeclared
 rule_missing · rule_undeclared
 ```
 
@@ -1782,6 +1812,22 @@ rule_missing · rule_undeclared
 **Por qué existe.** «¿Está completo el metanivel?» **no es decidible**, y no por falta de esfuerzo: la adecuación por mutación es *relativa* por construcción —nunca prueba completitud— y decidir si un mutante es *equivalente* (indetectable por cualquier test) es **NP-completo**. «Quién verifica al verificador» es un problema abierto de investigación.
 
 La respuesta que da la literatura no es recursión infinita sino **minimizar la TCB**: encoger lo que debe *confiarse* hasta que un humano pueda auditarlo de una sentada. El caso de referencia lleva la TCB de un verificador de pruebas de ~50.000 líneas a ~50.
+
+**Tipado de las celdas gobernadas (P27, DL-117).** La auditoría (DL-115) midió ~499 celdas mantenidas a mano que el validador consume como verdad, y nombró el problema: el corpus es estructuralmente **una hoja de cálculo grande**, con la tasa de error por celda que Panko documenta (1–5%). El movimiento de GSN es **tipar** cada nodo — `Solution` (evidencia) vs `Assumption` (asumido) — porque hoy son indistinguibles. La peor categoría es la tercera: **computable pero escrita a mano**.
+
+| Celda gobernada | Tipo | Cómo se sostiene |
+|---|---|---|
+| Sello de claim (§3.0) | **derivada** | se computa del enunciado y se compara (`claim_seal_mismatch`) |
+| Justificación de cierre de eje (§2.7) | **derivada** (parcial) | la partición implica un conteo y se comprueba contra el dominio — salvo `árbol`, que sigue asumida |
+| `Salda` del plan (§5.11) | **derivada** (parcial) | cruzada contra el tipo del objetivo (`plan_limit_unsound`) y contra la deuda abierta (`plan_uncovered_debt`) |
+| Gluing claim→módulo (§4.15) | **derivada** (parcial) | el módulo debe existir (`glue_dangling`) y todo sistema trazar a un claim (`module_underived`) |
+| `DL-Ref` de ticket | **derivada** (parcial) | bidireccionalidad exigida (`stale`) |
+| Derivación de claim (§3.0) | **ASUMIDA** | qué regla y qué premisas es juicio; la forma se comprueba, la elección no |
+| Modalidad del esqueleto (§3.0) | **ASUMIDA** | qué afirma un axioma es juicio del PO — el agente no debe autorarlo (P28) |
+| `Ratificada` (§2.9), zonas, elecciones | **ASUMIDA** | actos del PO por definición: son la entrada, no la salida |
+| `Sellado por`, `Resello` | **ASUMIDA** | historia y naturaleza del cambio: no reconstruibles del estado actual |
+
+La dirección de reducción es mover filas de ASUMIDA a derivada **cuando son computables**, no añadir reglas que comprueben la forma de más celdas asumidas — eso último AUMENTA la superficie en vez de reducirla, que es el error que la auditoría halló en el propio trabajo del agente.
 
 **Nuestra TCB, medida.** Lo que debe confiarse hoy para que la garantía valga:
 
@@ -1804,7 +1850,7 @@ La respuesta que da la literatura no es recursión infinita sino **minimizar la 
 
 | ID | Trabajo | Depende de | Salda | Estado |
 |---|---|---|---|---|
-| P1 | Recorrer la cola de refinamiento del vocabulario (§2.9) hasta que deje de exponer clases nuevas | — | Z1 · X1 | hecho (DL-083) |
+| P1 | Recorrer la cola de refinamiento del vocabulario (§2.9) hasta que deje de exponer clases nuevas | — | Z1 · X1 (acota) | hecho (DL-083) |
 | P2 | Disolver o confirmar E4–E11: aplicar el criterio de optimalidad buscando el predicado discriminante | P1 | DL-064 | hecho (DL-084) |
 | P3 | Desbloquear D9 y D10 (exige ratificar E11/E9, si sobreviven a P2) | P2 | D9 · D10 | hecho (DL-094) |
 | P4 | ~~Desbloquear D18: postulado N2 de verificabilidad~~ — no existía tal bloqueo: D18 deriva de [D17] + [MT0] | — | — | disuelto (DL-080) |
@@ -1814,17 +1860,24 @@ La respuesta que da la literatura no es recursión infinita sino **minimizar la 
 | P8 | Derivar el conjunto de sistemas de §4 en una pasada holística | P3 · P5 | DL-053 | hecho (DL-098) |
 | P9 | Re-anclar TICKETS a claims D-n | P8 | DL-061 | hecho (DL-099) |
 | P10 | QA-001: playtest que mide lo empírico (D20, D22) y verifica conformance de comportamiento M0↔M1 y ontológica M1↔M2 | P7 | D20 · X17 · Z4 · Z1 | pendiente |
-| P11 | Mecanizar la detección de X9: para un claim bloqueado, buscar si alguna combinación de premisas existentes cubriría su conclusión | P1 | X9 | hecho (DL-102) |
-| P12 | Mecanizar el triaje MT0 sobre términos flotantes (extraer definición · primitivo faltante · empírico) — el paso que aún hace el agente a mano en la metaherramienta | P1 | Z1 · X1 · X2 · X9 | hecho (DL-103) |
+| P11 | Mecanizar la detección de X9: para un claim bloqueado, buscar si alguna combinación de premisas existentes cubriría su conclusión | P1 | X9 (acota) | hecho (DL-102) |
+| P12 | Mecanizar el triaje MT0 sobre términos flotantes (extraer definición · primitivo faltante · empírico) — el paso que aún hace el agente a mano en la metaherramienta | P1 | Z1 · X1 (acota) · X2 (acota) · X9 (acota) | hecho (DL-103) |
 | P13 | Mitad de obligación de Z4: acto declarativo Resello (el delta NO deriva la obligación — DL-093; el residuo es ontológico) | — | Z4 | hecho (DL-104) |
 | P14 | Cerrar Z6: derivar el dominio de cada eje como partición demostrada, no enumerada por inspección | P2 | Z6 | hecho (DL-107) |
-| P15 | Enforcement de las clases de escape: X2 deóntica mecanizada; X8/X12/X13 re-tipados como límites (no deuda); resto ontológico (no admite regla) | P12 | X3 · X4 · X8 | hecho (DL-106) |
+| P15 | Enforcement de las clases de escape: X2 deóntica mecanizada; X8/X12/X13 re-tipados como límites (no deuda); resto ontológico (no admite regla) | P12 | X3 (acota) · X4 (acota) · X8 (acota) | hecho (DL-106) |
 | P16 | §2.2 (Test Oficial) tipado como conformance M1→M2: deja de fundar desde prosa (M4) | P1 | DL-061 | hecho (DL-097) |
 | P17 | Reconciliar los 16 diferimientos de `deferrals.txt` — vencen 2026-08-11 y romperán el build en bloque | P9 | DL-050 | hecho (DL-101) |
-| P20 | Implementación DIVERSA (DDC): NO ejecutable por el agente — una segunda implementación suya sería gemela en criterio. Reencuadrado: ejecutar `derivation.dl` en Soufflé, cuya semántica no define el agente (requiere toolchain) | — | X12 · X13 | deuda declarada (PO 2026-07-23) |
+| P20 | Implementación DIVERSA (DDC): NO ejecutable por el agente — una segunda implementación suya sería gemela en criterio. Reencuadrado: ejecutar `derivation.dl` en Soufflé, cuya semántica no define el agente (requiere toolchain) — cubre FIDELIDAD DE IMPLEMENTACIÓN (¿check.luau computa lo que derivation.dl declara?), NO contenido: no habría cazado X13, cuyo defecto vivía en el corpus y ambas implementaciones lo leerían igual (DL-114) | — | X12 (acota) | deuda declarada (PO 2026-07-23) |
 | P21 | Clasificar cada regla como LINGÜÍSTICA (forma, decidible) u ONTOLÓGICA (contenido, aproximada), y generalizar el metamodelado estricto: toda premisa cross-nivel debe ser instanciación declarada | P12 | X14 | hecho (DL-108) |
-| P19 | Reducir la TCB (§5.13): mover parsers de confiados a comprobados con invariantes de forma | — | X12 | hecho (DL-095) |
+| P19 | Reducir la TCB (§5.13): mover parsers de confiados a comprobados con invariantes de forma | — | X12 (acota) | hecho (DL-095) |
 | P18 | Ratificar el re-tipado de Z1 (se reveló como dos capas) y si X9 merece zona propia | — | Z1 | pospuesto (PO 2026-07-23) |
+| P26 | Análogo de `Print Assumptions` (Coq/Lean): para un veredicto dado, enumerar en qué celdas ASERTADAS A MANO descansa. Hoy el aparato no puede decirlo | — | X12 (acota) | hecho (DL-116) |
+| P27 | Tipar cada celda gobernada como DERIVADA o ASUMIDA (estilo GSN: Solution vs Assumption). Hoy son indistinguibles, y una celda computable escrita a mano es la peor categoría | P26 | X12 (acota) | hecho (DL-117) |
+| P28 | Modalidad de los axiomas (C1a…C3): la autoró el agente en los esqueletos y es juicio sobre qué AFIRMA un axioma → ratificación del PO | — | Z1 | pendiente (PO) |
+| P22 | Declarar la CONDICIÓN DE DESCARGO de cada regla R-* (hoy están tipadas solo por aridad: 0/1/≥2 premisas; ninguna dice qué debe cumplirse para que la inferencia sea válida) | — | Z1 | hecho (DL-110) |
+| P23 | Esqueleto formal por claim (sujeto · predicado · modalidad · alcance) — el mínimo que hace COMPROBABLE un descargo sin lógica completa. Piloto sobre 3 claims antes de extender | P22 | Z1 | hecho (DL-111) |
+| P24 | Chequeo de descargo: obligación no descargada = SEÑAL de qué falta definir (el movimiento de Llano: el fallo dirige el descubrimiento) | P23 | Z1 | hecho (DL-113) |
+| P25 | Enrutar obligaciones no descargadas al triaje MT0, para que el fallo de prueba alimente la cola de refinamiento igual que un término flotante | P24 | X1 (acota) | hecho (DL-114) |
 
 La columna **Salda** ancla cada paso a la deuda declarada que resuelve. `plan_uncovered_debt` verifica lo inverso y es la validación de objetividad que el plan sí admite: **toda zona abierta, toda clase de escape sin regla y todo claim bloqueado debe aparecer en algún paso**. Lo que el plan no puede probar sigue siendo su completitud frente a deuda **no declarada** — eso es X8 y no se cierra con más filas.
 

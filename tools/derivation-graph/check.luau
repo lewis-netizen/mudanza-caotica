@@ -186,9 +186,15 @@ do
 				for d in (cells[3] or ""):gmatch("(P%d+)") do
 					table.insert(deps, d)
 				end
+				-- se guarda el TROZO de celda de cada id, no la celda entera:
+				-- la anotación `(acota)` distingue acotar un límite de
+				-- cerrarlo, y debe atribuirse al ítem que la lleva, no a sus
+				-- vecinos (DL-115).
 				local salda = {}
-				for s in (cells[4] or ""):gmatch("([ZXD]%d+)") do
-					salda[s] = true
+				for chunk in ("·" .. (cells[4] or "")):gmatch("·([^·]*)") do
+					for s in chunk:gmatch("([ZXD]%d+)") do
+						salda[s] = chunk
+					end
 				end
 				planSteps[id] = { trabajo = cells[2] or "", deps = deps, salda = salda, estado = cells[5] or "" }
 			end
@@ -1218,6 +1224,45 @@ do
 	table.sort(ids)
 	for _, id in ipairs(ids) do
 		local ax = axes[id]
+		-- La justificación de partición IMPLICA un conteo (P27, DL-117): una
+		-- dicotomía tiene 2 valores, un 2×2 tiene 4, los subconjuntos no
+		-- vacíos de n fuentes tienen 2^n−1. Eso vuelve la celda COMPUTABLE, y
+		-- una celda computable escrita a mano es la peor categoría de la
+		-- auditoría (DL-115): se comprueba contra el dominio real en vez de
+		-- creerse. `árbol` queda sin comprobar — su conteo no se parsea de
+		-- forma robusta: sigue ASUMIDA y así se declara en §5.13.
+		do
+			local just = ax.cierre:match("—%s*(.+)$")
+			if just then
+				local nVals = #(ax.dominio or {})
+				local expected = nil
+				if just:match("^dicotomía") then
+					expected = 2
+				elseif just:match("2×2") then
+					expected = 4
+				else
+					local braces = just:match("subconjuntos no vacíos de {(.-)}")
+					if braces then
+						local n = 1
+						for _ in braces:gmatch(",") do
+							n += 1
+						end
+						expected = (2 ^ n) - 1
+					end
+				end
+				if expected and nVals ~= expected then
+					table.insert(
+						closureUnjustified,
+						id
+							.. string.format(
+								" → la partición declarada implica %d valores, el dominio tiene %d",
+								expected,
+								nVals
+							)
+					)
+				end
+			end
+		end
 		local base = ax.cierre:match("^(%a+)")
 		if base == "cerrado" and not ax.cierre:match("—%s*%S") then
 			table.insert(closureUnjustified, id .. " → `cerrado` sin justificación de partición (enumerado por inspección — Z6)")
@@ -1357,6 +1402,30 @@ table.sort(blockedClaimDangling)
 -- abierta, clase de escape sin regla, claim bloqueado— debe estar saldada por
 -- algún paso. Es la única completitud que el plan admite probar; frente a
 -- deuda NO declarada sigue siendo ciego, y eso es X8, no se cierra con filas.
+-- plan_limit_unsound (auditoría, DL-115). Un límite (X8, X12, X13) es
+-- INHERENTE: ninguna regla lo cierra. Luego un paso del plan que declare
+-- SALDARLO se contradice con su propio tipado — y eso es comprobable, no
+-- juicio. Es la clase que dejó pasar «P20 salda X13» durante semanas: la
+-- celda `Salda` se mantiene a mano y nada cruzaba lo declarado contra lo que
+-- el mecanismo puede dar. Un paso PUEDE actuar sobre un límite acotándolo
+-- (la TCB acota X12), pero debe decirlo: `X12 (acota)`. Marcar fuerza el
+-- juicio —¿acoto o cierro?— en el momento de escribir la celda.
+local planLimitUnsound = {}
+do
+	for id, s in pairs(planSteps) do
+		for d, raw in pairs(s.salda) do
+			local e = escapes[d]
+			if e and e.resol:match("^límite:") and not tostring(raw):match("acota") then
+				table.insert(
+					planLimitUnsound,
+					id .. " → declara saldar " .. d .. ", que es un LÍMITE inherente: ninguna regla lo cierra (marcar `(acota)` si solo lo acota)"
+				)
+			end
+		end
+	end
+end
+table.sort(planLimitUnsound)
+
 local planUncoveredDebt = {}
 do
 	local covered = {}
@@ -1809,6 +1878,103 @@ if table.find(process.args, "--provenance") then
 		print("\n  Auditoría deóntica: ninguna prohibición desde solo premisas descriptivas (X2 limpio).")
 	end
 
+	-- ── DESCARGO SOBRE ESQUELETOS (P24, DL-113) ─────────────────────────────
+	-- La deóntica de arriba ADIVINA la modalidad por marcadores léxicos
+	-- («prohibid…», «nunca»). Con el esqueleto formal (§3.0) la modalidad está
+	-- DECLARADA, así que el mismo descargo deja de ser heurística y pasa a ser
+	-- consulta de tabla: exacto donde hay esqueleto.
+	-- Obligación comprobada: una conclusión PRESCRIPTIVA (prohibitivo u
+	-- obligatorio) exige al menos una premisa que cargue norma (prohibitivo,
+	-- obligatorio o electivo). Derivar un DEBER de puras descripciones es el
+	-- salto ser→deber, ahora decidible sobre dato declarado.
+	local skel, skelPrem = {}, {}
+	do
+		local inTable, current = false, nil
+		for _, line in ipairs(readLines("docs/AI_CONTEXT_MASTER.md")) do
+			if line:match("^| Claim | Sujeto | Predicado | Modalidad | Alcance |") then
+				inTable = true
+			elseif inTable then
+				if not line:match("^|") then
+					inTable = false
+				elseif not line:match("^|%-") then
+					local cells = {}
+					for cell in line:gmatch("|([^|]*)") do
+						table.insert(cells, (cell:gsub("^%s+", ""):gsub("%s+$", "")))
+					end
+					local who, modal = cells[1] or "", (cells[4] or ""):lower()
+					local up = who:match("^↑%s*(.+)$")
+					if up then
+						if current then
+							table.insert(skelPrem[current], { ref = up:gsub("^%[", ""):gsub("%]$", ""), modal = modal })
+						end
+					elseif who:match("^D%d+$") then
+						current = who
+						skel[current] = modal
+						skelPrem[current] = {}
+					end
+				end
+			end
+		end
+	end
+	local function bearsNorm(m)
+		return m == "prohibitivo" or m == "obligatorio" or m == "electivo"
+	end
+	local skelFlags, skelChecked = 0, 0
+	do
+		local sids = {}
+		for id in pairs(skel) do
+			table.insert(sids, id)
+		end
+		table.sort(sids, function(a, b)
+			return tonumber(a:sub(2)) < tonumber(b:sub(2))
+		end)
+		for _, id in ipairs(sids) do
+			skelChecked += 1
+			if bearsNorm(skel[id]) then
+				local grounded = false
+				for _, p in ipairs(skelPrem[id]) do
+					if bearsNorm(p.modal) then
+						grounded = true
+					end
+				end
+				if not grounded then
+					skelFlags += 1
+					print(
+						string.format(
+							"\n  ⚠ DESCARGO %s: conclusión `%s` sin premisa que cargue norma — todas descriptivas (ser→deber sobre dato DECLARADO).",
+							id,
+							skel[id]
+						)
+					)
+					-- TRIAJE DEL FALLO (P25, DL-114). El bucle de Llano cerrado:
+					-- una obligación sin descargar no se queda en aviso, se
+					-- triajea como un término flotante. Las salidas son las
+					-- mismas tres de MT0, y la evidencia se REÚNE, no se decide.
+					local descriptivas = {}
+					for _, p in ipairs(skelPrem[id]) do
+						table.insert(descriptivas, string.format("%s(%s)", p.ref, p.modal))
+					end
+					print(string.format("         └ premisas: %s", table.concat(descriptivas, " · ")))
+					print(
+						"         └ triaje: (1) la conclusión es descriptiva, no prescriptiva — re-tipar el esqueleto;"
+					)
+					print(
+						"                   (2) una premisa es prescriptiva y está mal tipada — re-tipar la premisa (alcance amplio si es axioma);"
+					)
+					print("                   (3) falta una premisa que cargue el deber — añadirla.")
+				end
+			end
+		end
+	end
+	print(
+		string.format(
+			"\n  Descargo sobre esqueletos: %d claim(s) con esqueleto, %d obligación(es) sin descargar.",
+			skelChecked,
+			skelFlags
+		)
+	)
+
+
 	-- COLA DE REFINAMIENTO (DL-078). El movimiento de CEGAR: la brecha entre
 	-- lo modelado y lo real dirige qué definir después. El orden es por
 	-- frecuencia — el término más usado gana más cobertura al definirse, que
@@ -1828,6 +1994,105 @@ if table.find(process.args, "--provenance") then
 	for i = 1, math.min(15, #queue) do
 		print(string.format("    %-28s ×%d", queue[i][1], queue[i][2]))
 	end
+	process.exit(0)
+end
+
+-- `--assumptions` (P26, DL-116): el análogo de `Print Assumptions` (Coq) /
+-- `#print axioms` (Lean). Para cada claim recorre sus premisas
+-- TRANSITIVAMENTE hasta las hojas y reporta dos cosas distintas:
+--   · BASE RATIFICADA — axiomas y elecciones: supuestos legítimos, el PO los
+--     afirmó. En Coq serían los `Axiom` que quedan en el término.
+--   · SUPERFICIE DE CONFIANZA — cuántas CELDAS de derivación se atravesaron.
+--     Cada una es una aserción a mano (qué regla, qué premisas) que el
+--     validador comprueba en forma pero no en contenido: es la superficie a
+--     la que aplica la tasa de Panko (DL-115).
+-- Del marco de semianillos (Green–Karvounarakis–Tannen) se toma la distinción
+-- ×/+ : nuestras derivaciones son puramente CONJUNTIVAS (una sola derivación
+-- por claim), luego no hay soportes alternativos que den redundancia.
+if table.find(process.args, "--assumptions") then
+	local function premisesOf(ref)
+		local raw = nil
+		if designClaims[ref] then
+			raw = designClaims[ref].deriv
+		elseif f8Claims[ref] then
+			raw = f8Claims[ref].raw
+		end
+		if not raw or raw:match("^—") then
+			return nil
+		end
+		local formal = raw
+		local dash = formal:find(" — ", 1, true)
+		if dash then
+			formal = formal:sub(1, dash - 1)
+		end
+		local premStr = formal:match("·%s*(.+)$")
+		if not premStr then
+			return nil
+		end
+		local out = {}
+		for tok in premStr:gmatch("[^+]+") do
+			tok = tok:gsub("^%s+", ""):gsub("%s+$", "")
+			if tok ~= "" then
+				table.insert(out, tok:match("^%[(.+)%]$") or tok)
+			end
+		end
+		return out
+	end
+
+	print("Print Assumptions — en qué descansa cada claim (P26)\n")
+	local ids = {}
+	for id in pairs(designClaims) do
+		table.insert(ids, id)
+	end
+	table.sort(ids, function(a, b)
+		return tonumber(a:sub(2)) < tonumber(b:sub(2))
+	end)
+	local worstId, worstCells = nil, -1
+	local baseUnion = {}
+	for _, id in ipairs(ids) do
+		local leaves, cells, seen = {}, 0, {}
+		local stack = { id }
+		while #stack > 0 do
+			local cur = table.remove(stack)
+			if not seen[cur] then
+				seen[cur] = true
+				local prem = premisesOf(cur)
+				if prem then
+					cells += 1 -- una celda de derivación asertada a mano
+					for _, p in ipairs(prem) do
+						table.insert(stack, p)
+					end
+				else
+					leaves[cur] = true -- hoja: axioma, elección, MT0, meta-ley
+				end
+			end
+		end
+		local ls = {}
+		for l in pairs(leaves) do
+			table.insert(ls, l)
+			baseUnion[l] = true
+		end
+		table.sort(ls)
+		if cells > worstCells then
+			worstId, worstCells = id, cells
+		end
+		print(string.format("  %-4s base: %-38s celdas asertadas: %d", id, table.concat(ls, " · "), cells))
+	end
+	local nBase = 0
+	for _ in pairs(baseUnion) do
+		nBase += 1
+	end
+	print(
+		string.format(
+			"\n  Base ratificada total: %d hoja(s). Mayor superficie de confianza: %s (%d celdas).",
+			nBase,
+			worstId,
+			worstCells
+		)
+	)
+	print(
+		"  Soporte CONJUNTIVO en todos los claims: una sola derivación cada uno — ningún claim tiene\n  corroboración independiente (× sin + , en términos de semianillo). Un error en cualquier celda\n  de la cadena lo invalida sin que nada más lo sostenga."
+	)
 	process.exit(0)
 end
 
@@ -2070,6 +2335,9 @@ reportViolations("seal_unprovenanced (claim sin DL que declare su sellado)", sea
 	return r
 end)
 reportViolations("seal_provenance_inconsistent (el DL sellador no declara §3.0)", sealProvenanceInconsistent, function(r)
+	return r
+end)
+reportViolations("plan_limit_unsound (paso declara saldar un límite inherente)", planLimitUnsound, function(r)
 	return r
 end)
 reportViolations("plan_uncovered_debt (deuda declarada que ningún paso del plan salda)", planUncoveredDebt, function(r)

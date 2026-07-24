@@ -28,7 +28,11 @@ name: P2 — Implementation Pipeline
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, ready_for_review]
+    # `labeled`/`unlabeled` incluidos (DL-118): dos contratos —validate-pr-labels
+    # y contract-enforcement-change— dependen de las LABELS del PR. Sin estos
+    # eventos, etiquetar DESPUÉS de abrir dejaba el check en rojo para siempre:
+    # el veredicto no se recomputaba aunque la condición ya se cumpliera.
+    types: [opened, synchronize, ready_for_review, labeled, unlabeled]
   pull_request_target:
     types: [closed]
 

@@ -69,7 +69,7 @@ local cases = {
 		-- (se actualiza esta cifra en el diff), no un efecto colateral.
 		name = "línea base de --provenance (veredicto pinneado)",
 		mode = "--provenance",
-		expect = "5 claim(s) con términos flotantes",
+		expect = "6 claim(s) con términos flotantes",
 		expectPass = true,
 		apply = function() end,
 	},
@@ -98,6 +98,17 @@ local cases = {
 		-- Línea base de --sensitivity: el radio de explosión de C1b. Mide qué
 		-- sostiene el axioma; un cambio silencioso en el cierre transitivo lo
 		-- falsearía sin que nada más lo note.
+		-- P26 (DL-116): la base ratificada es la TCB de la capa de diseño —
+		-- lo que queda sin probar cuando la cadena termina, el análogo de los
+		-- `Axiom` que Coq reporta. Si crece sin declararse, el corpus asumió
+		-- algo nuevo en silencio.
+		name = "línea base de --assumptions (TCB de diseño)",
+		mode = "--assumptions",
+		expect = "Base ratificada total: 14 hoja(s)",
+		expectPass = true,
+		apply = function() end,
+	},
+	{
 		name = "línea base de --sensitivity",
 		mode = "--sensitivity",
 		expect = "axioma    14",
@@ -132,6 +143,17 @@ local cases = {
 		end,
 	},
 	{
+		-- P24 (DL-113): el descargo sobre esqueletos usa modalidad DECLARADA,
+		-- no marcadores léxicos. D17 concluye `obligatorio` desde dos premisas
+		-- `descriptivo` — salto ser→deber que la deóntica léxica no ve porque
+		-- «es legible» no lleva marcador. Fija que el chequeo lo siga viendo.
+		name = "descargo: obligación sin premisa que cargue norma (D17)",
+		mode = "--provenance",
+		expect = "⚠ DESCARGO D17",
+		expectPass = true,
+		apply = function() end,
+	},
+	{
 		name = "X9: bloqueo con premisas ya disponibles (regresión D18)",
 		mode = "--provenance",
 		expect = "⚠ X9 D18",
@@ -150,7 +172,7 @@ local cases = {
 		-- pasaría la línea base por estar roto.
 		name = "--provenance responde a un término sin premisa",
 		mode = "--provenance",
-		expect = "6 claim(s) con términos flotantes",
+		expect = "7 claim(s) con términos flotantes",
 		expectPass = true,
 		apply = function()
 			replaceOnce(
@@ -365,6 +387,20 @@ local cases = {
 		end,
 	},
 	{
+		-- P27 (DL-117): la partición declarada IMPLICA un conteo, luego la
+		-- celda es computable y se comprueba en vez de creerse. Declarar
+		-- dicotomía sobre un dominio de 3 valores debe encenderla.
+		name = "closure_unjustified (partición que no cuadra con el dominio)",
+		expect = "✗ closure_unjustified",
+		apply = function()
+			replaceOnce(
+				MASTER,
+				"| `el sistema` · `los jugadores` · `ambos` | cerrado — subconjuntos no vacíos de {sistema, jugadores} |",
+				"| `el sistema` · `los jugadores` · `ambos` | cerrado — dicotomía: sistema vs jugadores |"
+			)
+		end,
+	},
+	{
 		name = "axis_domain_thin (eje de un solo valor)",
 		expect = "✗ axis_domain_thin",
 		apply = function()
@@ -559,10 +595,21 @@ local cases = {
 		end,
 	},
 	{
+		-- DL-115: un paso que declara SALDAR un límite inherente se contradice
+		-- con el tipado del límite. Es la clase que dejó pasar «P20 salda X13»
+		-- —celda mantenida a mano que nadie cruzaba contra lo que el mecanismo
+		-- puede dar—. Quitar la marca `(acota)` de P19 lo dispara.
+		name = "plan_limit_unsound (declara cerrar un límite)",
+		expect = "✗ plan_limit_unsound",
+		apply = function()
+			replaceOnce(MASTER, "| — | X12 (acota) | hecho (DL-095) |", "| — | X12 | hecho (DL-095) |")
+		end,
+	},
+	{
 		name = "plan_uncovered_debt",
 		expect = "✗ plan_uncovered_debt",
 		apply = function()
-			replaceOnce(MASTER, "| P7 | D20 · X17 · Z4 · Z1 | pendiente |", "| P7 | D20 · X17 · Z4 | pendiente |")
+			replaceOnce(MASTER, "| P7 | D20 · X17 · Z4 · Z1 | pendiente |", "| P7 | D20 · X17 · Z1 | pendiente |")
 		end,
 	},
 	{

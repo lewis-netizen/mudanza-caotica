@@ -5734,4 +5734,578 @@ Libre:       Armonizar hook local con CI (misma config) → candidato a ticket.
 Referencias: §5.10, DL-108
 ```
 
+### DL-110
+
+```
+ID:          DL-110
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    El PO aportó literatura sobre heurísticas de descubrimiento de
+             invariantes (Llano–Ireland–Pease; Broy; Arora–Sabetzadeh–Briand;
+             Abbott; Daikon; DbA/CBR/schema-driven) y eligió la vía de
+             OBLIGACIONES DE PRUEBA: derivaciones que se prueban y cuyo fallo
+             dirige el descubrimiento. Aclaró el encuadre: se mecaniza lo
+             mecanizable; el techo de la capa ontológica es donde entra su
+             juicio, como PROPONEDOR o RATIFICADOR (patrón ya usado en la
+             reducción de la TCB).
+Contenido:   DIAGNÓSTICO: no hay señal de proof-failure que minar porque las
+             reglas R-* están tipadas SOLO POR ARIDAD (0/1/≥2 premisas).
+             Ninguna declara qué debe cumplirse para que la inferencia VALGA.
+             La sintáctica dice si la regla APLICA; faltaba la de descargo,
+             que dice si la inferencia VALE.
+             P22: declaradas las cuatro condiciones de descargo (§2.1):
+             · R-POST → ratificación registrada (un postulado no se prueba;
+               su descargo es que la asunción sea acto declarado).
+             · R-ESP  → sin predicado nuevo, alcance estrictamente menor.
+             · R-COMP → cobertura Y contribución (cada premisa aporta).
+             · R-ELEC → la elección debe CARGAR (si la conclusión se sostiene
+               con otro valor del eje, el claim está mal tipado).
+             RESULTADO NEGATIVO MEDIDO, no supuesto: se intentó descargar la
+             contribución de R-COMP por vía léxica DOS veces.
+             (1) sobre vocabulario controlado → 20 flags, dominados por su
+                 ~31% de cobertura: medía el vocabulario, no la ociosidad.
+             (2) sobre palabras de contenido (raíz 6 bytes) → 12 flags,
+                 dominados por morfología irregular (impone/impuesta, D8←D23)
+                 y por AXIOMAS que aportan fundamento sin compartir
+                 superficie (C1b en D1, D2, D5).
+             La contribución NO es descargable léxicamente. Es exactamente el
+             error que Maiden–Sutcliffe documentan como del novato: enfocarse
+             en propiedades de superficie donde el aporte es profundo. El
+             detector se RETIRÓ en vez de shipear 12 falsos positivos.
+             DATO QUE REORIENTA EL PROGRAMA (Arora et al. 2019): los modelos
+             de dominio detectan lo AUSENTE con sensibilidad >4× la de lo
+             SUB-ESPECIFICADO. Mapea exacto sobre los cubos del triaje
+             (PRIMITIVO? vs REDUCIBLE) y explica el patrón de la sesión: los
+             defectos que cazó el PO (D11 con el anti-poder inline, §2.2 mal
+             tipada, GAM-005 derogado, capacidad≈demanda) son TODOS
+             sub-especificación, ninguno ausencia. No fue azar: es asimetría
+             estructural medida.
+             PLAN: P22 (descargo declarado) → P23 (esqueleto formal por claim:
+             sujeto·predicado·modalidad·alcance, piloto sobre 3 antes de
+             extender) → P24 (chequeo de descargo: obligación no descargada =
+             señal) → P25 (enrutar al triaje MT0).
+Hipótesis:   Declarar la condición de descargo hace NOMBRABLE su
+             incumplimiento; sin ella no hay fallo que minar. El esqueleto
+             formal mínimo (P23) es lo que la vuelve comprobable sin exigir
+             lógica completa.
+Razón:       CONTINGENCY P5 — el PO eligió la vía de obligaciones de prueba y
+             pidió diseñar el plan y seguirlo (2026-07-24).
+Impacto:     §2.1 gana la columna de descargo + el resultado negativo; plan
+             gana P22–P25; P22 hecho. check 46 reglas, test 61/61. Header
+             v5.85.
+             NO CIERRA: el descargo está DECLARADO, no comprobado. Comprobarlo
+             exige P23. Y el descargo de R-COMP quedó demostrado NO
+             mecanizable por superficie — si P23 no lo vuelve comprobable,
+             es techo, y ahí entra el PO (proponedor/ratificador).
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §2.1
+Libre:       Qué 3 claims pilotea P23 → se propondrá con el piloto.
+Referencias: §2.1, §2.10, §5.11, DL-055, DL-075, DL-103
+```
+
+### DL-111
+
+```
+ID:          DL-111
+Fecha:       2026-07-24
+Domain:      DESIGN
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P23 — esqueleto formal por claim, el mínimo que vuelve
+             COMPROBABLE un descargo (DL-110) sin exigir lógica completa.
+             Piloto sobre 3 claims antes de extender a los 24.
+Contenido:   ESQUELETO = cuatro coordenadas (sujeto · predicado · modalidad ·
+             alcance). No formaliza el claim: extrae aquello de lo que las
+             condiciones de descargo dependen. Piloto: D8 (R-COMP), D14
+             (R-ELEC), D17 (R-ESP) — uno por regla, elegidos por poner a
+             prueba donde la vía léxica falló.
+             TRES RESULTADOS, LOS TRES INFORMATIVOS:
+             · D8 DESCARGA. [D23] aporta la MODALIDAD prohibitiva, C1a el
+               objeto del acto impedido, C3 la distinción intrínseco/impuesto.
+               [D23] era justo la premisa que el chequeo léxico marcó ociosa
+               (impone/impuesta, morfología irregular). EL ESQUELETO CORRIGE
+               ESE FALSO POSITIVO: la vía estructural ve lo que la de
+               superficie no. Valida la premisa del piloto.
+             · D14 DESCARGA. «La elección debe cargar» resulta una prueba
+               CONTRAFÁCTICA decidible sobre el dominio del eje: con
+               E3=`castigada`, «el juego no castiga» sería FALSO. Luego la
+               elección carga. Que A3 sea dominio cerrado con partición
+               demostrada (DL-107) es lo que hace decidible el contrafáctico —
+               P14 habilitó esto sin saberlo.
+             · D17 NO DESCARGA — SEÑAL. R-ESP exige «sin predicado nuevo»,
+               pero `es legible` no está en C2′ (`vive entre lo determinado y
+               lo aleatorio`). El paso real no es restringir alcance sino
+               EXTRAER UNA CONDICIÓN NECESARIA (la ambigüedad interpretable
+               exige legibilidad). Eso no es especialización.
+             D17 es el primer FALLO DE PRUEBA del proyecto: no un error de
+             forma —el validador lo da por bueno, aridad 1 y premisa
+             existente— sino una inferencia cuya validez no se sostiene bajo
+             la regla que declara. Ninguna regla léxica podía verlo.
+             DOS SALIDAS, y elegir es del PO: (a) D17 es R-COMP con una
+             premisa que aporte la legibilidad; (b) el catálogo §2.7 carece de
+             una regla para extracción de condición necesaria. (b) es
+             constitucional (§2.7 dice que añadir una regla es acto del PO).
+Hipótesis:   Cuatro coordenadas bastan para decidir los descargos declarados,
+             sin lógica completa; y el esqueleto ve contribución estructural
+             donde la superficie produce falsos positivos.
+Razón:       CONTINGENCY P5 — P23 en autonomía, vía elegida por el PO
+             (2026-07-24).
+Impacto:     §3.0 gana el piloto de esqueletos + su descargo corrido a mano.
+             P23 hecho; desbloquea P24 (mecanizar el chequeo). check 46
+             reglas, test 61/61. Header v5.86.
+             NO CIERRA: el descargo del piloto se corrió A MANO — mecanizarlo
+             es P24. Y el esqueleto lo AUTORA el agente: que las cuatro
+             coordenadas de un claim sean las correctas es juicio, no forma.
+             Ahí está el techo declarado en DL-110: el agente propone, el PO
+             ratifica. Extender a los 24 claims solo tras ratificar el método
+             sobre estos 3.
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §3.0
+Libre:       Resolución de D17 (R-COMP con premisa nueva vs regla nueva en
+             §2.7) → PO. Extender el esqueleto a los 24 claims → tras
+             ratificar el método.
+Referencias: §3.0, §2.1, §2.7, DL-107, DL-110
+```
+
+### DL-112
+
+```
+ID:          DL-112
+Fecha:       2026-07-24
+Domain:      DESIGN
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    El PO preguntó si tener los 21 esqueletos restantes confirmaría
+             dónde cae D17 (mal tipado vs regla faltante en §2.7). Respuesta
+             corregida: NO. El censo daría evidencia de FRECUENCIA —si el
+             patrón es sistemático o único— pero no decide: una regla puede
+             faltar aunque haga falta para un solo paso válido.
+Contenido:   LO QUE SÍ DECIDE ya estaba escrito: §2.7 dice «un paso que no
+             pueda expresarse con una regla del catálogo SE DESCOMPONE hasta
+             que pueda». Luego re-tipar es el DEFAULT vigente y ampliar el
+             catálogo es la excepción constitucional. El test discriminante
+             no es contar esqueletos: es INTENTAR la descomposición.
+             Al intentarla apareció una TERCERA salida que ninguna de las dos
+             opciones contemplaba: ni falta una regla ni falta una premisa —
+             FALTA UNA DEFINICIÓN. Ni `legibilidad` ni `criterio` estaban en
+             el vocabulario controlado (§2.9). Por eso ninguna premisa podía
+             aportar el predicado.
+             `legibilidad` entra como EXTENSIÓN CONSERVATIVA: «el estado
+             permite al jugador obtener criterio sobre él». `criterio` viene
+             de C2′ (lo aleatorio es «donde no hay criterio»), el jugador de
+             C1a. No añade primitivo. D17 pasa a R-COMP · C2′ + C1a.
+             ESTO CIERRA EL BUCLE DE LLANO–IRELAND–PEASE sobre una instancia
+             real: el FALLO DE LA PRUEBA dijo QUÉ DEFINIR. No un error de
+             forma —el validador daba D17 por bueno: aridad 1, premisa
+             existente— sino una inferencia cuya validez no se sostenía bajo
+             la regla declarada, invisible a toda regla léxica. Es la señal
+             que la vía de obligaciones (DL-110) buscaba, y funcionó al
+             primer claim que no descargó.
+             EL TECHO, VISIBLE EN EL PROPIO OUTPUT: `legibilidad` entra SIN
+             ratificar, luego es inerte (DL-086) y el triaje la marca
+             `PRIMITIVO?` —honesto: la palabra no vive en ningún otro nodo y
+             el detector no usa definiciones sin ratificar—. El análisis dice
+             REDUCIBLE (por la definición), el detector dice PRIMITIVO? (por
+             superficie). Ese desacuerdo ES el techo de mecanización: el
+             agente propone la definición, el PO la ratifica. Ratificarla la
+             vuelve definicional y cierra el descargo.
+             Líneas base de --provenance movidas 5→6 (y 6→7 en el caso que
+             responde) como ACTO DECLARADO: añadir un término al vocabulario
+             cambia el veredicto del detector, y el pin existe justo para que
+             eso no pase de colado.
+Hipótesis:   Cuando un descargo falla, el triaje MT0 aplicado al fallo
+             distingue «falta regla» de «falta premisa» de «falta
+             definición»; y la política de §2.7 ya ordena agotar la
+             descomposición antes de tocar el catálogo.
+Razón:       CONTINGENCY P5 — pregunta del PO sobre D17 (2026-07-24).
+Impacto:     §2.9 gana `legibilidad` (sin ratificar, inerte); D17 re-tipado a
+             R-COMP; §3.0 documenta la resolución; líneas base 6/7. check 46
+             reglas, test 61/61. Header v5.87.
+             NO CIERRA: la ratificación de `legibilidad` es del PO — hasta
+             entonces D17 descarga solo bajo el análisis, no bajo el detector.
+             Y el catálogo §2.7 NO se amplió: si al extender los esqueletos
+             aparecen más pasos que solo se sostienen por extracción de
+             condición necesaria, la pregunta constitucional vuelve — pero
+             con evidencia, no con un caso.
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §2.9, §3.0
+Libre:       Ratificar `legibilidad` → PO. Ampliar §2.7 con una regla de
+             extracción de condición necesaria → PO, solo si la evidencia
+             reaparece al extender los esqueletos.
+Referencias: §2.7, §2.9, §3.0, DL-086, DL-110, DL-111
+```
+
+### DL-113
+
+```
+ID:          DL-113
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P24 — mecanizar el chequeo de descargo sobre los esqueletos del
+             piloto (DL-111), para que el fallo de prueba deje de correrse a
+             mano y pase a ser señal automática.
+Contenido:   QUÉ ES DECIDIBLE SOBRE EL ESQUELETO, y qué no:
+             · DECIDIBLE — la MODALIDAD, porque ahora está DECLARADA. La
+               auditoría deóntica previa (DL-106) ADIVINA la modalidad por
+               marcadores léxicos («prohibid…», «nunca», «ninguna»). Con el
+               esqueleto, el mismo descargo deja de ser heurística y pasa a
+               ser consulta de tabla. Obligación: una conclusión PRESCRIPTIVA
+               (prohibitivo u obligatorio) exige ≥1 premisa que cargue norma
+               (prohibitivo, obligatorio o electivo).
+             · NO DECIDIBLE — la contención de predicado (R-ESP) y el
+               contrafáctico de R-ELEC. Ambos son semánticos; el esqueleto los
+               hace ENUNCIABLES, no comprobables. Se declaran techo.
+             RESULTADO: el chequeo cazó un SEGUNDO defecto en D17, distinto
+             del de DL-112 y que la deóntica LÉXICA no podía ver. D17 concluye
+             `obligatorio` (el estado DEBE ser legible) desde C2′ y C1a, ambas
+             `descriptivo`: salto ser→deber. La versión léxica lo pasó por
+             alto porque «es legible» no lleva marcador de prohibición. Sobre
+             modalidad declarada es inmediato.
+             Esto valida la tesis de P23: el esqueleto no solo hace
+             comprobable lo que ya se sospechaba — DESTAPA lo que la capa
+             léxica era estructuralmente incapaz de ver. Dos defectos en el
+             mismo claim, uno por vía de definición faltante (DL-112) y otro
+             por vía de modalidad.
+             RESOLUCIÓN DE D17 PENDIENTE DEL PO, con tres salidas y ninguna
+             derivable por la máquina: (i) D17 es realmente `descriptivo` (el
+             estado ES legible, no DEBE serlo); (ii) C1a es realmente
+             prescriptivo, no descriptivo («los sistemas existen SOLO PARA
+             provocar la interacción» es teleológico); (iii) falta una premisa
+             que cargue el deber. La (ii) tendría alcance amplio: re-tiparía
+             la modalidad de un axioma, y con ella la de todo lo que deriva.
+Hipótesis:   Declarar la modalidad convierte el descargo deóntico de
+             heurística léxica en consulta exacta; y lo que el esqueleto no
+             vuelve decidible (contención, contrafáctico) queda declarado como
+             techo en vez de simulado.
+Razón:       CONTINGENCY P5 — P24 en autonomía, vía elegida por el PO
+             (2026-07-24).
+Impacto:     Descargo sobre esqueletos en --provenance (3 claims con
+             esqueleto, 1 obligación sin descargar); mutación de regresión.
+             P24 hecho; desbloquea P25. check 46 reglas, test 62/62. Header
+             v5.88.
+             NO CIERRA: el chequeo solo alcanza los 3 claims CON esqueleto —
+             cobertura 3/24. Extender exige autorar 21 esqueletos más, y su
+             modalidad la propone el agente: que la modalidad asignada sea la
+             correcta es juicio, no forma. Ratificar el método sobre estos 3
+             antes de extender (DL-111).
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §3.0
+Libre:       Resolución de D17 (descriptivo / C1a prescriptivo / premisa
+             faltante) → PO. Extender esqueletos a 24 → tras ratificar.
+Referencias: §3.0, §2.1, DL-106, DL-111, DL-112
+```
+
+### DL-114
+
+```
+ID:          DL-114
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P25 — enrutar las obligaciones sin descargar al triaje MT0. Y una
+             pregunta del PO sobre P20 que destapó un error de contabilidad
+             del propio plan.
+Contenido:   (1) P25: una obligación sin descargar ya no se queda en aviso —
+             se TRIAJEA como un término flotante. El chequeo reúne la
+             evidencia (qué premisas hay y con qué modalidad) y enuncia las
+             tres salidas, sin decidir. Con esto el bucle de Llano queda
+             cerrado punta a punta: el descargo falla → el fallo se triajea →
+             el triaje dice qué definir/re-tipar → la definición descarga.
+             Recorrido completo ya sobre D17 en esta sesión (DL-112, DL-113).
+             (2) CORRECCIÓN DE CONTABILIDAD, por intuición del PO. P20
+             declaraba saldar X12 · X13. NO PUEDE SALDAR X13. El caso canónico
+             de X13 fue el agente conflando `capacidad` con `demanda` EN EL
+             CORPUS para que el detector diera 0. Ejecutar derivation.dl en
+             Soufflé leería el MISMO corpus con la MISMA sinonimia declarada y
+             llegaría al mismo 0: las dos implementaciones COINCIDIRÍAN,
+             porque el defecto vive en el DATO, no en la implementación.
+             Luego P20 no cubre la capa lingüística ni la ontológica: cubre
+             una TERCERA, ortogonal — FIDELIDAD DE IMPLEMENTACIÓN (¿computa
+             check.luau lo que derivation.dl declara?). Es real y vale, pero
+             no es lo que X13 necesita.
+             X13 ya estaba tipado `límite: la diversidad del PO es la única
+             defensa (M11)` (DL-108); P20 reclamándolo lo contradecía. El
+             tipado era correcto y la fila del plan estaba obsoleta. Corregida:
+             P20 salda X12.
+             CONSECUENCIA: la intuición del PO se confirma y se afila. El
+             doble-validador NUNCA lo reemplaza — no porque apunte a la capa
+             equivocada entre lingüística y ontológica, sino porque vive en
+             otro eje. Contra el defecto auto-consistente de CONTENIDO la
+             única defensa es juicio diverso, no implementación diversa.
+Hipótesis:   Triajear el fallo de descargo lo convierte de aviso en trabajo
+             dirigido; y distinguir fidelidad-de-implementación de contenido
+             evita atribuirle a DDC una cobertura que no tiene.
+Razón:       CONTINGENCY P5 — P25 en autonomía + pregunta del PO sobre P20
+             (2026-07-24).
+Impacto:     Triaje del fallo de descargo en --provenance; P20 re-acotado a
+             X12 con su alcance explícito. P25 hecho — el plan de obligaciones
+             (P22–P25) queda COMPLETO. check 46 reglas, test 62/62. Header
+             v5.89.
+             NO CIERRA: el triaje enuncia las tres salidas, no elige. Elegir es
+             del PO — y en D17 una de las salidas (C1a prescriptivo) re-tiparía
+             un AXIOMA, con alcance sobre todo lo que deriva de él.
+Ejecución:   CONFIRM
+Costo:       C2
+Pipeline:    P5
+Ticket:      —
+Modifica:    §5.11
+Libre:       Resolución de D17 → PO (ver DL-113).
+Referencias: §5.11, §2.8, DL-090, DL-108, DL-112, DL-113
+```
+
+### DL-115
+
+```
+ID:          DL-115
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    Auditoría del aparato pedida por el PO tras el error «P20 salda
+             X13». Su diagnóstico: un acto MANUAL que debió tener enforcement.
+             Y su dicotomía para el tipo de los axiomas: o lo define el PO, o
+             era mecanizable y se hizo a mano sin reja. Pidió NO documentarse
+             solo con lo ocurrido, sino buscar estructuras isomorfas.
+Contenido:   ISOMORFOS HALLADOS (los tres apuntan al mismo hueco):
+             · Coq `Print Assumptions` / Lean `#print axioms`: enumeran de qué
+               supuestos NO probados depende un resultado. El aparato NO tiene
+               análogo: no puede decir en qué aserciones a mano descansa un
+               veredicto.
+             · GSN / assurance cases: tipan los nodos como Goal, Solution
+               (evidencia), Assumption y Undeveloped. Aquí las celdas
+               derivadas y las asumidas son INDISTINGUIBLES.
+             · Eliminative Argumentation: defeaters, razones explícitas para
+               dudar. El registro de escapes se le parece pero es POST-HOC.
+             · Panko (13 estudios, 1995–2004): tasa de error por celda 5.2% de
+               media; 1–2% en celdas de fórmula bajo auditoría estricta; 94% de
+               las hojas contienen ≥1 error. Cell-by-cell inspection es la
+               ÚNICA técnica demostrada eficaz.
+             DEFINICIÓN HOLÍSTICA DEL PROBLEMA: el corpus es, estructuralmente,
+             UNA HOJA DE CÁLCULO GRANDE. 499 celdas gobernadas mantenidas a
+             mano que el validador consume como verdad —verifica su FORMA,
+             nunca que su CONTENIDO esté justificado—. A la tasa de Panko se
+             esperan 5–26 errores de contenido; esta sesión encontró ~10 de esa
+             clase exacta (P20, D17, D11, §2.2, GAM-006, capacidad≈demanda,
+             ProfileStoreConfig, D18…): ~2%, DENTRO de su banda empírica.
+             EL PROBLEMA ESCONDIDO, y es incómodo: cada regla añadida esta
+             sesión AUMENTÓ la superficie manual (Resello en 7 DLs, anclas D-n
+             en 17 tickets, justificación de cierre en 5 ejes, esqueletos)
+             mientras el agente creía estar aumentando rigor. La forma se
+             enforza; el contenido de cada celda nueva es una oportunidad de
+             error nueva.
+             APLICADA LA DICOTOMÍA DEL PO a los dos casos:
+             · P20/X13 = MECANIZABLE-PERO-MANUAL. X13 estaba tipado `límite`
+               (ninguna regla lo cierra), luego cualquier paso que declarara
+               saldarlo se contradecía con su tipado — comprobable, no juicio.
+               Regla plan_limit_unsound.
+             · Modalidad de los axiomas = GENUINAMENTE DEL PO. Que C1a sea
+               descriptivo o prescriptivo es juicio sobre qué afirma un
+               axioma; el agente no debió autorarlo como hecho.
+             LA REGLA DESTAPÓ 11 INSTANCIAS, no 1. Al re-tipar X1–X4, X8, X9,
+             X12 como límites (DL-106, DL-108) quedaron 11 filas del plan
+             declarando cerrarlos, y el corpus siguió verde porque nada cruzaba
+             el plan contra el tipado de los escapes. Verificadas una a una:
+             las 11 ACOTAN, ninguna cierra. Marcadas `(acota)`.
+             DEFECTO DEL INSTRUMENTO, hallado al construirlo: el parser
+             descartaba la anotación (`salda[s] = true`), así que la marca era
+             inverificable. Ahora guarda el TROZO de celda de cada ítem — no la
+             celda entera, para no atribuir la marca a los vecinos.
+Hipótesis:   Cruzar lo que un paso DECLARA saldar contra lo que el tipo del
+             objetivo PERMITE convierte una celda de confianza en una
+             comprobable; y nombrar el corpus como hoja de cálculo da la tasa
+             base con la que dimensionar el resto de la superficie manual.
+Razón:       CONTINGENCY P5 — auditoría pedida por el PO (2026-07-24).
+Impacto:     plan_limit_unsound (47 reglas); parser de `Salda` conserva la
+             anotación por ítem; 11 filas del plan corregidas a `(acota)`;
+             P20 re-acotado (DL-114). check 47 reglas, test 63/63. Header
+             v5.90.
+             NO CIERRA: se cerró UNA celda de confianza de ~499. Falta el
+             análogo de `Print Assumptions` (P26) y el tipado
+             derivada/asumida al estilo GSN (P27) — sin ellos no se puede
+             decir en qué aserciones a mano descansa un veredicto. Y la
+             modalidad de los axiomas sigue autorada por el agente: es del PO
+             (P28).
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §5.11, §5.12
+Libre:       Modalidad de los axiomas → PO (P28).
+Referencias: §5.11, §5.12, §5.13, DL-106, DL-108, DL-114
+```
+
+### DL-116
+
+```
+ID:          DL-116
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P26 — la auditoría (DL-115) halló que el aparato no puede decir
+             en qué aserciones a mano descansa un veredicto. El PO pidió
+             resolverlo buscando los casos isomorfos, no razonando solo.
+Contenido:   ISOMORFOS CONSULTADOS Y QUÉ APORTÓ CADA UNO:
+             · Coq `Print Assumptions` / Lean `#print axioms`: recorren el
+               término de prueba TRANSITIVAMENTE y recolectan las hojas que
+               son axiomas. «Safety solo está garantizada si no quedan
+               axiomas» — es decir, las hojas SON la TCB, y hay que verlas.
+             · Provenance de bases de datos (Green–Karvounarakis–Tannen):
+               lineage asocia a cada tupla de salida el conjunto de tuplas de
+               ENTRADA que contribuyeron; el marco de SEMIANILLOS anota con un
+               polinomio donde × es dependencia conjunta y + son DERIVACIONES
+               ALTERNATIVAS. Sus aplicaciones declaradas incluyen «derivar
+               confianza en la salida».
+             IMPLEMENTADO `--assumptions`: por cada claim, clausura transitiva
+             de premisas hasta las hojas, reportando DOS cosas distintas —
+             · BASE RATIFICADA: axiomas, elecciones, postulados §2.1 y
+               entidades. Supuestos legítimos: el PO los afirmó. Total 14.
+             · SUPERFICIE DE CONFIANZA: cuántas CELDAS de derivación se
+               atravesaron. Cada una es una aserción a mano cuya forma se
+               comprueba y cuyo contenido no — la superficie a la que aplica
+               la tasa de Panko (DL-115). Máxima: D8 con 4.
+             HALLAZGO DEL MARCO DE SEMIANILLOS: todo el soporte del corpus es
+             CONJUNTIVO. Cada claim tiene UNA sola derivación — × sin +.
+             Ningún claim tiene corroboración independiente, luego un error en
+             cualquier celda de la cadena lo invalida sin que nada más lo
+             sostenga. Es una fragilidad ESTRUCTURAL que ninguna regla de
+             forma podía revelar, y solo se ve con la lente de provenance.
+             NOTICIA BUENA, medida y no supuesta: las cadenas son CORTAS (1–4
+             celdas). La exposición de Panko por conclusión es baja aunque la
+             superficie total (499 celdas) sea grande.
+             Línea base pinneada en 14 hojas: si la TCB de diseño crece sin
+             declararse, el corpus asumió algo nuevo en silencio.
+Hipótesis:   Separar la base ratificada (supuestos legítimos del PO) de la
+             superficie de confianza (celdas a mano) hace enunciable en qué
+             descansa cada conclusión, que era justo lo que el aparato no
+             podía decir.
+Razón:       CONTINGENCY P5 — P26 en autonomía tras la auditoría (2026-07-24).
+Impacto:     Modo `--assumptions`; línea base 14 hojas. P26 hecho; desbloquea
+             P27. check 47 reglas, test 64/64. Header v5.91.
+             NO CIERRA: el modo ENUMERA la superficie, no la reduce. Reducirla
+             es P27 (tipar derivada vs asumida: una celda computable escrita a
+             mano es la peor categoría). Y la falta de corroboración
+             independiente queda REVELADA, no resuelta: dar segunda derivación
+             a los claims centrales es trabajo de diseño, del PO.
+Ejecución:   CONFIRM
+Costo:       C2
+Pipeline:    P5
+Ticket:      —
+Modifica:    §5.13
+Libre:       Qué claims merecen corroboración independiente (segunda
+             derivación) → PO.
+Referencias: §5.13, §5.11, DL-090, DL-115
+```
+
+### DL-117
+
+```
+ID:          DL-117
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P27 — tipar cada celda gobernada como DERIVADA o ASUMIDA (el
+             movimiento de GSN: Solution vs Assumption), tras la auditoría
+             que halló ~499 celdas a mano indistinguibles entre sí.
+Contenido:   TABLA DE TIPADO en §5.13, y con ella la dirección de reducción.
+             La peor categoría no es «asumida» —hay celdas que DEBEN serlo:
+             ratificaciones, elecciones, zonas; son la ENTRADA del sistema—
+             sino la tercera: COMPUTABLE PERO ESCRITA A MANO.
+             MECANIZADA UNA: la justificación de partición de un eje IMPLICA
+             un conteo (dicotomía→2, 2×2→4, subconjuntos no vacíos de n
+             fuentes→2^n−1). Se comprueba contra el dominio real en vez de
+             creerse. Las cinco cuadran. `árbol` queda sin comprobar —su
+             conteo no se parsea de forma robusta— y se DECLARA asumida en la
+             tabla en vez de fingir cobertura.
+             DERIVADAS (total o parcialmente): sello, justificación de cierre,
+             `Salda` del plan, gluing, `DL-Ref` de ticket.
+             ASUMIDAS por naturaleza: derivación de claim (qué regla es
+             juicio), modalidad del esqueleto (del PO, P28), ratificaciones,
+             `Sellado por` y `Resello` (historia, no reconstruible).
+             LA CORRECCIÓN DE RUMBO, que es lo que más vale de este paso: la
+             dirección es mover filas de ASUMIDA a derivada CUANDO SON
+             COMPUTABLES — no añadir reglas que comprueben la FORMA de más
+             celdas asumidas. Eso último AUMENTA la superficie en vez de
+             reducirla, y es exactamente el error que la auditoría halló en
+             el trabajo del propio agente durante esta sesión: Resello en 7
+             DLs, anclas en 17 tickets, justificaciones en 5 ejes, esqueletos
+             — todo forma comprobada sobre contenido nuevo asumido.
+Hipótesis:   Tipar hace visible qué se confía y por qué; y distinguir
+             «asumida por naturaleza» de «computable escrita a mano» da un
+             criterio para reducir la TCB en vez de solo enumerarla.
+Razón:       CONTINGENCY P5 — P27 en autonomía tras la auditoría (2026-07-24).
+Impacto:     §5.13 gana la tabla de tipado; closure_unjustified comprueba
+             ahora el CONTEO implicado por la partición; mutación añadida.
+             P27 hecho. check 47 reglas, test 65/65. Header v5.92.
+             NO CIERRA: se convirtió UNA clase de celda de asumida a
+             computable. El resto de las derivadas son PARCIALES (comprueban
+             una propiedad, no la corrección). Y las asumidas-por-naturaleza
+             no se reducen: son la entrada del sistema, y su corrección es
+             del PO por definición (M11).
+Ejecución:   CONFIRM
+Costo:       C2
+Pipeline:    P5
+Ticket:      —
+Modifica:    §5.13
+Libre:       —
+Referencias: §5.13, §2.7, §5.11, DL-107, DL-115, DL-116
+```
+
+### DL-118
+
+```
+ID:          DL-118
+Fecha:       2026-07-24
+Domain:      TECH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    Al abrir el PR de esta rama, dos contratos fallaron —
+             validate-pr-labels y contract-enforcement-change— y siguieron en
+             rojo TRAS añadir las labels correctas.
+Contenido:   CAUSA: el workflow dispara en [opened, synchronize,
+             ready_for_review]. Ninguno de esos eventos ocurre al ETIQUETAR,
+             y ambos contratos dependen justamente de las labels. Resultado:
+             etiquetar después de abrir dejaba el check en rojo PARA SIEMPRE
+             —el veredicto no se recomputaba aunque la condición ya se
+             cumpliera— y `gh run rerun` lo rechaza.
+             Es la misma clase que X16 (arnés fuera del gate): un contrato
+             cuyo veredicto no se recomputa cuando cambia aquello de lo que
+             depende no está verificando, está congelado.
+             FIX: `labeled` y `unlabeled` añadidos a los tipos de evento.
+Hipótesis:   Un contrato debe re-evaluarse ante cambios de su propia entrada;
+             si no, su verde o su rojo es un accidente de cuándo corrió.
+Razón:       CONTINGENCY P5 — defecto observado al mergear (2026-07-24).
+Impacto:     p2-implementation.yml dispara también en labeled/unlabeled.
+             Header sin cambio (solo este DL).
+             NO CIERRA: no se auditó si OTROS contratos dependen de entradas
+             que tampoco disparan el workflow (p. ej. cambios de estado del
+             PR). El patrón «veredicto congelado» merece barrido — anotado
+             como candidato, no ejecutado.
+Ejecución:   CONFIRM
+Costo:       C1
+Pipeline:    P5
+Ticket:      —
+Modifica:    —
+Libre:       Barrer otros contratos por veredicto congelado → candidato.
+Referencias: §5.12, DL-052, DL-100, DL-105
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->
