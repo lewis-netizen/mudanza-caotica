@@ -6389,4 +6389,66 @@ Libre:       Extender `derivation.dl` a las 31 reglas restantes → tras ver el
 Referencias: §5.11, §5.13, DL-090, DL-114, DL-118
 ```
 
+### DL-120
+
+```
+ID:          DL-120
+Fecha:       2026-07-24
+Domain:      TECH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    X17 se había registrado como «pendiente de playtest» (DL-101).
+             Al priorizar el trabajo se comprobó que NO lo estaba: era
+             verificable LEYENDO el código, y estaba confirmado.
+Contenido:   EL DEFECTO, en el núcleo puro:
+                 if facts.isLarge and not facts.supportAvailable then
+                     return "ignore"
+                 end
+             Eso ES la cerradura que D8 prohíbe («una regla que impide iniciar
+             la interacción está prohibida: impone lo que no emana de la
+             entidad»). Y `evaluateSupport` devolvía `drop` al vencer un
+             timeout — la caída forzada que DL-047 derogó.
+             TRES AGRAVANTES:
+             · El contrato de §4.13 YA DECÍA lo correcto: «un large es pickup
+               por el líder aun sin soporte». La implementación contradecía su
+               propia declaración. `contract_missing` no lo vio porque
+               comprueba que la función EXISTA, no que HAGA lo declarado — X17
+               exacto, conformance ontológica M0↔M1.
+             · Había SPECS EN VERDE consagrándolo («large SIN soporte →
+               ignore»). El arnés no protegía del defecto: lo fijaba.
+             · El MISMO ARCHIVO cita el principio correcto 60 líneas más
+               abajo, en `carryEfficiency`: «un factor 0 equivaldría a
+               bloquear el inicio del carry — y una regla que impide iniciar
+               está prohibida (D8, C3)». El fichero contenía el principio y su
+               violación a la vez.
+             ARREGLADO: la compuerta se retira (un large es pickup siempre; la
+             resistencia la aporta carryEfficiency: 0.5 solo, 1 con soporte).
+             `evaluateSupport` pasa de keep/reassign/grace/drop a
+             keep/reassign/degraded — sin tolerancia ni timeout, porque sin
+             caída forzada no queda nada que temporizar. CarrySupport deja de
+             soltar y solo narra la transición. `supportTimeout` queda como
+             residuo en las definiciones.
+             Specs reescritos: los 4 que fijaban el modelo derogado ahora
+             afirman lo contrario, más uno que exige que NINGUNA entrada
+             produzca `drop`. 87 specs en verde.
+Hipótesis:   Un defecto de comportamiento sobrevive a specs y contratos
+             cuando el arnés fija la conducta observada en vez de la
+             declarada; leer el contrato ANTES que el test lo destapa.
+Razón:       CONTINGENCY P5 — X17, priorizado por el PO (2026-07-24).
+Impacto:     CarryRules.decideInteraction sin compuerta; evaluateSupport sin
+             caída; CarrySupport sin drop. 87 specs (antes 88 con 4 fijando lo
+             prohibido). X17 saldado por CÓDIGO, no por playtest.
+             NO CIERRA: GAM-005 (aplicar carryEfficiency como factor de
+             WalkSpeed) sigue TODO — hoy la degradación se decide y se narra,
+             pero aún no se SIENTE en el juego. Y el playtest sigue siendo el
+             único juez de si 0.5 es la curva correcta (Libre de DL-101).
+Ejecución:   CONFIRM
+Costo:       C2
+Pipeline:    P2
+Ticket:      GAM-006, GAM-007
+Modifica:    —
+Libre:       Curva de degradación (0.5) → playtest.
+Referencias: §4.13, §3.0, DL-047, DL-092, DL-101
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

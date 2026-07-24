@@ -43,17 +43,19 @@ return function(CarryRules)
         it("jugador ya carga otro → ignore", function()
             expect(CarryRules.decideInteraction(facts({ alreadyCarrying = true }), STATES)).to.equal("ignore")
         end)
-        it("large SIN soporte → ignore (el carry no comienza sin soporte, GAM-006)", function()
-            expect(CarryRules.decideInteraction(facts({ isLarge = true, supportAvailable = false }), STATES)).to.equal(
-                "ignore"
-            )
-        end)
         it("delivered → ignore", function()
             expect(CarryRules.decideInteraction(facts({ state = "delivered" }), STATES)).to.equal("ignore")
         end)
     end)
 
-    describe("decideInteraction — large con soporte (GAM-006)", function()
+    describe("decideInteraction — large (GAM-006)", function()
+        it("large SIN soporte → PICKUP: el líder siempre puede iniciar (D8)", function()
+            -- Bloquear el inicio es la cerradura que D8 prohíbe. La resistencia
+            -- la aporta carryEfficiency (0.5 en solitario), no una compuerta.
+            expect(CarryRules.decideInteraction(facts({ isLarge = true, supportAvailable = false }), STATES)).to.equal(
+                "pickup"
+            )
+        end)
         it("large CON soporte en rango → pickup", function()
             expect(CarryRules.decideInteraction(facts({ isLarge = true, supportAvailable = true }), STATES)).to.equal(
                 "pickup"
@@ -95,48 +97,36 @@ return function(CarryRules)
 
     describe("evaluateSupport (GAM-007)", function()
         local function supportFacts(overrides)
-            local f = {
-                currentSupportInRange = false,
-                replacementId = nil,
-                lostSince = nil,
-                now = 100,
-                timeout = 3,
-            }
+            local f = { currentSupportInRange = false, replacementId = nil }
             for k, v in pairs(overrides) do
                 f[k] = v
             end
             return f
         end
 
-        it("soporte actual en rango → keep, tolerancia reseteada", function()
-            local action, lostSince =
-                CarryRules.evaluateSupport(supportFacts({ currentSupportInRange = true, lostSince = 99 }))
-            expect(action).to.equal("keep")
-            expect(lostSince).to.equal(nil)
+        it("soporte actual en rango → keep", function()
+            expect(CarryRules.evaluateSupport(supportFacts({ currentSupportInRange = true }))).to.equal("keep")
         end)
         it("soporte fuera pero hay reemplazo en rango → reassign", function()
-            local action, lostSince = CarryRules.evaluateSupport(supportFacts({ replacementId = 42 }))
-            expect(action).to.equal("reassign")
-            expect(lostSince).to.equal(nil)
+            expect(CarryRules.evaluateSupport(supportFacts({ replacementId = 42 }))).to.equal("reassign")
         end)
-        it("sin soporte por primera vez → grace, arranca la tolerancia", function()
-            local action, lostSince = CarryRules.evaluateSupport(supportFacts({ now = 100 }))
-            expect(action).to.equal("grace")
-            expect(lostSince).to.equal(100)
+        it("sin soporte → DEGRADED, nunca drop: perder soporte degrada (D8)", function()
+            -- Obligar a soltar por perder soporte es la misma cerradura que D8
+            -- prohíbe. La eficiencia baja; el objeto permanece cargado.
+            expect(CarryRules.evaluateSupport(supportFacts({}))).to.equal("degraded")
         end)
-        it("sin soporte dentro de la tolerancia → grace, lostSince persiste", function()
-            local action, lostSince = CarryRules.evaluateSupport(supportFacts({ lostSince = 98, now = 100 }))
-            expect(action).to.equal("grace")
-            expect(lostSince).to.equal(98)
+        it("el soporte vuelve → keep (el carry continúa sin interrupción)", function()
+            expect(CarryRules.evaluateSupport(supportFacts({ currentSupportInRange = true }))).to.equal("keep")
         end)
-        it("sin soporte más allá del timeout → drop", function()
-            local action = CarryRules.evaluateSupport(supportFacts({ lostSince = 96, now = 100, timeout = 3 }))
-            expect(action).to.equal("drop")
-        end)
-        it("el soporte vuelve antes del timeout → keep (el carry continúa)", function()
-            local action =
-                CarryRules.evaluateSupport(supportFacts({ currentSupportInRange = true, lostSince = 98, now = 100 }))
-            expect(action).to.equal("keep")
+        it("ninguna entrada produce `drop`: no hay caída por pérdida de soporte", function()
+            local cases = {
+                { currentSupportInRange = true },
+                { replacementId = 7 },
+                {},
+            }
+            for _, c in ipairs(cases) do
+                expect(CarryRules.evaluateSupport(supportFacts(c)) ~= "drop").to.equal(true)
+            end
         end)
     end)
 

@@ -60,11 +60,10 @@ end
 
 -- ─── Tick de vigilancia (GAM-007) ──────────────────────────────────────────────
 
-local function checkTick(ctx: Ctx, now: number)
+local function checkTick(ctx: Ctx)
     local Players = game:GetService("Players")
     local ObjectManager = getObjectManager()
     local Catalog = getCatalog()
-    local toDrop: { any } = {}
 
     for userId, entry in pairs(ctx.entries()) do
         local obj = ObjectManager.getObject(entry.instanceId)
@@ -73,9 +72,11 @@ local function checkTick(ctx: Ctx, now: number)
         if not def or def.Size ~= "large" or not part then
             continue
         end
+        -- `supportTimeout` ya no se lee: sin caída forzada no hay nada que
+        -- temporizar (D8, DL-047). La propiedad queda en las definiciones como
+        -- residuo del modelo derogado.
         local supportRange = def.Properties.supportRange
-        local timeout = def.Properties.supportTimeout
-        if type(supportRange) ~= "number" or type(timeout) ~= "number" then
+        if type(supportRange) ~= "number" then
             continue
         end
 
@@ -92,39 +93,30 @@ local function checkTick(ctx: Ctx, now: number)
             replacementId = CarrySupport.findSupportUserId(ctx, entry.player, part.Position, supportRange)
         end
 
-        local action, lostSince = getCarryRules().evaluateSupport({
+        local action = getCarryRules().evaluateSupport({
             currentSupportInRange = currentInRange,
             replacementId = replacementId,
-            lostSince = entry.lostSince,
-            now = now,
-            timeout = timeout,
         })
 
-        local wasLost = entry.lostSince ~= nil
-        entry.lostSince = lostSince
+        local wasDegraded = entry.degraded == true
+        entry.degraded = (action == "degraded")
 
         if action == "reassign" then
             ctx.applySupport(userId, entry, replacementId)
         end
 
-        if (action == "keep" or action == "reassign") and wasLost then
-            -- El refuerzo llegó antes del timeout — el carry continúa (GAM-007)
+        -- El objeto NUNCA cae por perder soporte (D8, DL-047): degrada y sigue.
+        -- Solo se narra la transición, para que el Summary tenga el evento sin
+        -- que el gameplay imponga una cerradura.
+        if (action == "keep" or action == "reassign") and wasDegraded then
             if ctx.recordStoryEvent then
                 ctx.recordStoryEvent("SupportRestored", { instanceId = entry.instanceId })
             end
-        elseif action == "grace" and not wasLost then
+        elseif action == "degraded" and not wasDegraded then
             if ctx.recordStoryEvent then
                 ctx.recordStoryEvent("SupportLost", { instanceId = entry.instanceId })
             end
-        elseif action == "drop" then
-            -- No mutar entries durante la iteración — se aplica después
-            table.insert(toDrop, entry.player)
         end
-    end
-
-    for _, player in ipairs(toDrop) do
-        ctx.log:info("Soporte perdido más de la tolerancia — el objeto cae (GAM-007)")
-        ctx.drop(player)
     end
 end
 
@@ -139,7 +131,7 @@ function CarrySupport.start(ctx: Ctx)
             if not ctx.isActive() then
                 return
             end
-            checkTick(ctx, os.clock())
+            checkTick(ctx)
         end
     end)
 end

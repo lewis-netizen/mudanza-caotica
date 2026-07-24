@@ -414,7 +414,7 @@ CarryManager aplica `CarryRules.carryEfficiency(demand, carriers)` como factor d
 
 ```
 Deriva de:   §3.3 (pooling: demanda > capacidad individual) + §4.4 (CarryManager) [D6]
-DL-Ref:      DL-046, DL-047, DL-092 (carryEfficiency), DL-062 (D8: nunca gate), DL-101
+DL-Ref:      DL-046, DL-047, DL-092 (carryEfficiency), DL-062 (D8: nunca gate), DL-101, DL-120
 Domain:      TECH
 Estado:      TODO
 Semana:      2
@@ -442,7 +442,7 @@ Elección de soporte pura (`CarryRules.chooseSupport`). ⚠ La versión previa a
 
 ```
 Deriva de:   §3.3 (perder soporte degrada, no obliga a soltar) + §4.4 [D6]
-DL-Ref:      DL-046, DL-047, DL-092, DL-101
+DL-Ref:      DL-046, DL-047, DL-092, DL-101, DL-120
 Domain:      TECH
 Estado:      TODO
 Semana:      2
