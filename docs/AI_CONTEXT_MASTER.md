@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.85 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.86 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -451,6 +451,28 @@ Esto **no** vuelve el entailment "no binarizable" (corrección de metamodelado, 
 ### 3.0 Claims de Diseño (F8, DL-061)
 
 **Esta tabla es la capa normativa de §3.** Los claims se autoran en forma (M4): cada uno cita una regla del catálogo §2.7 sobre premisas que resuelven a axiomas (`C1a`…), elecciones (`E1`…) o claims (`[D-n]`, `[Nombre]` de §2.1). Las subsecciones §3.1–§3.9 son **comentario no normativo**: explican y ejemplifican estos claims, no fundan nada. Verificado por las mismas reglas F8 que §2.1 (`claim_*`) más totalidad (`unclaimed_section`: toda subsección de §3 tiene ≥1 claim o marcador legítimo).
+
+**Esqueletos formales — PILOTO (P23, DL-111).** El descargo de §2.1 no es comprobable sobre prosa: hace falta el mínimo de estructura que lo vuelva decidible. El esqueleto no formaliza el claim entero (no es lógica completa) — extrae las cuatro coordenadas de las que dependen las condiciones de descargo. Piloto sobre 3 claims, uno por regla, elegidos por poner a prueba justo donde la vía léxica falló.
+
+| Claim | Sujeto | Predicado | Modalidad | Alcance |
+|---|---|---|---|---|
+| D8 | regla que impide iniciar la interacción | está prohibida | prohibitivo | universal |
+| ↑ [D23] | lo que no cuenta como acoplamiento | no puede ser restricción impuesta | prohibitivo | universal |
+| ↑ C1a | jugadores / sistemas | son el contenido; existen para provocar la interacción | descriptivo | universal |
+| ↑ C3 | restricción | intrínseca se vive oportunidad, impuesta se vive cerradura | descriptivo | universal |
+| D14 | el juego ante el fallo | no castiga | prohibitivo | universal |
+| ↑ C3 | restricción | (ídem) | descriptivo | universal |
+| ↑ E3 | tratamiento de la derrota (A3) | `ausente` | electivo | universal |
+| D17 | el estado del juego | es legible para el jugador | obligatorio | universal |
+| ↑ C2′ | la decisión compartida | vive entre lo determinado y lo aleatorio | descriptivo | universal |
+
+**Descargo del piloto, corrido a mano.** Tres resultados, y los tres informativos:
+
+- **D8 (R-COMP) — DESCARGA.** Cobertura: el predicado prohibitivo viene de `[D23]`; el sujeto toma `interacción` de C1a y el par intrínseco/impuesto de C3. Contribución: `[D23]` aporta la MODALIDAD, C1a el objeto del acto impedido, C3 la distinción que sostiene «impone lo que no emana». **Las tres aportan estructuralmente** — y `[D23]` es justo la que el chequeo léxico marcó ociosa (por `impone`/`impuesta`). El esqueleto corrige ese falso positivo: la vía estructural ve lo que la de superficie no.
+- **D14 (R-ELEC) — DESCARGA.** La prueba de «la elección debe cargar» es contrafáctica y decidible sobre el dominio del eje: con `E3 = castigada`, el enunciado «no castiga» sería FALSO. Luego la elección carga y el claim está bien tipado como electivo.
+- **D17 (R-ESP) — NO DESCARGA (señal).** R-ESP exige *sin predicado nuevo*. El predicado `es legible` no está en C2′, cuyo predicado es *vive entre lo determinado y lo aleatorio*. El paso real no es restringir alcance sino **extraer una condición necesaria** (la ambigüedad interpretable EXIGE legibilidad; sin ella es ruido). Eso no es especialización. **Candidato a mal tipado**: o D17 es R-COMP con una premisa que aporte la legibilidad, o el catálogo §2.7 necesita una regla para extracción de condición necesaria. Cuál de las dos es juicio del PO (proponedor/ratificador).
+
+Este es el fallo de prueba que la vía de obligaciones buscaba: no un error de forma, sino una inferencia cuya validez no se sostiene bajo la regla que declara — y que ninguna regla léxica podía ver.
 
 **Sello (DL-063).** Cada claim porta el hash de su propio enunciado. Lo sellado es el **enunciado**, no la fila: reubicar un claim no altera su sello, reescribirlo sí (`claim_seal_mismatch`). Re-sellar es el acto que declara una **remodelación** — sin él, cambiar un compromiso de diseño es indistinguible de un refactor cosmético. Al remodelar legítimamente, `lune run tools/derivation-graph/check.luau --seals` emite los sellos nuevos. El sello no dice que el contenido sea correcto (eso es Z1): dice que el cambio se hizo visible.
 
@@ -1830,7 +1852,7 @@ La respuesta que da la literatura no es recursión infinita sino **minimizar la 
 | P19 | Reducir la TCB (§5.13): mover parsers de confiados a comprobados con invariantes de forma | — | X12 | hecho (DL-095) |
 | P18 | Ratificar el re-tipado de Z1 (se reveló como dos capas) y si X9 merece zona propia | — | Z1 | pospuesto (PO 2026-07-23) |
 | P22 | Declarar la CONDICIÓN DE DESCARGO de cada regla R-* (hoy están tipadas solo por aridad: 0/1/≥2 premisas; ninguna dice qué debe cumplirse para que la inferencia sea válida) | — | Z1 | hecho (DL-110) |
-| P23 | Esqueleto formal por claim (sujeto · predicado · modalidad · alcance) — el mínimo que hace COMPROBABLE un descargo sin lógica completa. Piloto sobre 3 claims antes de extender | P22 | Z1 | pendiente |
+| P23 | Esqueleto formal por claim (sujeto · predicado · modalidad · alcance) — el mínimo que hace COMPROBABLE un descargo sin lógica completa. Piloto sobre 3 claims antes de extender | P22 | Z1 | hecho (DL-111) |
 | P24 | Chequeo de descargo: obligación no descargada = SEÑAL de qué falta definir (el movimiento de Llano: el fallo dirige el descubrimiento) | P23 | Z1 | pendiente |
 | P25 | Enrutar obligaciones no descargadas al triaje MT0, para que el fallo de prueba alimente la cola de refinamiento igual que un término flotante | P24 | X1 | pendiente |
 

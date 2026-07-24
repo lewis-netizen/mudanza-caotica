@@ -5808,4 +5808,71 @@ Libre:       Qué 3 claims pilotea P23 → se propondrá con el piloto.
 Referencias: §2.1, §2.10, §5.11, DL-055, DL-075, DL-103
 ```
 
+### DL-111
+
+```
+ID:          DL-111
+Fecha:       2026-07-24
+Domain:      DESIGN
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P23 — esqueleto formal por claim, el mínimo que vuelve
+             COMPROBABLE un descargo (DL-110) sin exigir lógica completa.
+             Piloto sobre 3 claims antes de extender a los 24.
+Contenido:   ESQUELETO = cuatro coordenadas (sujeto · predicado · modalidad ·
+             alcance). No formaliza el claim: extrae aquello de lo que las
+             condiciones de descargo dependen. Piloto: D8 (R-COMP), D14
+             (R-ELEC), D17 (R-ESP) — uno por regla, elegidos por poner a
+             prueba donde la vía léxica falló.
+             TRES RESULTADOS, LOS TRES INFORMATIVOS:
+             · D8 DESCARGA. [D23] aporta la MODALIDAD prohibitiva, C1a el
+               objeto del acto impedido, C3 la distinción intrínseco/impuesto.
+               [D23] era justo la premisa que el chequeo léxico marcó ociosa
+               (impone/impuesta, morfología irregular). EL ESQUELETO CORRIGE
+               ESE FALSO POSITIVO: la vía estructural ve lo que la de
+               superficie no. Valida la premisa del piloto.
+             · D14 DESCARGA. «La elección debe cargar» resulta una prueba
+               CONTRAFÁCTICA decidible sobre el dominio del eje: con
+               E3=`castigada`, «el juego no castiga» sería FALSO. Luego la
+               elección carga. Que A3 sea dominio cerrado con partición
+               demostrada (DL-107) es lo que hace decidible el contrafáctico —
+               P14 habilitó esto sin saberlo.
+             · D17 NO DESCARGA — SEÑAL. R-ESP exige «sin predicado nuevo»,
+               pero `es legible` no está en C2′ (`vive entre lo determinado y
+               lo aleatorio`). El paso real no es restringir alcance sino
+               EXTRAER UNA CONDICIÓN NECESARIA (la ambigüedad interpretable
+               exige legibilidad). Eso no es especialización.
+             D17 es el primer FALLO DE PRUEBA del proyecto: no un error de
+             forma —el validador lo da por bueno, aridad 1 y premisa
+             existente— sino una inferencia cuya validez no se sostiene bajo
+             la regla que declara. Ninguna regla léxica podía verlo.
+             DOS SALIDAS, y elegir es del PO: (a) D17 es R-COMP con una
+             premisa que aporte la legibilidad; (b) el catálogo §2.7 carece de
+             una regla para extracción de condición necesaria. (b) es
+             constitucional (§2.7 dice que añadir una regla es acto del PO).
+Hipótesis:   Cuatro coordenadas bastan para decidir los descargos declarados,
+             sin lógica completa; y el esqueleto ve contribución estructural
+             donde la superficie produce falsos positivos.
+Razón:       CONTINGENCY P5 — P23 en autonomía, vía elegida por el PO
+             (2026-07-24).
+Impacto:     §3.0 gana el piloto de esqueletos + su descargo corrido a mano.
+             P23 hecho; desbloquea P24 (mecanizar el chequeo). check 46
+             reglas, test 61/61. Header v5.86.
+             NO CIERRA: el descargo del piloto se corrió A MANO — mecanizarlo
+             es P24. Y el esqueleto lo AUTORA el agente: que las cuatro
+             coordenadas de un claim sean las correctas es juicio, no forma.
+             Ahí está el techo declarado en DL-110: el agente propone, el PO
+             ratifica. Extender a los 24 claims solo tras ratificar el método
+             sobre estos 3.
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §3.0
+Libre:       Resolución de D17 (R-COMP con premisa nueva vs regla nueva en
+             §2.7) → PO. Extender el esqueleto a los 24 claims → tras
+             ratificar el método.
+Referencias: §3.0, §2.1, §2.7, DL-107, DL-110
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->
