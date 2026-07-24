@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.95 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.96 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -460,6 +460,24 @@ No dice que lo no marcado **sea** descriptivo: dice que el sistema lo **trata** 
 **La modalidad viene del predicado principal**, nunca de una expresión subordinada o citada. «La calidad del loop es la frecuencia de momentos *que cuentan como* contenido» **no es** constitutivo: lo constitutivo está siendo **referenciado**, no enunciado.
 
 **Justificación ≠ modalidad.** Son preguntas distintas: de qué se deriva un claim, y qué TIPO de enunciado es. Un claim perfectamente justificado puede seguir siendo descriptivo — que D17 descargue desde C1a no lo vuelve obligatorio.
+
+**El criterio que fundamenta la taxonomía (DL-124).** Dos, de Searle, y ambos externos al proyecto:
+
+- **Test de violabilidad.** Una regla **constitutiva no puede violarse**; una regulativa sí. Enrocar con las piezas equivocadas no viola la regla del enroque: **no es enrocar**. Aplicado aquí: si un Summary mostrara puntuación, ¿*no sería* un Summary, o sería un Summary **defectuoso**? Lo segundo — luego D19 es regulativo, no constitutivo. Si un «contrato de UX» fuera un juicio de gusto, no sería un contrato defectuoso: **no sería un contrato**, porque no puede comprobarse — luego D18 es constitutivo.
+- **Dirección de ajuste.** `word-to-world` (las palabras se ajustan al mundo) → descriptivo; `world-to-word` (el mundo se ajusta a las palabras) → prescriptivo; **ambas a la vez** → declaración, que es la forma constitutiva. Esto explica POR QUÉ el catálogo de formas verbales funciona, en vez de que funcione por accidente.
+
+**Dimensión de nivel, separada de la modalidad (PO, DL-124).** D20 —«los criterios de éxito se miden; no se derivan»— no rompía la taxonomía por faltarle una modalidad, sino **por pertenecer a otro nivel de discurso**: no habla del juego, habla de *cómo obtenemos conocimiento sobre el juego*. Mezclar ambos obligaría a una sola taxonomía a clasificar cosas de naturaleza distinta. Se separan en dos atributos independientes — **Dominio** (`juego` / `metodología`) × **Modalidad** — en vez de inflar la lista de modalidades. Encaja con los metaniveles de §2.10: un enunciado sobre la validación es M2/M3, no M1.
+
+| Claim | Modalidad | Dominio | Fuente del tipado |
+|---|---|---|---|
+| D18 | constitutivo | juego | **PO 2026-07-24** — define qué CUENTA como contrato de UX; pasa el test de violabilidad |
+| D22 | constitutivo | juego | **PO 2026-07-24** — «la calidad ES la frecuencia» es definición; una definición no se viola |
+| D20 | prescriptivo | **metodología** | **PO 2026-07-24** — derivar un criterio en vez de medirlo es error METODOLÓGICO, no de juego |
+| D17 | descriptivo | juego | regla de tipado por defecto (nada lo derrota) |
+| D19 | descriptivo | juego | regla de tipado por defecto — **regulativo por función, descriptivo por forma**; ver abajo |
+| D21 | descriptivo | juego | regla de tipado por defecto (nada lo derrota) |
+
+**Redacción que expresa menos que su función (DL-124).** D17, D19 y D21 son **regulativos por función** —los tres pueden violarse— pero su forma es asertiva, así que el default los deja descriptivos. Eso **no es un defecto de tipado sino de redacción**: si se quiere la fuerza, hay que escribirla («*toda* evolución **debe** fortalecer la interacción», «**solo cuenta como** Summary aquello que narra la interacción»). Reescribirlos re-sella, luego es acto del PO. Queda anotado, no ejecutado.
 
 **Esqueletos formales — PILOTO (P23, DL-111).** El descargo de §2.1 no es comprobable sobre prosa: hace falta el mínimo de estructura que lo vuelva decidible. El esqueleto no formaliza el claim entero (no es lógica completa) — extrae las cuatro coordenadas de las que dependen las condiciones de descargo. Piloto sobre 3 claims, uno por regla, elegidos por poner a prueba justo donde la vía léxica falló.
 

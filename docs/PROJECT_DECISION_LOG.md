@@ -6674,4 +6674,79 @@ Libre:       Adoptar «ausencia de marcador = descriptivo» (RFC 2119) → PO.
 Referencias: §3.0, §5.13, DL-110, DL-116, DL-122
 ```
 
+### DL-124
+
+```
+ID:          DL-124
+Fecha:       2026-07-24
+Domain:      DESIGN
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    Los 6 claims que ninguna forma determinaba (DL-123). El PO aportó
+             un asesoramiento externo y pidió buscar los casos isomorfos antes
+             de evaluarlo.
+Contenido:   EL CRITERIO HALLADO, y es lo que más vale de este paso — dos
+             tests de Searle, ambos externos al proyecto:
+             · TEST DE VIOLABILIDAD: una regla constitutiva NO PUEDE violarse;
+               una regulativa sí. Enrocar con las piezas equivocadas no viola
+               la regla del enroque: NO ES enrocar.
+             · DIRECCIÓN DE AJUSTE: word-to-world → descriptivo; world-to-word
+               → prescriptivo; AMBAS a la vez → declaración = constitutivo.
+               Esto explica POR QUÉ el catálogo de formas verbales funciona,
+               en vez de que funcione por accidente.
+             RESOLUCIÓN DE LOS SEIS (ratificada PO 2026-07-24):
+             · D18 CONSTITUTIVO — un «contrato de UX» que fuera juicio de gusto
+               no sería un contrato defectuoso: NO SERÍA un contrato, porque no
+               puede comprobarse.
+             · D22 CONSTITUTIVO — «la calidad ES la frecuencia» es definición, y
+               una definición no se viola.
+             · D20 → DIMENSIÓN SEPARADA, no quinta modalidad. No rompía la
+               taxonomía por faltarle un tipo sino por pertenecer a OTRO NIVEL
+               DE DISCURSO: no habla del juego, habla de cómo obtenemos
+               conocimiento sobre él. Se separan Dominio (juego/metodología) ×
+               Modalidad, en vez de inflar la lista. Encaja con §2.10: un
+               enunciado sobre la validación es M2/M3, no M1.
+             · D17, D19, D21 DESCRIPTIVOS por la regla de tipado por defecto.
+             DISCREPANCIA CON EL ASESORAMIENTO, sostenida por el test y
+             ratificada: proponía D19 constitutivo («define la identidad del
+             componente»). Pero si SummaryManager mostrara puntuación, ¿no
+             SERÍA un Summary, o sería uno DEFECTUOSO? Lo segundo — abriríamos
+             un bug. Se puede violar, luego es regulativo. Definir la identidad
+             de un componente NO es una regla constitutiva: el componente puede
+             existir y comportarse mal; el enroque no puede.
+             HALLAZGO DE SEGUNDO ORDEN: D17, D19 y D21 son REGULATIVOS POR
+             FUNCIÓN —los tres pueden violarse— y descriptivos por forma. No es
+             defecto de tipado sino DE REDACCIÓN: si se quiere la fuerza, hay
+             que escribirla. Anotado, no ejecutado: reescribir re-sella.
+             MECANIZACIÓN: `--modality` LEE el registro de §3.0 en vez de
+             repetir los tipos en código. Reparto de los 24: 12 por forma, 3
+             ratificados por el PO, 9 provisionales por defecto. CERO celdas
+             escritas a ojo por el agente.
+             DEFECTO DEL INSTRUMENTO: el registro tiene la misma FORMA DE FILA
+             que un claim (| D18 | … |) y el parser de §3.0 lo leía como claim
+             con derivación rota. Se distingue ahora por el `§` de la columna
+             2, no por el ID. Una tabla nueva en una región gobernada colisiona
+             con su parser — clase a vigilar.
+Hipótesis:   Un test externo de violabilidad decide constitutivo vs regulativo
+             sin depender del criterio del agente; y separar el NIVEL del
+             enunciado de su modalidad evita que una taxonomía tenga que
+             clasificar cosas de naturaleza distinta.
+Razón:       Ratificación del PO (2026-07-24).
+Impacto:     Criterio de Searle documentado en §3.0; registro Modalidad ×
+             Dominio con fuente del tipado; `--modality` lo lee; parser de
+             §3.0 corregido. check 48 reglas, test 67/67. Header v5.96.
+             NO CIERRA: los 9 provisionales lo son POR DEFECTO — derrotables
+             si algo deriva un deber de ellos. La redacción de D17/D19/D21
+             sigue expresando menos que su función. Y el registro solo cubre
+             lo ratificado: no hay tipado para los 12 derivados por forma en
+             la tabla, viven en el modo.
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §3.0
+Libre:       Reescribir D17/D19/D21 para que su forma exprese su función → PO.
+Referencias: §3.0, §2.10, DL-122, DL-123
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

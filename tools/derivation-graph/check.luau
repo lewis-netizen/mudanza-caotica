@@ -1023,7 +1023,11 @@ do
 			end
 		elseif region == "3.0" then
 			-- claims de diseño: | ID | Sección | Claim | Derivación |
-			local did = line:match("^| (D%d+) |")
+			-- Se exige `§` en la columna 2: §3.0 contiene también el REGISTRO
+			-- de modalidad ratificada (| D18 | constitutivo | juego | …), que
+			-- tiene la misma forma de fila y el parser leía como claim con
+			-- derivación rota (DL-124). Distinguir por la sección, no por el ID.
+			local did = line:match("^| (D%d+) | §")
 			if did then
 				local cells = {}
 				for cell in line:gmatch("|([^|]*)") do
@@ -2272,19 +2276,46 @@ if table.find(process.args, "--modality") then
 	-- es DERROTABLE y su condición de derrota ya está mecanizada: si un claim
 	-- así aparece como premisa de un deber que no se sostiene sin él, el
 	-- descargo falla, y ese fallo es la evidencia que exige re-tiparlo.
-	local UNDER_REVIEW = { D17 = true, D18 = true, D19 = true, D20 = true, D21 = true, D22 = true }
-	local prov, review = {}, {}
+	-- El registro de §3.0 se LEE, no se repite aquí: si el PO re-tipa un claim,
+	-- este modo lo refleja sin tocar código. Distingue la FUENTE del tipado
+	-- (forma · defecto · PO), que es lo que separa derivado de asumido (P27).
+	local ratified = {}
+	do
+		local inTable = false
+		for _, line in ipairs(readLines("docs/AI_CONTEXT_MASTER.md")) do
+			if line:match("^| Claim | Modalidad | Dominio | Fuente del tipado |") then
+				inTable = true
+			elseif inTable then
+				if not line:match("^|") then
+					inTable = false
+				else
+					local id, modal, dom, src = line:match("^| (D%d+) | ([^|]+) | ([^|]+) | ([^|]+) |")
+					if id then
+						ratified[id] = {
+							modal = (modal:gsub("^%s+", ""):gsub("%s+$", "")),
+							dom = (dom:gsub("^%s*%**", ""):gsub("%**%s*$", "")),
+							po = src:find("PO ", 1, true) ~= nil,
+						}
+					end
+				end
+			end
+		end
+	end
+	local prov, byPO = {}, {}
 	for _, id in ipairs(undetermined) do
-		if UNDER_REVIEW[id] then
-			table.insert(review, id)
+		local r = ratified[id]
+		if r and r.po then
+			table.insert(byPO, id)
+			print(string.format("  %-4s %-13s [%s]  ← ratificado PO", id, r.modal, r.dom))
 		else
 			table.insert(prov, id)
-			print(string.format("  %-4s descriptivo (por defecto, provisional)", id))
+			local dom = if r then r.dom else "juego"
+			print(string.format("  %-4s %-13s [%s]  (por defecto, provisional)", id, "descriptivo", dom))
 		end
 	end
 	print(string.format("\n  DERIVADOS por forma:        %d de %d.", determined, #ids))
+	print(string.format("  RATIFICADOS por el PO:      %d — %s", #byPO, table.concat(byPO, " · ")))
 	print(string.format("  PROVISIONALES por defecto:  %d — %s", #prov, table.concat(prov, " · ")))
-	print(string.format("  EN REVISIÓN DEL PO:         %d — %s", #review, table.concat(review, " · ")))
 	print(
 		"\n  El default es DERROTABLE, no una aserción: el sistema los TRATA como\n  descriptivos hasta que haya evidencia en contrario. El chequeo de descargo\n  es el detector de derrota — si uno funda un deber que no se sostiene sin él,\n  la obligación no descarga y ese fallo exige re-tiparlo."
 	)
