@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.87 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.88 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -1857,7 +1857,7 @@ La respuesta que da la literatura no es recursión infinita sino **minimizar la 
 | P18 | Ratificar el re-tipado de Z1 (se reveló como dos capas) y si X9 merece zona propia | — | Z1 | pospuesto (PO 2026-07-23) |
 | P22 | Declarar la CONDICIÓN DE DESCARGO de cada regla R-* (hoy están tipadas solo por aridad: 0/1/≥2 premisas; ninguna dice qué debe cumplirse para que la inferencia sea válida) | — | Z1 | hecho (DL-110) |
 | P23 | Esqueleto formal por claim (sujeto · predicado · modalidad · alcance) — el mínimo que hace COMPROBABLE un descargo sin lógica completa. Piloto sobre 3 claims antes de extender | P22 | Z1 | hecho (DL-111) |
-| P24 | Chequeo de descargo: obligación no descargada = SEÑAL de qué falta definir (el movimiento de Llano: el fallo dirige el descubrimiento) | P23 | Z1 | pendiente |
+| P24 | Chequeo de descargo: obligación no descargada = SEÑAL de qué falta definir (el movimiento de Llano: el fallo dirige el descubrimiento) | P23 | Z1 | hecho (DL-113) |
 | P25 | Enrutar obligaciones no descargadas al triaje MT0, para que el fallo de prueba alimente la cola de refinamiento igual que un término flotante | P24 | X1 | pendiente |
 
 La columna **Salda** ancla cada paso a la deuda declarada que resuelve. `plan_uncovered_debt` verifica lo inverso y es la validación de objetividad que el plan sí admite: **toda zona abierta, toda clase de escape sin regla y todo claim bloqueado debe aparecer en algún paso**. Lo que el plan no puede probar sigue siendo su completitud frente a deuda **no declarada** — eso es X8 y no se cierra con más filas.

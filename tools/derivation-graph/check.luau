@@ -1809,6 +1809,86 @@ if table.find(process.args, "--provenance") then
 		print("\n  Auditoría deóntica: ninguna prohibición desde solo premisas descriptivas (X2 limpio).")
 	end
 
+	-- ── DESCARGO SOBRE ESQUELETOS (P24, DL-113) ─────────────────────────────
+	-- La deóntica de arriba ADIVINA la modalidad por marcadores léxicos
+	-- («prohibid…», «nunca»). Con el esqueleto formal (§3.0) la modalidad está
+	-- DECLARADA, así que el mismo descargo deja de ser heurística y pasa a ser
+	-- consulta de tabla: exacto donde hay esqueleto.
+	-- Obligación comprobada: una conclusión PRESCRIPTIVA (prohibitivo u
+	-- obligatorio) exige al menos una premisa que cargue norma (prohibitivo,
+	-- obligatorio o electivo). Derivar un DEBER de puras descripciones es el
+	-- salto ser→deber, ahora decidible sobre dato declarado.
+	local skel, skelPrem = {}, {}
+	do
+		local inTable, current = false, nil
+		for _, line in ipairs(readLines("docs/AI_CONTEXT_MASTER.md")) do
+			if line:match("^| Claim | Sujeto | Predicado | Modalidad | Alcance |") then
+				inTable = true
+			elseif inTable then
+				if not line:match("^|") then
+					inTable = false
+				elseif not line:match("^|%-") then
+					local cells = {}
+					for cell in line:gmatch("|([^|]*)") do
+						table.insert(cells, (cell:gsub("^%s+", ""):gsub("%s+$", "")))
+					end
+					local who, modal = cells[1] or "", (cells[4] or ""):lower()
+					local up = who:match("^↑%s*(.+)$")
+					if up then
+						if current then
+							table.insert(skelPrem[current], { ref = up:gsub("^%[", ""):gsub("%]$", ""), modal = modal })
+						end
+					elseif who:match("^D%d+$") then
+						current = who
+						skel[current] = modal
+						skelPrem[current] = {}
+					end
+				end
+			end
+		end
+	end
+	local function bearsNorm(m)
+		return m == "prohibitivo" or m == "obligatorio" or m == "electivo"
+	end
+	local skelFlags, skelChecked = 0, 0
+	do
+		local sids = {}
+		for id in pairs(skel) do
+			table.insert(sids, id)
+		end
+		table.sort(sids, function(a, b)
+			return tonumber(a:sub(2)) < tonumber(b:sub(2))
+		end)
+		for _, id in ipairs(sids) do
+			skelChecked += 1
+			if bearsNorm(skel[id]) then
+				local grounded = false
+				for _, p in ipairs(skelPrem[id]) do
+					if bearsNorm(p.modal) then
+						grounded = true
+					end
+				end
+				if not grounded then
+					skelFlags += 1
+					print(
+						string.format(
+							"\n  ⚠ DESCARGO %s: conclusión `%s` sin premisa que cargue norma — todas descriptivas (ser→deber sobre dato DECLARADO).",
+							id,
+							skel[id]
+						)
+					)
+				end
+			end
+		end
+	end
+	print(
+		string.format(
+			"\n  Descargo sobre esqueletos: %d claim(s) con esqueleto, %d obligación(es) sin descargar.",
+			skelChecked,
+			skelFlags
+		)
+	)
+
 
 	-- COLA DE REFINAMIENTO (DL-078). El movimiento de CEGAR: la brecha entre
 	-- lo modelado y lo real dirige qué definir después. El orden es por

@@ -5946,4 +5946,69 @@ Libre:       Ratificar `legibilidad` → PO. Ampliar §2.7 con una regla de
 Referencias: §2.7, §2.9, §3.0, DL-086, DL-110, DL-111
 ```
 
+### DL-113
+
+```
+ID:          DL-113
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P24 — mecanizar el chequeo de descargo sobre los esqueletos del
+             piloto (DL-111), para que el fallo de prueba deje de correrse a
+             mano y pase a ser señal automática.
+Contenido:   QUÉ ES DECIDIBLE SOBRE EL ESQUELETO, y qué no:
+             · DECIDIBLE — la MODALIDAD, porque ahora está DECLARADA. La
+               auditoría deóntica previa (DL-106) ADIVINA la modalidad por
+               marcadores léxicos («prohibid…», «nunca», «ninguna»). Con el
+               esqueleto, el mismo descargo deja de ser heurística y pasa a
+               ser consulta de tabla. Obligación: una conclusión PRESCRIPTIVA
+               (prohibitivo u obligatorio) exige ≥1 premisa que cargue norma
+               (prohibitivo, obligatorio o electivo).
+             · NO DECIDIBLE — la contención de predicado (R-ESP) y el
+               contrafáctico de R-ELEC. Ambos son semánticos; el esqueleto los
+               hace ENUNCIABLES, no comprobables. Se declaran techo.
+             RESULTADO: el chequeo cazó un SEGUNDO defecto en D17, distinto
+             del de DL-112 y que la deóntica LÉXICA no podía ver. D17 concluye
+             `obligatorio` (el estado DEBE ser legible) desde C2′ y C1a, ambas
+             `descriptivo`: salto ser→deber. La versión léxica lo pasó por
+             alto porque «es legible» no lleva marcador de prohibición. Sobre
+             modalidad declarada es inmediato.
+             Esto valida la tesis de P23: el esqueleto no solo hace
+             comprobable lo que ya se sospechaba — DESTAPA lo que la capa
+             léxica era estructuralmente incapaz de ver. Dos defectos en el
+             mismo claim, uno por vía de definición faltante (DL-112) y otro
+             por vía de modalidad.
+             RESOLUCIÓN DE D17 PENDIENTE DEL PO, con tres salidas y ninguna
+             derivable por la máquina: (i) D17 es realmente `descriptivo` (el
+             estado ES legible, no DEBE serlo); (ii) C1a es realmente
+             prescriptivo, no descriptivo («los sistemas existen SOLO PARA
+             provocar la interacción» es teleológico); (iii) falta una premisa
+             que cargue el deber. La (ii) tendría alcance amplio: re-tiparía
+             la modalidad de un axioma, y con ella la de todo lo que deriva.
+Hipótesis:   Declarar la modalidad convierte el descargo deóntico de
+             heurística léxica en consulta exacta; y lo que el esqueleto no
+             vuelve decidible (contención, contrafáctico) queda declarado como
+             techo en vez de simulado.
+Razón:       CONTINGENCY P5 — P24 en autonomía, vía elegida por el PO
+             (2026-07-24).
+Impacto:     Descargo sobre esqueletos en --provenance (3 claims con
+             esqueleto, 1 obligación sin descargar); mutación de regresión.
+             P24 hecho; desbloquea P25. check 46 reglas, test 62/62. Header
+             v5.88.
+             NO CIERRA: el chequeo solo alcanza los 3 claims CON esqueleto —
+             cobertura 3/24. Extender exige autorar 21 esqueletos más, y su
+             modalidad la propone el agente: que la modalidad asignada sea la
+             correcta es juicio, no forma. Ratificar el método sobre estos 3
+             antes de extender (DL-111).
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §3.0
+Libre:       Resolución de D17 (descriptivo / C1a prescriptivo / premisa
+             faltante) → PO. Extender esqueletos a 24 → tras ratificar.
+Referencias: §3.0, §2.1, DL-106, DL-111, DL-112
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

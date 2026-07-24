@@ -132,6 +132,17 @@ local cases = {
 		end,
 	},
 	{
+		-- P24 (DL-113): el descargo sobre esqueletos usa modalidad DECLARADA,
+		-- no marcadores léxicos. D17 concluye `obligatorio` desde dos premisas
+		-- `descriptivo` — salto ser→deber que la deóntica léxica no ve porque
+		-- «es legible» no lleva marcador. Fija que el chequeo lo siga viendo.
+		name = "descargo: obligación sin premisa que cargue norma (D17)",
+		mode = "--provenance",
+		expect = "⚠ DESCARGO D17",
+		expectPass = true,
+		apply = function() end,
+	},
+	{
 		name = "X9: bloqueo con premisas ya disponibles (regresión D18)",
 		mode = "--provenance",
 		expect = "⚠ X9 D18",
