@@ -5875,4 +5875,75 @@ Libre:       Resolución de D17 (R-COMP con premisa nueva vs regla nueva en
 Referencias: §3.0, §2.1, §2.7, DL-107, DL-110
 ```
 
+### DL-112
+
+```
+ID:          DL-112
+Fecha:       2026-07-24
+Domain:      DESIGN
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    El PO preguntó si tener los 21 esqueletos restantes confirmaría
+             dónde cae D17 (mal tipado vs regla faltante en §2.7). Respuesta
+             corregida: NO. El censo daría evidencia de FRECUENCIA —si el
+             patrón es sistemático o único— pero no decide: una regla puede
+             faltar aunque haga falta para un solo paso válido.
+Contenido:   LO QUE SÍ DECIDE ya estaba escrito: §2.7 dice «un paso que no
+             pueda expresarse con una regla del catálogo SE DESCOMPONE hasta
+             que pueda». Luego re-tipar es el DEFAULT vigente y ampliar el
+             catálogo es la excepción constitucional. El test discriminante
+             no es contar esqueletos: es INTENTAR la descomposición.
+             Al intentarla apareció una TERCERA salida que ninguna de las dos
+             opciones contemplaba: ni falta una regla ni falta una premisa —
+             FALTA UNA DEFINICIÓN. Ni `legibilidad` ni `criterio` estaban en
+             el vocabulario controlado (§2.9). Por eso ninguna premisa podía
+             aportar el predicado.
+             `legibilidad` entra como EXTENSIÓN CONSERVATIVA: «el estado
+             permite al jugador obtener criterio sobre él». `criterio` viene
+             de C2′ (lo aleatorio es «donde no hay criterio»), el jugador de
+             C1a. No añade primitivo. D17 pasa a R-COMP · C2′ + C1a.
+             ESTO CIERRA EL BUCLE DE LLANO–IRELAND–PEASE sobre una instancia
+             real: el FALLO DE LA PRUEBA dijo QUÉ DEFINIR. No un error de
+             forma —el validador daba D17 por bueno: aridad 1, premisa
+             existente— sino una inferencia cuya validez no se sostenía bajo
+             la regla declarada, invisible a toda regla léxica. Es la señal
+             que la vía de obligaciones (DL-110) buscaba, y funcionó al
+             primer claim que no descargó.
+             EL TECHO, VISIBLE EN EL PROPIO OUTPUT: `legibilidad` entra SIN
+             ratificar, luego es inerte (DL-086) y el triaje la marca
+             `PRIMITIVO?` —honesto: la palabra no vive en ningún otro nodo y
+             el detector no usa definiciones sin ratificar—. El análisis dice
+             REDUCIBLE (por la definición), el detector dice PRIMITIVO? (por
+             superficie). Ese desacuerdo ES el techo de mecanización: el
+             agente propone la definición, el PO la ratifica. Ratificarla la
+             vuelve definicional y cierra el descargo.
+             Líneas base de --provenance movidas 5→6 (y 6→7 en el caso que
+             responde) como ACTO DECLARADO: añadir un término al vocabulario
+             cambia el veredicto del detector, y el pin existe justo para que
+             eso no pase de colado.
+Hipótesis:   Cuando un descargo falla, el triaje MT0 aplicado al fallo
+             distingue «falta regla» de «falta premisa» de «falta
+             definición»; y la política de §2.7 ya ordena agotar la
+             descomposición antes de tocar el catálogo.
+Razón:       CONTINGENCY P5 — pregunta del PO sobre D17 (2026-07-24).
+Impacto:     §2.9 gana `legibilidad` (sin ratificar, inerte); D17 re-tipado a
+             R-COMP; §3.0 documenta la resolución; líneas base 6/7. check 46
+             reglas, test 61/61. Header v5.87.
+             NO CIERRA: la ratificación de `legibilidad` es del PO — hasta
+             entonces D17 descarga solo bajo el análisis, no bajo el detector.
+             Y el catálogo §2.7 NO se amplió: si al extender los esqueletos
+             aparecen más pasos que solo se sostienen por extracción de
+             condición necesaria, la pregunta constitucional vuelve — pero
+             con evidencia, no con un caso.
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §2.9, §3.0
+Libre:       Ratificar `legibilidad` → PO. Ampliar §2.7 con una regla de
+             extracción de condición necesaria → PO, solo si la evidencia
+             reaparece al extender los esqueletos.
+Referencias: §2.7, §2.9, §3.0, DL-086, DL-110, DL-111
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

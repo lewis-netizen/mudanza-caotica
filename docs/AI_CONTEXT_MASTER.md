@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.86 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.87 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -411,6 +411,7 @@ Los claims se construyen de **términos**. Un defecto puede vivir no en ningún 
 | interdependencia | predicado | Que el resultado de un jugador dependa del de otro (C1b). | — | `acoplamiento` · `resultados acoplados` · `resultados de los jugadores` | — | — |
 | decisión compartida | predicado | Elegir juntos bajo criterio, entre lo determinado y lo aleatorio (C2′). | — | `coordinación decisional` · `decisión conjunta` · `decidir juntos` · `coordinación` | — | — |
 | ambigüedad | predicado | El margen interpretable donde vive la decisión (C2′). | — | — | — | — |
+| legibilidad | predicado | El estado permite al jugador obtener **criterio** sobre él. Extensión conservativa: `criterio` viene de C2′ (lo aleatorio es «donde no hay criterio»), el jugador de C1a — no añade primitivo. Propuesta por el fallo de descargo de D17 (DL-112). | — | — | D17 | — |
 | restricción intrínseca | predicado | Límite que emana de la naturaleza de una entidad, no de una regla externa (C3). | — | `intrínseco` · `intrínseca` | — | — |
 | contenido | predicado | Lo que el juego ofrece como experiencia; los jugadores lo son (C1a). | — | `contenido principal` | — | — |
 | ventaja | predicado | Ruteo del resultado por el sistema en vez de por la interacción (anti-poder, §2.1). | — | `ventaja competitiva` · `ventaja de gameplay` | D11 | — |
@@ -465,14 +466,17 @@ Esto **no** vuelve el entailment "no binarizable" (corrección de metamodelado, 
 | ↑ E3 | tratamiento de la derrota (A3) | `ausente` | electivo | universal |
 | D17 | el estado del juego | es legible para el jugador | obligatorio | universal |
 | ↑ C2′ | la decisión compartida | vive entre lo determinado y lo aleatorio | descriptivo | universal |
+| ↑ C1a | jugadores / sistemas | son el contenido; existen para provocar la interacción | descriptivo | universal |
 
 **Descargo del piloto, corrido a mano.** Tres resultados, y los tres informativos:
 
 - **D8 (R-COMP) — DESCARGA.** Cobertura: el predicado prohibitivo viene de `[D23]`; el sujeto toma `interacción` de C1a y el par intrínseco/impuesto de C3. Contribución: `[D23]` aporta la MODALIDAD, C1a el objeto del acto impedido, C3 la distinción que sostiene «impone lo que no emana». **Las tres aportan estructuralmente** — y `[D23]` es justo la que el chequeo léxico marcó ociosa (por `impone`/`impuesta`). El esqueleto corrige ese falso positivo: la vía estructural ve lo que la de superficie no.
 - **D14 (R-ELEC) — DESCARGA.** La prueba de «la elección debe cargar» es contrafáctica y decidible sobre el dominio del eje: con `E3 = castigada`, el enunciado «no castiga» sería FALSO. Luego la elección carga y el claim está bien tipado como electivo.
-- **D17 (R-ESP) — NO DESCARGA (señal).** R-ESP exige *sin predicado nuevo*. El predicado `es legible` no está en C2′, cuyo predicado es *vive entre lo determinado y lo aleatorio*. El paso real no es restringir alcance sino **extraer una condición necesaria** (la ambigüedad interpretable EXIGE legibilidad; sin ella es ruido). Eso no es especialización. **Candidato a mal tipado**: o D17 es R-COMP con una premisa que aporte la legibilidad, o el catálogo §2.7 necesita una regla para extracción de condición necesaria. Cuál de las dos es juicio del PO (proponedor/ratificador).
+- **D17 (R-ESP) — NO DESCARGABA (señal), resuelto por definición (DL-112).** R-ESP exige *sin predicado nuevo*, y `es legible` no estaba en C2′. Parecía disyuntiva entre re-tipar o ampliar el catálogo §2.7 — pero al intentar la descomposición que §2.7 YA MANDA (*«un paso que no pueda expresarse se descompone hasta que pueda»*) apareció la causa real: **`legibilidad` no estaba definida en ninguna parte**. No faltaba una regla ni una premisa: faltaba una **definición**. Es una extensión conservativa —`criterio` viene de C2′ («lo aleatorio, donde no hay criterio»), el jugador de C1a— y no añade primitivo. D17 pasa a `R-COMP · C2′ + C1a`.
 
-Este es el fallo de prueba que la vía de obligaciones buscaba: no un error de forma, sino una inferencia cuya validez no se sostiene bajo la regla que declara — y que ninguna regla léxica podía ver.
+Este es el fallo de prueba que la vía de obligaciones buscaba, y su resolución es el bucle completo de Llano–Ireland–Pease: **el fallo de la prueba dijo qué definir.** No un error de forma —el validador daba D17 por bueno, aridad 1 y premisa existente— sino una inferencia cuya validez no se sostenía bajo la regla declarada, invisible a toda regla léxica.
+
+**Pendiente de ratificación:** `legibilidad` entra en §2.9 SIN ratificar, luego es inerte (DL-086) y el detector la sigue marcando `PRIMITIVO?` — honesto, porque la palabra no vive en ningún otro nodo y el detector no usa definiciones sin ratificar. Ratificarla la vuelve definicional y cierra el descargo. Ese desacuerdo entre el análisis (REDUCIBLE por definición) y el detector (PRIMITIVO? por superficie) **es el techo de mecanización**: el agente propone la definición, el PO la ratifica.
 
 **Sello (DL-063).** Cada claim porta el hash de su propio enunciado. Lo sellado es el **enunciado**, no la fila: reubicar un claim no altera su sello, reescribirlo sí (`claim_seal_mismatch`). Re-sellar es el acto que declara una **remodelación** — sin él, cambiar un compromiso de diseño es indistinguible de un refactor cosmético. Al remodelar legítimamente, `lune run tools/derivation-graph/check.luau --seals` emite los sellos nuevos. El sello no dice que el contenido sea correcto (eso es Z1): dice que el cambio se hizo visible.
 
@@ -496,7 +500,7 @@ Este es el fallo de prueba que la vía de obligaciones buscaba: no un error de f
 | D14 | §3.5 | El juego no castiga el fallo. | R-ELEC · C3 + E3 | c62b2b | DL-063 |
 | D15 | §3.5 | Las estadísticas históricas son infraestructura de producto, no progresión: lo prohibido es que otorguen ventaja. | R-ESP · [D11] | d7f44c | DL-063 |
 | D16 | §3.6 | La monetización futura emana de identidad y creación, nunca de ventaja en gameplay. | R-ESP · [Expresión sobre Ventaja] | d6ac66 | DL-063 |
-| D17 | §3.7 | El estado del juego es legible para el jugador: sin legibilidad la ambigüedad es ruido, no decisión. | R-ESP · C2′ | 85e3a8 | DL-063 |
+| D17 | §3.7 | El estado del juego es legible para el jugador: sin legibilidad la ambigüedad es ruido, no decisión. | R-COMP · C2′ + C1a — C2′ aporta el criterio (lo aleatorio es donde NO lo hay), C1a el jugador que lo obtiene; `legibilidad` es su extensión conservativa (§2.9) | 85e3a8 | DL-063 |
 | D18 | §3.7 | Los contratos de UX son condiciones binarias verificables, no juicios de gusto. | R-COMP · [D17] + [MT0] — un contrato de UX es relación, luego su titular es la máquina: binario o no es criterio | a01d00 | DL-068 |
 | D19 | §3.7 | El Summary Screen narra lo ocurrido entre jugadores: su contenido es la interacción, no la puntuación. | R-ESP · C1a | ecff83 | DL-069 |
 | D20 | §3.8 | Los criterios de éxito del MVP se miden; no se derivan. | — empírico → playtest | ac7a1f | DL-063 |

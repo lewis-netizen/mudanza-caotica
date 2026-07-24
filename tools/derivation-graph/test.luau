@@ -69,7 +69,7 @@ local cases = {
 		-- (se actualiza esta cifra en el diff), no un efecto colateral.
 		name = "línea base de --provenance (veredicto pinneado)",
 		mode = "--provenance",
-		expect = "5 claim(s) con términos flotantes",
+		expect = "6 claim(s) con términos flotantes",
 		expectPass = true,
 		apply = function() end,
 	},
@@ -150,7 +150,7 @@ local cases = {
 		-- pasaría la línea base por estar roto.
 		name = "--provenance responde a un término sin premisa",
 		mode = "--provenance",
-		expect = "6 claim(s) con términos flotantes",
+		expect = "7 claim(s) con términos flotantes",
 		expectPass = true,
 		apply = function()
 			replaceOnce(
