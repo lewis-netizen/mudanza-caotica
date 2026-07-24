@@ -405,10 +405,16 @@ jobs:
         with:
           token: ${{ github.token }}
           cache: "true"
-      - name: Install Soufflé
+      # Soufflé NO está en los repos de Ubuntu (`apt-get install souffle` da
+      # «Unable to locate package»). Se distribuye por release propio. Se pinea
+      # la versión: el evaluador es parte de la TCB de este contrato, y una
+      # versión flotante haría que su veredicto cambiara sin que nada lo declare.
+      - name: Install Soufflé 2.5
         run: |
+          curl -fsSL -o souffle.deb \
+            https://github.com/souffle-lang/souffle/releases/download/2.5/x86_64-ubuntu-2404-souffle-2.5-Linux.deb
           sudo apt-get update -qq
-          sudo apt-get install -y souffle
+          sudo apt-get install -y ./souffle.deb
           souffle --version
       - name: Extract EDB from the corpus
         run: lune run tools/derivation-graph/check.luau --facts .facts-out
