@@ -1137,6 +1137,8 @@ do
 end
 
 local f8BadDeriv, f8UnknownRule, f8UnknownPremise, f8Arity = {}, {}, {}, {}
+-- premisa que es un TÉRMINO y no una PROPOSICIÓN (DL-126)
+local premiseNotProposition = {}
 local electionUnratifiedCited = {} -- elección no ratificada citada como premisa
 local f8Edges = {} -- nombre → { claims premisa } para detección de ciclos
 for name, c in pairs(f8Claims) do
@@ -1174,7 +1176,21 @@ for name, c in pairs(f8Claims) do
 					otherN += 1
 					table.insert(f8Edges[name], claimRef)
 				elseif entities[claimRef] then
-					-- primitivo de §2.3: hoja del grafo, sin arista de ciclo
+					-- ERROR DE CATEGORÍA (DL-126): una premisa es una PROPOSICIÓN;
+					-- una entidad es un TÉRMINO. En lógica clásica los términos
+					-- son componentes DENTRO de proposiciones, nunca premisas:
+					-- `[Object]` no afirma nada que pueda ser verdadero o falso,
+					-- luego no puede sostener una conclusión.
+					-- Regla puramente SINTÁCTICA —basta saber si el ref está en
+					-- §2.3— por eso GATEA en vez de empujar. El arreglo es
+					-- reformular la proposición que se quería citar, nunca citar
+					-- el término.
+					-- Sigue siendo hoja del grafo: una introducción léxica no es
+					-- derivación, luego no puede cerrar un ciclo (§2.3).
+					table.insert(
+						premiseNotProposition,
+						name .. " → [" .. claimRef .. "] es una ENTIDAD (§2.3), no una proposición"
+					)
 					otherN += 1
 				else
 					table.insert(f8UnknownPremise, name .. " → [" .. claimRef .. "]")
@@ -2795,6 +2811,9 @@ reportViolations("unknown_premise (premisa no resuelve a axioma/elección/claim)
 	return r
 end)
 reportViolations("rule_arity (condición sintáctica de la regla violada)", f8Arity, function(r)
+	return r
+end)
+reportViolations("premise_not_proposition (entidad citada como premisa — error de categoría)", premiseNotProposition, function(r)
 	return r
 end)
 reportViolations("claim_cycle (ciclo en premisas de claims)", f8Cycle, function(r)

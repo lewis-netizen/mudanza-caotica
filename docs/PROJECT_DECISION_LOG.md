@@ -6818,4 +6818,96 @@ Libre:       Resolución de D12, D13, D24 → PO. Si una ENTIDAD puede ser
 Referencias: §3.0, §2.1, DL-110, DL-113, DL-115, DL-123, DL-124
 ```
 
+### DL-126
+
+```
+ID:          DL-126
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    Al verificar D12 (entidad citada como premisa) apareció un
+             aparente CICLO: §2.3 dice «Object se deriva de [D6]» y §3.0 cita
+             `[Object]` como premisa de D6. El PO señaló que probablemente no
+             son la misma relación, y pidió juicio consensuado.
+Contenido:   ISOMORFOS CONSULTADOS — el grafo tipado NO es innovación del
+             proyecto, es consenso de 25 años en más de un campo:
+             · RAMESH & JARKE (IEEE TSE 2001), modelo de referencia canónico
+               de trazabilidad: las relaciones denotan «satisfacibilidad,
+               DEPENDENCIA, evolución y RACIONALIZACIÓN» — cuatro semánticas
+               bajo una palabra; la literatura acumuló 18 tipos de enlace. Una
+               de las cuatro categorías es literalmente `rationalisation`: el
+               «por qué existe esto», que es «motiva nombrar».
+             · ARGUMENTACIÓN BIPOLAR: empezó con dos aristas (ataque/soporte)
+               y descubrió que SOPORTE sola era insuficiente — se partió en
+               deductivo, necesario y evidencial. Mismo movimiento un nivel
+               abajo.
+             · LÓGICA CLÁSICA: «las premisas deben ser PROPOSICIONES, no
+               términos ni individuos; los términos son componentes DENTRO de
+               proposiciones».
+             EL TEST QUE RESUELVE EL CICLO, y es test, no opinión — criterios
+             de ELIMINABILIDAD y NO-CREATIVIDAD (Suppes; tradición
+             Łukasiewicz–Ajdukiewicz): una teoría que introduce un símbolo es
+             NO-CREATIVA si no hay fórmula SIN ese símbolo derivable con él y
+             no sin él.
+             Aplicado a las cuatro entidades: ¿nombrar `Object` permite
+             derivar algo que NO mencione Object? No — abrevia «un portador
+             cuya demanda excede la capacidad individual». Igual Player, Map,
+             Content. LAS CUATRO SON EXTENSIONES DEFINICIONALES, ninguna es
+             derivación lógica.
+             CONSECUENCIAS:
+             · NO HAY CICLO D6 ⇄ Object. Son relaciones DISTINTAS bajo la
+               misma flecha: una introduce vocabulario, la otra usa un término.
+             · EL VALIDADOR TENÍA RAZÓN al tratar las entidades como hojas del
+               grafo («sin arista de ciclo»); LA DOCUMENTACIÓN era la
+               equivocada al llamar «se deriva de» a una introducción léxica.
+             · §2.3 bifurcada: `Deriva de (LÓGICO)` / `Motiva nombrar
+               (LÉXICO)`. La columna lógica queda VACÍA en las cuatro, y eso
+               ES el resultado — hace visible que las entidades no son nodos
+               derivados sino vocabulario.
+             REGLA `premise_not_proposition`: una entidad citada como premisa
+             es ERROR DE CATEGORÍA. Puramente sintáctica —basta saber si el
+             ref está en §2.3— luego GATEA en vez de empujar. Disparó 3: D6
+             (×2: Object, Player) y D12 (Object). Corregidos: el término sale
+             de la derivación y queda anotado como USADO. D6 pasa a R-COMP ·
+             [D3] + [D4]; D12 a R-ESP · C1b.
+             HALLAZGO AL CORREGIR: `[Object]` ENMASCARABA el entimema de D12.
+             Con la entidad fuera, D12 queda como `prohibitivo` desde C1b sola
+             (descriptivo-locativo): le falta premisa normativa, y ahora se ve.
+             Un término citado como premisa no solo es inválido — ESCONDE la
+             falta que deja.
+             LÍNEAS BASE MOVIDAS como acto declarado: flotantes 6→7, base
+             ratificada 14→12 hojas. Ambas son consecuencia correcta: quitar
+             premisas inválidas expone lo que cubrían.
+             MATIZ SOBRE EL CATÁLOGO DE TIPOS: el consenso llegó a 18 tipos de
+             enlace, pero cada tipo es una CELDA ANOTADA A MANO — adoptarlos
+             por anticipación inflaría la superficie que DL-115 midió (499
+             celdas, tasa de Panko). Se tipan solo las aristas que el corpus
+             YA exhibe, y el tipo se deriva donde se pueda (como la modalidad).
+             La arquitectura de grafo tipado es correcta; el catálogo crece por
+             evidencia.
+Hipótesis:   Una flecha única para relaciones semánticamente distintas produce
+             falsos ciclos; y el test de no-creatividad decide cuál es cuál sin
+             depender del juicio de nadie.
+Razón:       CONTINGENCY P5 — hallazgo verificado + dirección del PO
+             (2026-07-24).
+Impacto:     §2.3 bifurcada con la columna lógica vacía y el test documentado;
+             `premise_not_proposition` (49 reglas); D6 y D12 corregidos;
+             líneas base 7 y 12. check 49 reglas, test 68/68. Header v5.98.
+             NO CIERRA: quedan TRES ENTIMEMAS para el PO — D12, D13, D24: una
+             prohibición u obligación sin premisa que cargue norma. La
+             literatura de entimemas es explícita en que la RECONSTRUCCIÓN no
+             es automatizable («carga cognitiva significativa, acuerdo
+             inter-anotador moderado»): la máquina detecta, el PO reconstruye.
+             Y `claim_cycle` NO se extendió a entidades: con la bifurcación
+             hecha ya no haría falta, pero verificarlo es trabajo aparte.
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §2.3, §3.0
+Libre:       Resolución de los entimemas D12, D13, D24 → PO.
+Referencias: §2.3, §3.0, §5.12, DL-115, DL-125
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.97 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.98 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -103,12 +103,21 @@ Toda funcionalidad presente o futura debe derivarse de una de estas cuatro entid
 
 **Derivación del conjunto (DL-085).** Las cuatro entidades se heredaron del bootstrap y nunca se derivaron — «una ontología no se elige de un menú». Derivadas ahora desde qué necesita **nombrar** el diseño:
 
-| Entidad | Se deriva de | Qué obliga a nombrarla |
-|---|---|---|
-| Player | C1a · C1b | Los jugadores **son** el contenido y el valor reside en su interdependencia: el portador de ambas cosas debe existir. |
-| Object | [D6] | El acoplamiento acumulativo exige un portador con **demanda** que exceda la capacidad individual. |
-| Map | [D5] · [Compresión Social] | El acoplamiento rival exige un espacio finito compartido cuyo layout imponga contención. |
-| Content | [D21] · [D16] | La evolución y la monetización emanan de la **creación por jugadores**; su producto debe ser nombrable aunque no se implemente en el MVP. |
+| Entidad | Deriva de (LÓGICO) | Motiva nombrar (LÉXICO) | Qué obliga a nombrarla |
+|---|---|---|---|
+| Player | — | C1a · C1b | Los jugadores **son** el contenido y el valor reside en su interdependencia: el portador de ambas cosas debe existir. |
+| Object | — | [D6] | El acoplamiento acumulativo exige un portador con **demanda** que exceda la capacidad individual. |
+| Map | — | [D5] · [Compresión Social] | El acoplamiento rival exige un espacio finito compartido cuyo layout imponga contención. |
+| Content | — | [D21] · [D16] | La evolución y la monetización emanan de la **creación por jugadores**; su producto debe ser nombrable aunque no se implemente en el MVP. |
+
+**La columna lógica está vacía, y eso es el resultado (DL-126).** «Se deriva de» cargaba **dos relaciones distintas bajo una sintaxis**: derivación lógica y justificación léxica. Separarlas exigía un criterio, no una opinión — y lo da el **test de no-creatividad** (Suppes; tradición Łukasiewicz–Ajdukiewicz): *una teoría que introduce un símbolo nuevo es **no-creativa** si no hay ninguna fórmula **sin ese símbolo** derivable con él y no sin él.*
+
+Aplicado a las cuatro: ¿nombrar `Object` permite derivar algo que **no mencione** Object? No — abrevia «un portador cuya demanda excede la capacidad individual», no añade contenido. Igual las otras tres. **Las cuatro son extensiones definicionales, ninguna es derivación lógica.**
+
+Consecuencias:
+- **No hay ciclo D6 ⇄ Object.** Parecía haberlo porque §2.3 decía «se deriva de» y §3.0 cita `[Object]` como premisa. Son relaciones **distintas**: una introduce vocabulario, la otra usa un término. La flecha única las confundía.
+- **El validador tenía razón** al tratar las entidades como hojas del grafo (`sin arista de ciclo`); **la documentación era la equivocada** al llamar «derivación» a una introducción léxica.
+- **Una entidad no puede ser premisa** (§3.0): una premisa es una **proposición**, y un término no lo es. Ver `premise_not_proposition`.
 
 C3 cierra el argumento: cuantifica sobre «la naturaleza de la **entidad**», luego presupone que existen entidades con naturaleza. El conjunto heredado resulta **correcto**; lo que faltaba era su justificación — y al derivarlo aparecieron dos huecos de schema: `Demand` en Object (DL-077) y `Capacity` en Player (DL-085), ambos usados por D6 sin estar declarados.
 
@@ -515,13 +524,13 @@ Este es el fallo de prueba que la vía de obligaciones buscaba, y su resolución
 | D3 | §3.3 | El entorno acopla los resultados de los jugadores; el acoplamiento no es una feature. | R-ESP · C1b | 265bc2 | DL-068 |
 | D4 | §3.3 | Un acoplamiento solo cuenta si es intrínseco a la naturaleza de la entidad que se comparte. | R-COMP · [D3] + C3 | 67816b | DL-093 |
 | D5 | §3.3 | El espacio acopla por interferencia: rival y pervasivo. | R-COMP · C1b + [Compresión Social] | 1e8046 | DL-093 |
-| D6 | §3.3 | El objeto acopla por pooling — acumulativo y puntuado — cuando su demanda excede la capacidad de un individuo. | R-COMP · [D3] + [D4] + [Object] + [Player] | 95178f | DL-068 |
+| D6 | §3.3 | El objeto acopla por pooling — acumulativo y puntuado — cuando su demanda excede la capacidad de un individuo. | R-COMP · [D3] + [D4] — USA los términos `Object` y `Player` (§2.3); un término no es premisa (DL-126) | 95178f | DL-068 |
 | D7 | §3.3 | La valencia de todo acoplamiento del loop es cooperativa. | R-ELEC · [D3] + E1 | dc5d75 | DL-063 |
 | D8 | §3.3 | Una regla que impide iniciar la interacción está prohibida: impone lo que no emana de la entidad. | R-COMP · [D23] + C1a + C3 | 28e853 | DL-093 |
 | D9 | §3.3 | La escasez vuelve inevitable la decisión compartida: sin recursos para todo, qué salvar se elige en conjunto. | R-ELEC · C2′ + E11 | 4ac818 | DL-094 |
 | D10 | §3.4 | Cada partida produce situaciones distintas sin modificar el objetivo. | R-ELEC · C1a + E2 | 4a98c3 | DL-069 |
 | D11 | §3.5 | Ninguna progresión otorga ventaja de gameplay: la ventaja rutea el resultado por el sistema, no por la interacción. | R-COMP · C1a + [Expresión sobre Ventaja] | dd790a | DL-069 |
-| D12 | §3.5 | Ningún objeto otorga más puntuación que otro (Neutralidad de Objetos); pueden diferir en demanda. | R-COMP · C1b + [Object] — el valor reside en la interdependencia, no en la cosa | fea1c9 | DL-068 |
+| D12 | §3.5 | Ningún objeto otorga más puntuación que otro (Neutralidad de Objetos); pueden diferir en demanda. | R-ESP · C1b — USA el término `Object` (§2.3), que no es premisa: el valor reside en la interdependencia, no en la cosa (DL-126) | fea1c9 | DL-068 |
 | D13 | §3.5 | Una mecánica que afecta solo al individuo no produce valor y no entra. | R-COMP · C1b + [Simplicidad Mecánica] | 7b1a32 | DL-069 |
 | D14 | §3.5 | El juego no castiga el fallo. | R-ELEC · C3 + E3 | c62b2b | DL-063 |
 | D15 | §3.5 | Las estadísticas históricas son infraestructura de producto, no progresión: lo prohibido es que otorguen ventaja. | R-ESP · [D11] | d7f44c | DL-063 |
@@ -1822,7 +1831,7 @@ El flujo de gobernanza (§5.5) dice *qué* se cambia y *por qué*; este protocol
 dangling · orphan · stale NUEVO · diferimiento VENCIDO · uncovered · level_skip
 domain_mismatch · impl_leak · undeclared_free · module_undeclared · version-pin
 unglued_claim · glue_dangling · unclaimed_section
-claim_bad_derivation · unknown_rule · unknown_premise · rule_arity · claim_cycle
+claim_bad_derivation · premise_not_proposition · unknown_rule · unknown_premise · rule_arity · claim_cycle
 claim_seal_mismatch · seal_unprovenanced · seal_provenance_inconsistent
 election_malformed · election_axis_dup · election_compound · election_value_off_axis
 election_axis_unregistered · election_unratified_cited
