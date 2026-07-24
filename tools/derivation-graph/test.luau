@@ -98,6 +98,17 @@ local cases = {
 		-- Línea base de --sensitivity: el radio de explosión de C1b. Mide qué
 		-- sostiene el axioma; un cambio silencioso en el cierre transitivo lo
 		-- falsearía sin que nada más lo note.
+		-- P26 (DL-116): la base ratificada es la TCB de la capa de diseño —
+		-- lo que queda sin probar cuando la cadena termina, el análogo de los
+		-- `Axiom` que Coq reporta. Si crece sin declararse, el corpus asumió
+		-- algo nuevo en silencio.
+		name = "línea base de --assumptions (TCB de diseño)",
+		mode = "--assumptions",
+		expect = "Base ratificada total: 14 hoja(s)",
+		expectPass = true,
+		apply = function() end,
+	},
+	{
 		name = "línea base de --sensitivity",
 		mode = "--sensitivity",
 		expect = "axioma    14",

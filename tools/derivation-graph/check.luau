@@ -1958,6 +1958,105 @@ if table.find(process.args, "--provenance") then
 	process.exit(0)
 end
 
+-- `--assumptions` (P26, DL-116): el análogo de `Print Assumptions` (Coq) /
+-- `#print axioms` (Lean). Para cada claim recorre sus premisas
+-- TRANSITIVAMENTE hasta las hojas y reporta dos cosas distintas:
+--   · BASE RATIFICADA — axiomas y elecciones: supuestos legítimos, el PO los
+--     afirmó. En Coq serían los `Axiom` que quedan en el término.
+--   · SUPERFICIE DE CONFIANZA — cuántas CELDAS de derivación se atravesaron.
+--     Cada una es una aserción a mano (qué regla, qué premisas) que el
+--     validador comprueba en forma pero no en contenido: es la superficie a
+--     la que aplica la tasa de Panko (DL-115).
+-- Del marco de semianillos (Green–Karvounarakis–Tannen) se toma la distinción
+-- ×/+ : nuestras derivaciones son puramente CONJUNTIVAS (una sola derivación
+-- por claim), luego no hay soportes alternativos que den redundancia.
+if table.find(process.args, "--assumptions") then
+	local function premisesOf(ref)
+		local raw = nil
+		if designClaims[ref] then
+			raw = designClaims[ref].deriv
+		elseif f8Claims[ref] then
+			raw = f8Claims[ref].raw
+		end
+		if not raw or raw:match("^—") then
+			return nil
+		end
+		local formal = raw
+		local dash = formal:find(" — ", 1, true)
+		if dash then
+			formal = formal:sub(1, dash - 1)
+		end
+		local premStr = formal:match("·%s*(.+)$")
+		if not premStr then
+			return nil
+		end
+		local out = {}
+		for tok in premStr:gmatch("[^+]+") do
+			tok = tok:gsub("^%s+", ""):gsub("%s+$", "")
+			if tok ~= "" then
+				table.insert(out, tok:match("^%[(.+)%]$") or tok)
+			end
+		end
+		return out
+	end
+
+	print("Print Assumptions — en qué descansa cada claim (P26)\n")
+	local ids = {}
+	for id in pairs(designClaims) do
+		table.insert(ids, id)
+	end
+	table.sort(ids, function(a, b)
+		return tonumber(a:sub(2)) < tonumber(b:sub(2))
+	end)
+	local worstId, worstCells = nil, -1
+	local baseUnion = {}
+	for _, id in ipairs(ids) do
+		local leaves, cells, seen = {}, 0, {}
+		local stack = { id }
+		while #stack > 0 do
+			local cur = table.remove(stack)
+			if not seen[cur] then
+				seen[cur] = true
+				local prem = premisesOf(cur)
+				if prem then
+					cells += 1 -- una celda de derivación asertada a mano
+					for _, p in ipairs(prem) do
+						table.insert(stack, p)
+					end
+				else
+					leaves[cur] = true -- hoja: axioma, elección, MT0, meta-ley
+				end
+			end
+		end
+		local ls = {}
+		for l in pairs(leaves) do
+			table.insert(ls, l)
+			baseUnion[l] = true
+		end
+		table.sort(ls)
+		if cells > worstCells then
+			worstId, worstCells = id, cells
+		end
+		print(string.format("  %-4s base: %-38s celdas asertadas: %d", id, table.concat(ls, " · "), cells))
+	end
+	local nBase = 0
+	for _ in pairs(baseUnion) do
+		nBase += 1
+	end
+	print(
+		string.format(
+			"\n  Base ratificada total: %d hoja(s). Mayor superficie de confianza: %s (%d celdas).",
+			nBase,
+			worstId,
+			worstCells
+		)
+	)
+	print(
+		"  Soporte CONJUNTIVO en todos los claims: una sola derivación cada uno — ningún claim tiene\n  corroboración independiente (× sin + , en términos de semianillo). Un error en cualquier celda\n  de la cadena lo invalida sin que nada más lo sostenga."
+	)
+	process.exit(0)
+end
+
 if table.find(process.args, "--sensitivity") then
 	-- dependientes directos: premisa → claims que la citan
 	local dependents = {}

@@ -6151,4 +6151,67 @@ Libre:       Modalidad de los axiomas → PO (P28).
 Referencias: §5.11, §5.12, §5.13, DL-106, DL-108, DL-114
 ```
 
+### DL-116
+
+```
+ID:          DL-116
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P26 — la auditoría (DL-115) halló que el aparato no puede decir
+             en qué aserciones a mano descansa un veredicto. El PO pidió
+             resolverlo buscando los casos isomorfos, no razonando solo.
+Contenido:   ISOMORFOS CONSULTADOS Y QUÉ APORTÓ CADA UNO:
+             · Coq `Print Assumptions` / Lean `#print axioms`: recorren el
+               término de prueba TRANSITIVAMENTE y recolectan las hojas que
+               son axiomas. «Safety solo está garantizada si no quedan
+               axiomas» — es decir, las hojas SON la TCB, y hay que verlas.
+             · Provenance de bases de datos (Green–Karvounarakis–Tannen):
+               lineage asocia a cada tupla de salida el conjunto de tuplas de
+               ENTRADA que contribuyeron; el marco de SEMIANILLOS anota con un
+               polinomio donde × es dependencia conjunta y + son DERIVACIONES
+               ALTERNATIVAS. Sus aplicaciones declaradas incluyen «derivar
+               confianza en la salida».
+             IMPLEMENTADO `--assumptions`: por cada claim, clausura transitiva
+             de premisas hasta las hojas, reportando DOS cosas distintas —
+             · BASE RATIFICADA: axiomas, elecciones, postulados §2.1 y
+               entidades. Supuestos legítimos: el PO los afirmó. Total 14.
+             · SUPERFICIE DE CONFIANZA: cuántas CELDAS de derivación se
+               atravesaron. Cada una es una aserción a mano cuya forma se
+               comprueba y cuyo contenido no — la superficie a la que aplica
+               la tasa de Panko (DL-115). Máxima: D8 con 4.
+             HALLAZGO DEL MARCO DE SEMIANILLOS: todo el soporte del corpus es
+             CONJUNTIVO. Cada claim tiene UNA sola derivación — × sin +.
+             Ningún claim tiene corroboración independiente, luego un error en
+             cualquier celda de la cadena lo invalida sin que nada más lo
+             sostenga. Es una fragilidad ESTRUCTURAL que ninguna regla de
+             forma podía revelar, y solo se ve con la lente de provenance.
+             NOTICIA BUENA, medida y no supuesta: las cadenas son CORTAS (1–4
+             celdas). La exposición de Panko por conclusión es baja aunque la
+             superficie total (499 celdas) sea grande.
+             Línea base pinneada en 14 hojas: si la TCB de diseño crece sin
+             declararse, el corpus asumió algo nuevo en silencio.
+Hipótesis:   Separar la base ratificada (supuestos legítimos del PO) de la
+             superficie de confianza (celdas a mano) hace enunciable en qué
+             descansa cada conclusión, que era justo lo que el aparato no
+             podía decir.
+Razón:       CONTINGENCY P5 — P26 en autonomía tras la auditoría (2026-07-24).
+Impacto:     Modo `--assumptions`; línea base 14 hojas. P26 hecho; desbloquea
+             P27. check 47 reglas, test 64/64. Header v5.91.
+             NO CIERRA: el modo ENUMERA la superficie, no la reduce. Reducirla
+             es P27 (tipar derivada vs asumida: una celda computable escrita a
+             mano es la peor categoría). Y la falta de corroboración
+             independiente queda REVELADA, no resuelta: dar segunda derivación
+             a los claims centrales es trabajo de diseño, del PO.
+Ejecución:   CONFIRM
+Costo:       C2
+Pipeline:    P5
+Ticket:      —
+Modifica:    §5.13
+Libre:       Qué claims merecen corroboración independiente (segunda
+             derivación) → PO.
+Referencias: §5.13, §5.11, DL-090, DL-115
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

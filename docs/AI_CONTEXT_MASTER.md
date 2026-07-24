@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.90 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.91 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -1855,7 +1855,7 @@ La respuesta que da la literatura no es recursión infinita sino **minimizar la 
 | P21 | Clasificar cada regla como LINGÜÍSTICA (forma, decidible) u ONTOLÓGICA (contenido, aproximada), y generalizar el metamodelado estricto: toda premisa cross-nivel debe ser instanciación declarada | P12 | X14 | hecho (DL-108) |
 | P19 | Reducir la TCB (§5.13): mover parsers de confiados a comprobados con invariantes de forma | — | X12 (acota) | hecho (DL-095) |
 | P18 | Ratificar el re-tipado de Z1 (se reveló como dos capas) y si X9 merece zona propia | — | Z1 | pospuesto (PO 2026-07-23) |
-| P26 | Análogo de `Print Assumptions` (Coq/Lean): para un veredicto dado, enumerar en qué celdas ASERTADAS A MANO descansa. Hoy el aparato no puede decirlo | — | X12 (acota) | pendiente |
+| P26 | Análogo de `Print Assumptions` (Coq/Lean): para un veredicto dado, enumerar en qué celdas ASERTADAS A MANO descansa. Hoy el aparato no puede decirlo | — | X12 (acota) | hecho (DL-116) |
 | P27 | Tipar cada celda gobernada como DERIVADA o ASUMIDA (estilo GSN: Solution vs Assumption). Hoy son indistinguibles, y una celda computable escrita a mano es la peor categoría | P26 | X12 (acota) | pendiente |
 | P28 | Modalidad de los axiomas (C1a…C3): la autoró el agente en los esqueletos y es juicio sobre qué AFIRMA un axioma → ratificación del PO | — | Z1 | pendiente (PO) |
 | P22 | Declarar la CONDICIÓN DE DESCARGO de cada regla R-* (hoy están tipadas solo por aridad: 0/1/≥2 premisas; ninguna dice qué debe cumplirse para que la inferencia sea válida) | — | Z1 | hecho (DL-110) |
