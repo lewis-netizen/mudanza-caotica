@@ -1873,7 +1873,7 @@ La dirección de reducción es mover filas de ASUMIDA a derivada **cuando son co
 | P18 | Ratificar el re-tipado de Z1 (se reveló como dos capas) y si X9 merece zona propia | — | Z1 | pospuesto (PO 2026-07-23) |
 | P26 | Análogo de `Print Assumptions` (Coq/Lean): para un veredicto dado, enumerar en qué celdas ASERTADAS A MANO descansa. Hoy el aparato no puede decirlo | — | X12 (acota) | hecho (DL-116) |
 | P27 | Tipar cada celda gobernada como DERIVADA o ASUMIDA (estilo GSN: Solution vs Assumption). Hoy son indistinguibles, y una celda computable escrita a mano es la peor categoría | P26 | X12 (acota) | hecho (DL-117) |
-| P28 | Modalidad de los axiomas (C1a…C3): la autoró el agente en los esqueletos y es juicio sobre qué AFIRMA un axioma → ratificación del PO | — | Z1 | pendiente (PO) |
+| P28 | Modalidad: SÍ es mecanizable, por convención tipo RFC 2119 (keyword normativo EN el enunciado, extraíble por forma) — no por inferencia sobre prosa, que se probó fallida. Coste: 19 de 24 claims y 2 de 4 axiomas carecen de marcador y habría que reescribirlos + re-sellar. Reescribir un axioma es del PO | — | Z1 | pendiente (PO) |
 | P22 | Declarar la CONDICIÓN DE DESCARGO de cada regla R-* (hoy están tipadas solo por aridad: 0/1/≥2 premisas; ninguna dice qué debe cumplirse para que la inferencia sea válida) | — | Z1 | hecho (DL-110) |
 | P23 | Esqueleto formal por claim (sujeto · predicado · modalidad · alcance) — el mínimo que hace COMPROBABLE un descargo sin lógica completa. Piloto sobre 3 claims antes de extender | P22 | Z1 | hecho (DL-111) |
 | P24 | Chequeo de descargo: obligación no descargada = SEÑAL de qué falta definir (el movimiento de Llano: el fallo dirige el descubrimiento) | P23 | Z1 | hecho (DL-113) |
