@@ -6614,4 +6614,60 @@ Libre:       Modalidad de C1b, C2′ y C3 → PO (P28).
 Referencias: §3.0, §5.4, §5.5, DL-110, DL-113, DL-115, DL-119
 ```
 
+### DL-123
+
+```
+ID:          DL-123
+Fecha:       2026-07-24
+Domain:      DESIGN
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P28 para CLAIMS. DL-122 mecanizó el tipado de los AXIOMAS al
+             descubrir que sus formas verbales ya lo determinaban — tiparlos a
+             mano era innecesario. Se aplica la misma disciplina a los 24
+             claims ANTES de asumir que hay que reescribirlos.
+Contenido:   Modo `--modality`: deriva la modalidad de cada claim de su FORMA y
+             REPORTA lo que ninguna forma determina, en vez de adivinarlo.
+             RESULTADO: 12 de 24 derivados por forma.
+             · prohibitivo: D8, D11, D12, D13, D14, D15, D16, D23
+             · constitutivo: D2, D4     · obligatorio: D24
+             · descriptivo-locativo: D1
+             INDETERMINADOS (12): D3, D5, D6, D7, D9, D10, D17, D18, D19, D20,
+             D21, D22. Bajo RFC 2119 la AUSENCIA de marcador significa
+             «descriptivo», pero ADOPTAR esa convención es acto del PO — se
+             listan, no se asumen. La diferencia con los axiomas es real: los
+             cuatro venían uniformemente marcados por forma verbal; los claims
+             no.
+             FALSO POSITIVO CAZADO Y CORREGIDO: el matcher tipaba D22 como
+             constitutivo porque dice «momentos QUE CUENTAN como contenido».
+             Pero D22 MENCIONA la noción constitutiva de D2 en una subordinada;
+             su predicado principal es «la calidad es la frecuencia», empírico.
+             Filtrada la forma en subordinada. Sin ese filtro habría sido
+             superficie leída como estructura — el error que Maiden–Sutcliffe
+             documentan y que ya se cometió dos veces en esta sesión.
+             DISCREPANCIA QUE EL MODO DESTAPA: el esqueleto declara D17
+             `obligatorio`, pero NINGUNA forma lo determina — sigue siendo
+             celda a mano del agente. La ratificación de C1a (DL-122) hizo que
+             D17 DESCARGUE, pero no convirtió su propia modalidad en derivada.
+Hipótesis:   Reportar lo indeterminado en vez de completarlo con el default de
+             RFC 2119 mantiene la frontera donde debe: el agente deriva lo que
+             la forma dicta, el PO decide la convención.
+Razón:       CONTINGENCY P5 — continuación de P28 (PO, 2026-07-24).
+Impacto:     Modo `--modality`; 12 de 24 derivables sin reescribir nada. check
+             48 reglas, test 66/66. Header v5.95.
+             NO CIERRA: los 12 indeterminados esperan decisión del PO —
+             adoptar «ausencia = descriptivo» resolvería la mayoría (D3–D10
+             describen la física del acoplamiento) y dejaría el juicio real
+             sobre D17–D22. Y `--modality` REPORTA: aún no gatea contra el
+             esqueleto, que sigue declarando a mano.
+Ejecución:   CONFIRM
+Costo:       C2
+Pipeline:    P5
+Ticket:      —
+Modifica:    —
+Libre:       Adoptar «ausencia de marcador = descriptivo» (RFC 2119) → PO.
+             Modalidad de D17–D22 → PO.
+Referencias: §3.0, §5.13, DL-110, DL-116, DL-122
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

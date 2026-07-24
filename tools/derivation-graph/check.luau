@@ -2206,6 +2206,75 @@ if table.find(process.args, "--facts") then
 	process.exit(0)
 end
 
+-- `--modality` (P28, DL-123): deriva la modalidad de cada claim de su FORMA,
+-- igual que `axiom_type_mismatch` hace con los axiomas. La lección de DL-122:
+-- los axiomas ya venían marcados por forma verbal y tiparlos a mano era
+-- innecesario. Aquí se mide cuánto de eso vale para los 24 claims.
+-- Lo que NINGUNA forma determina se reporta como INDETERMINADO — no se adivina.
+-- Que la ausencia de marcador signifique «descriptivo» es la convención de
+-- RFC 2119, pero adoptarla es del PO: por eso se listan, no se asumen.
+if table.find(process.args, "--modality") then
+	local FORMS = {
+		{ pat = "está prohibid", tipo = "prohibitivo" },
+		{ pat = "lo prohibido", tipo = "prohibitivo" },
+		{ pat = "no puede", tipo = "prohibitivo" },
+		{ pat = "ninguna ", tipo = "prohibitivo" },
+		{ pat = "ningún ", tipo = "prohibitivo" },
+		{ pat = "nunca", tipo = "prohibitivo" },
+		{ pat = "no entra", tipo = "prohibitivo" },
+		{ pat = "no castiga", tipo = "prohibitivo" },
+		{ pat = "debe ", tipo = "obligatorio" },
+		{ pat = "cuenta como", tipo = "constitutivo" },
+		{ pat = "solo cuenta si", tipo = "constitutivo" },
+		{ pat = "cuentan como", tipo = "constitutivo" },
+		{ pat = "vive en", tipo = "descriptivo-locativo" },
+		{ pat = "vive entre", tipo = "descriptivo-estructural" },
+		{ pat = "se vive como", tipo = "descriptivo-fenomenológico" },
+	}
+	print("Modalidad derivada de la FORMA (P28) — lo indeterminado es del PO\n")
+	local ids = {}
+	for id in pairs(designClaims) do
+		table.insert(ids, id)
+	end
+	table.sort(ids, function(a, b)
+		return tonumber(a:sub(2)) < tonumber(b:sub(2))
+	end)
+	local determined, undetermined = 0, {}
+	for _, id in ipairs(ids) do
+		local txt = (designClaims[id].enunciado or ""):lower()
+		-- Una forma en SUBORDINADA no tipa el claim: D22 dice «momentos QUE
+		-- CUENTAN como contenido» — MENCIONA la noción constitutiva de D2, no la
+		-- ES. Su predicado principal es «la calidad es la frecuencia», empírico.
+		-- Sin este filtro el matcher tipaba D22 constitutivo: superficie leída
+		-- como estructura, el error que Maiden–Sutcliffe documentan (DL-110).
+		txt = txt:gsub("que cuentan? como", " ")
+		local hits = {}
+		for _, f in ipairs(FORMS) do
+			if txt:find(f.pat, 1, true) and not table.find(hits, f.tipo) then
+				table.insert(hits, f.tipo)
+			end
+		end
+		if #hits == 1 then
+			determined += 1
+			print(string.format("  %-4s %s", id, hits[1]))
+		elseif #hits > 1 then
+			-- Varias formas en un enunciado: la prohibitiva DOMINA (una
+			-- prohibición que además define sigue prohibiendo), pero se muestra
+			-- el conflicto en vez de esconderlo.
+			determined += 1
+			print(string.format("  %-4s %s   ⚠ formas múltiples: %s", id, hits[1], table.concat(hits, " + ")))
+		else
+			table.insert(undetermined, id)
+		end
+	end
+	print(string.format("\n  DERIVADOS por forma: %d de %d.", determined, #ids))
+	print(string.format("  INDETERMINADOS (%d): %s", #undetermined, table.concat(undetermined, " · ")))
+	print(
+		"  Ninguna forma los determina. Bajo RFC 2119 la AUSENCIA de marcador\n  significa «descriptivo» — pero adoptar esa convención es acto del PO, no\n  inferencia del agente. Se listan, no se asumen."
+	)
+	process.exit(0)
+end
+
 -- `--assumptions` (P26, DL-116): el análogo de `Print Assumptions` (Coq) /
 -- `#print axioms` (Lean). Para cada claim recorre sus premisas
 -- TRANSITIVAMENTE hasta las hojas y reporta dos cosas distintas:
