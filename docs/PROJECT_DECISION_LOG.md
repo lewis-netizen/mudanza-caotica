@@ -6749,4 +6749,73 @@ Libre:       Reescribir D17/D19/D21 para que su forma exprese su función → PO
 Referencias: §3.0, §2.10, DL-122, DL-123
 ```
 
+### DL-125
+
+```
+ID:          DL-125
+Fecha:       2026-07-24
+Domain:      DESIGN
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    El descargo deóntico (P24) leía los ESQUELETOS y solo cubría los
+             3 claims del piloto. Extenderlo exigía autorar 21 esqueletos —y
+             con ellos 21 celdas de modalidad a mano—, que era la objeción
+             registrada en DL-113. DL-124 la DISOLVIÓ: la modalidad pasó a ser
+             derivada.
+Contenido:   `modalityOf` se extrae a función compartida (ratificada · por
+             forma · por defecto) y el descargo la usa en vez de leer
+             esqueletos. COBERTURA 3 → 24 SIN AUTORAR UNA SOLA CELDA. Es la
+             dirección de P27 llevada a su conclusión: no se añadió superficie
+             manual, se derivó la que ya existía.
+             Resultado: 9 claims MANDAN (prohibitivo u obligatorio); 3 no
+             descargan.
+             HUECO DE LA TAXONOMÍA, hallado al extender: los PRINCIPIOS §2.1
+             son premisas legítimas y NADIE los tipaba — el catálogo solo se
+             aplicaba a claims y axiomas. Y sí eran tipables por la MISMA
+             forma: «Toda complejidad DEBE aumentar…», «La monetización DEBE
+             derivar…» → obligatorio. El hueco no era que fueran intipables:
+             era que no se les miraba. Al taparlo, D16 descargó solo.
+             TRES FALLOS GENUINOS, todos de la clase de D17/D23 — una
+             prohibición derivada de puras descripciones:
+             · D12 «Ningún objeto otorga más puntuación» ← C1b
+               (descriptivo-locativo) + [Object]. Y [Object] es una ENTIDAD
+               (§2.3), no un enunciado: no puede cargar ni describir. Citar una
+               entidad como premisa puede ser el defecto real.
+             · D13 «no produce valor y no entra» ← C1b + [Simplicidad
+               Mecánica] (descriptivo: «la profundidad surge de…»).
+             · D24 «la forma del objetivo DEBE sostener…» ← C2′
+               (descriptivo-estructural). Idéntico a lo que D17 tenía.
+             Los tres son juicio del PO: la máquina halla la inconsistencia, no
+             elige entre re-tipar el claim, re-tipar una premisa o añadir una
+             constitutiva (techo de DL-110, confirmado con C1a en DL-122).
+             DOS COLISIONES DE PARSER, la misma clase que DL-124: (1) el patrón
+             de principios §2.1 capturaba filas de §3.0 y tipaba D11 leyendo su
+             SECCIÓN («§3.5»); acotado por región. (2) §2.1 tiene DOS formas de
+             fila —`| N | Def | R-XXX |` y `| N | Def | Método | R-POST |`— y
+             el patrón solo cubría la primera, dejando «Simplicidad Mecánica»
+             sin tipar. Clase confirmada: una tabla de forma parecida en otra
+             región engaña al parser.
+Hipótesis:   Derivar la modalidad en vez de declararla permite extender la
+             cobertura de un chequeo sin ampliar la superficie de confianza —
+             el movimiento contrario al que la auditoría (DL-115) condenó.
+Razón:       CONTINGENCY P5 — extensión de P24 tras ratificar P28 (PO,
+             2026-07-24).
+Impacto:     `modalityOf`/`bearsNorm` compartidas; principios §2.1 tipados;
+             descargo sobre 24 claims; 3 fallos al PO. check 48 reglas, test
+             67/67. Header v5.97.
+             NO CIERRA: los 3 fallos esperan decisión. Las ENTIDADES como
+             premisa (D12 ← [Object]) no tienen tipo y probablemente no deban
+             tenerlo: si una entidad no es un enunciado, citarla como premisa
+             es un error de categoría, no una modalidad faltante. Eso es
+             pregunta abierta, no diagnóstico.
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    —
+Libre:       Resolución de D12, D13, D24 → PO. Si una ENTIDAD puede ser
+             premisa → PO.
+Referencias: §3.0, §2.1, DL-110, DL-113, DL-115, DL-123, DL-124
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

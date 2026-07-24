@@ -161,15 +161,22 @@ local cases = {
 		-- eso D17 descarga. Volver a leerlo como descripción —el error de
 		-- clasificar por gramática donde no hay marcador— debe reencender el
 		-- fallo de descargo.
-		name = "descargo: obligación desde premisas descriptivas (regresión C1a)",
+		-- DL-125: el descargo cubre los 24 claims usando modalidad DERIVADA.
+		-- D16 («la monetización … NUNCA de ventaja», prohibitivo) descarga por
+		-- su única premisa, el principio §2.1 «Expresión sobre Ventaja», que
+		-- MANDA («debe derivar»). Quitarle el «debe» lo vuelve descriptivo y D16
+		-- pasa a derivar una prohibición de una descripción: ser→deber.
+		-- Prueba a la vez el tipado por forma de los principios §2.1 —que nadie
+		-- miraba antes de DL-125— y el descargo sobre ellos.
+		name = "descargo: prohibición desde premisa descriptiva (regresión D16)",
 		mode = "--provenance",
-		expect = "⚠ DESCARGO D17",
+		expect = "⚠ DESCARGO D16",
 		expectPass = true,
 		apply = function()
 			replaceOnce(
 				MASTER,
-				"| ↑ C1a | jugadores / sistemas | qué CUENTA como sistema: solo lo que provoca su interacción | constitutivo | universal |\n\n**Descargo",
-				"| ↑ C1a | jugadores / sistemas | qué CUENTA como sistema: solo lo que provoca su interacción | descriptivo | universal |\n\n**Descargo"
+				"| Expresión sobre Ventaja | La monetización futura debe derivar de expresión personal",
+				"| Expresión sobre Ventaja | La monetización futura deriva de expresión personal"
 			)
 		end,
 	},

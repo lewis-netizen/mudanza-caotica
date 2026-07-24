@@ -1620,6 +1620,82 @@ end
 -- premisa colada (defecto) O una paráfrasis de un término de premisa cuya
 -- sinonimia no está modelada (falso positivo). Distinguirlos exige la capa de
 -- sinonimia — que es CONTENIDO, no relación pura. Por eso no bloquea: empuja.
+-- ── MODALIDAD DERIVADA, fuente única (P28, DL-125) ──────────────────────────
+-- Tres fuentes, en orden de precedencia, y ninguna es juicio del agente:
+--   1. RATIFICADA — el registro Modalidad × Dominio de §3.0 (acto del PO).
+--   2. POR FORMA — el catálogo de marcadores; la modalidad viene del predicado
+--      PRINCIPAL, nunca de una subordinada (DL-123).
+--   3. POR DEFECTO — descriptivo PROVISIONAL, derrotable (regla del PO,
+--      DL-123): el sistema lo TRATA como descriptivo hasta que haya evidencia
+--      en contrario, y el chequeo de descargo es su detector de derrota.
+-- Antes esto vivía dentro de `--modality`, así que el descargo tenía que leer
+-- los ESQUELETOS y solo cubría los 3 del piloto. Compartirlo lo lleva a 24 sin
+-- autorar una sola celda nueva — la dirección de P27: derivar, no declarar.
+local CLAIM_FORMS = {
+	{ pat = "está prohibid", tipo = "prohibitivo" },
+	{ pat = "lo prohibido", tipo = "prohibitivo" },
+	{ pat = "no puede", tipo = "prohibitivo" },
+	{ pat = "ninguna ", tipo = "prohibitivo" },
+	{ pat = "ningún ", tipo = "prohibitivo" },
+	{ pat = "nunca", tipo = "prohibitivo" },
+	{ pat = "no entra", tipo = "prohibitivo" },
+	{ pat = "no castiga", tipo = "prohibitivo" },
+	{ pat = "debe ", tipo = "obligatorio" },
+	{ pat = "cuenta como", tipo = "constitutivo" },
+	{ pat = "solo cuenta si", tipo = "constitutivo" },
+	{ pat = "cuentan como", tipo = "constitutivo" },
+	{ pat = "vive en", tipo = "descriptivo-locativo" },
+	{ pat = "vive entre", tipo = "descriptivo-estructural" },
+	{ pat = "se vive como", tipo = "descriptivo-fenomenológico" },
+}
+local ratifiedModality = {}
+do
+	local inTable = false
+	for _, line in ipairs(readLines("docs/AI_CONTEXT_MASTER.md")) do
+		if line:match("^| Claim | Modalidad | Dominio | Fuente del tipado |") then
+			inTable = true
+		elseif inTable then
+			if not line:match("^|") then
+				inTable = false
+			else
+				local id, modal, dom, src = line:match("^| (D%d+) | ([^|]+) | ([^|]+) | ([^|]+) |")
+				if id and src:find("PO ", 1, true) then
+					ratifiedModality[id] = {
+						modal = (modal:gsub("^%s+", ""):gsub("%s+$", "")),
+						dom = (dom:gsub("^%s*%**", ""):gsub("%**%s*$", "")),
+					}
+				end
+			end
+		end
+	end
+end
+--- Modalidad de un claim → (tipo, fuente, dominio). Nunca adivina.
+local function modalityOf(id)
+	local r = ratifiedModality[id]
+	if r then
+		return r.modal, "PO", r.dom
+	end
+	local txt = ((designClaims[id] and designClaims[id].enunciado) or ""):lower()
+	-- una forma en SUBORDINADA no tipa el claim (DL-123): D22 MENCIONA la
+	-- noción constitutiva de D2, no la enuncia.
+	txt = txt:gsub("que cuentan? como", " ")
+	for _, f in ipairs(CLAIM_FORMS) do
+		if txt:find(f.pat, 1, true) then
+			return f.tipo, "forma", "juego"
+		end
+	end
+	return "descriptivo", "defecto", "juego"
+end
+
+--- ¿Esta modalidad CARGA norma? (DL-122) `constitutivo` sí: es la forma «X
+--- cuenta como Y en C» de Searle, que funda normatividad sin falacia
+--- naturalista. Las `descriptivo-*` no: dicen dónde vive el valor, qué
+--- estructura tiene la decisión o cómo se VIVE algo — ninguna dice qué DEBE
+--- ser el caso.
+local function bearsNorm(m)
+	return m == "prohibitivo" or m == "obligatorio" or m == "electivo" or m == "constitutivo"
+end
+
 if table.find(process.args, "--provenance") then
 	local termForms = {} -- término preferido → { formas de superficie }
 	local termDefinedIn = {} -- término → claim que lo define (extensión conservativa)
@@ -1956,107 +2032,136 @@ if table.find(process.args, "--provenance") then
 		print("\n  Auditoría deóntica: ninguna prohibición desde solo premisas descriptivas (X2 limpio).")
 	end
 
-	-- ── DESCARGO SOBRE ESQUELETOS (P24, DL-113) ─────────────────────────────
-	-- La deóntica de arriba ADIVINA la modalidad por marcadores léxicos
-	-- («prohibid…», «nunca»). Con el esqueleto formal (§3.0) la modalidad está
-	-- DECLARADA, así que el mismo descargo deja de ser heurística y pasa a ser
-	-- consulta de tabla: exacto donde hay esqueleto.
-	-- Obligación comprobada: una conclusión PRESCRIPTIVA (prohibitivo u
-	-- obligatorio) exige al menos una premisa que cargue norma (prohibitivo,
-	-- obligatorio o electivo). Derivar un DEBER de puras descripciones es el
-	-- salto ser→deber, ahora decidible sobre dato declarado.
-	local skel, skelPrem = {}, {}
+	-- ── DESCARGO DEÓNTICO SOBRE LOS 24 CLAIMS (P24 extendido, DL-125) ───────
+	-- Antes leía los ESQUELETOS y solo cubría los 3 del piloto. Ahora usa
+	-- `modalityOf` — ratificada · por forma · por defecto — luego cubre los 24
+	-- SIN autorar una sola celda nueva. Era la objeción a extender los
+	-- esqueletos («autoraría 21 celdas de modalidad a mano»): DL-124 la disolvió
+	-- al volver la modalidad derivada.
+	-- Obligación: una conclusión que MANDA (prohibitivo u obligatorio) exige al
+	-- menos una premisa que CARGUE norma. Derivar un deber de puras
+	-- descripciones es el salto ser→deber.
+	-- Nota: `constitutivo` NO se exige descargar — una definición no manda, y
+	-- por eso funda sin necesitar a su vez un fundamento normativo.
+	local premModal = {} -- ref → (modalidad, fuente)
 	do
-		local inTable, current = false, nil
+		-- Los axiomas se tipan por su forma verbal (DL-122); las elecciones son
+		-- `electivo` por construcción (fijan un valor de eje, luego cargan).
+		local AX_FORMS = {
+			{ pat = "se vive como", tipo = "descriptivo-fenomenológico" },
+			{ pat = "existen solo para", tipo = "constitutivo" },
+			{ pat = "reside en", tipo = "descriptivo-locativo" },
+			{ pat = "vive entre", tipo = "descriptivo-estructural" },
+		}
+		local region = nil
 		for _, line in ipairs(readLines("docs/AI_CONTEXT_MASTER.md")) do
-			if line:match("^| Claim | Sujeto | Predicado | Modalidad | Alcance |") then
-				inTable = true
-			elseif inTable then
-				if not line:match("^|") then
-					inTable = false
-				elseif not line:match("^|%-") then
-					local cells = {}
-					for cell in line:gmatch("|([^|]*)") do
-						table.insert(cells, (cell:gsub("^%s+", ""):gsub("%s+$", "")))
+			local h = line:match("^#+%s+(%d[%d%.]*)")
+			if h then
+				region = (h:gsub("%.$", ""))
+			end
+			local name, def = line:match("^| %*%*[^*]+%*%* %((C[^%)]+)%) | (.+) |%s*$")
+			if name and def then
+				local low = def:lower()
+				for _, f in ipairs(AX_FORMS) do
+					if low:find(f.pat, 1, true) then
+						premModal[name] = f.tipo
+						break
 					end
-					local who, modal = cells[1] or "", (cells[4] or ""):lower()
-					local up = who:match("^↑%s*(.+)$")
-					if up then
-						if current then
-							table.insert(skelPrem[current], { ref = up:gsub("^%[", ""):gsub("%]$", ""), modal = modal })
-						end
-					elseif who:match("^D%d+$") then
-						current = who
-						skel[current] = modal
-						skelPrem[current] = {}
+				end
+			end
+			-- PRINCIPIOS §2.1 (DL-125): son premisas legítimas y NADIE los tipaba
+			-- — el catálogo solo se aplicaba a claims y axiomas. Y sí son
+			-- tipables por la MISMA forma: «Toda complejidad DEBE aumentar…»,
+			-- «La monetización DEBE derivar…» → obligatorio. El hueco no era que
+			-- fueran intipables: era que no se les miraba.
+			-- dos formas de fila en §2.1: `| N | Def | R-XXX |` y
+			-- `| N | Def | Método | R-POST |`. Se acepta cualquier tercera
+			-- columna y se exige solo que la fila declare una regla R-.
+			-- ACOTADO A §2.1: sin la guarda de región este patrón capturaba
+			-- también las filas de §3.0 (`| D11 | §3.5 | …`) y tipaba el claim
+			-- desde su SECCIÓN — D11 salía «descriptivo» por leer «§3.5». Misma
+			-- clase que la colisión del registro de modalidad (DL-124): una tabla
+			-- con forma parecida en otra región engaña al parser.
+			local pname, pdef = line:match("^| ([%u][%w%sáéíóúñ]+) | ([^|]+) |[^|]*|?[^|]*R%-")
+			if region == "2.1" and pname and pdef and not premModal[pname] then
+				local low = pdef:lower()
+				for _, f in ipairs(CLAIM_FORMS) do
+					if low:find(f.pat, 1, true) then
+						premModal[pname] = f.tipo
+						break
 					end
+				end
+				if not premModal[pname] then
+					premModal[pname] = "descriptivo" -- regla por defecto (DL-123)
 				end
 			end
 		end
 	end
-	local function bearsNorm(m)
-		-- `constitutivo` cuenta (DL-122, taxonomía del PO). No es prescripción:
-		-- C1a no manda que los sistemas provoquen interacción — define QUÉ
-		-- CUENTA como sistema en este juego. Es la forma «X cuenta como Y en C»
-		-- de Searle, y por eso funda normatividad sin falacia naturalista: las
-		-- reglas de estatus especifican poderes y obligaciones directamente.
-		-- Las `descriptivo-*` (locativo, estructural, fenomenológico) NO fundan:
-		-- describen dónde vive el valor, qué estructura tiene la decisión, o
-		-- cómo se VIVE una restricción — ninguna dice qué debe ser el caso.
-		return m == "prohibitivo" or m == "obligatorio" or m == "electivo" or m == "constitutivo"
-	end
-	local skelFlags, skelChecked = 0, 0
-	do
-		local sids = {}
-		for id in pairs(skel) do
-			table.insert(sids, id)
+	local function modalityOfPremise(ref)
+		if premModal[ref] then
+			return premModal[ref]
 		end
-		table.sort(sids, function(a, b)
-			return tonumber(a:sub(2)) < tonumber(b:sub(2))
-		end)
-		for _, id in ipairs(sids) do
-			skelChecked += 1
-			if bearsNorm(skel[id]) then
-				local grounded = false
-				for _, p in ipairs(skelPrem[id]) do
-					if bearsNorm(p.modal) then
-						grounded = true
+		if ref:match("^E%d+$") then
+			return "electivo"
+		end
+		if designClaims[ref] then
+			return (modalityOf(ref))
+		end
+		-- principios §2.1, MT0, meta-leyes, entidades: no tipados por forma.
+		-- Se tratan como NO portadores para no descargar por omisión — un
+		-- falso positivo es señal; un falso negativo esconde el salto.
+		return "sin tipar"
+	end
+
+	local dischargeFlags, dischargeChecked = 0, 0
+	for _, id in ipairs(ids) do
+		local c = designClaims[id]
+		if not c.deriv:match("^—") then
+			local modal, src = modalityOf(id)
+			if modal == "prohibitivo" or modal == "obligatorio" then
+				dischargeChecked += 1
+				local premStr = c.deriv:match("·%s*(.+)$")
+				if premStr then
+					premStr = (premStr:gsub(" — .*$", ""))
+					local grounded, detail = false, {}
+					for tok in premStr:gmatch("[^+]+") do
+						tok = tok:gsub("^%s+", ""):gsub("%s+$", "")
+						local ref = tok:match("^%[(.+)%]$") or tok
+						if ref ~= "" then
+							local m = modalityOfPremise(ref)
+							table.insert(detail, string.format("%s(%s)", ref, m))
+							if bearsNorm(m) then
+								grounded = true
+							end
+						end
 					end
-				end
-				if not grounded then
-					skelFlags += 1
-					print(
-						string.format(
-							"\n  ⚠ DESCARGO %s: conclusión `%s` sin premisa que cargue norma — todas descriptivas (ser→deber sobre dato DECLARADO).",
-							id,
-							skel[id]
+					if not grounded then
+						dischargeFlags += 1
+						print(
+							string.format(
+								"\n  ⚠ DESCARGO %s: conclusión `%s` [%s] sin premisa que cargue norma.",
+								id,
+								modal,
+								src
+							)
 						)
-					)
-					-- TRIAJE DEL FALLO (P25, DL-114). El bucle de Llano cerrado:
-					-- una obligación sin descargar no se queda en aviso, se
-					-- triajea como un término flotante. Las salidas son las
-					-- mismas tres de MT0, y la evidencia se REÚNE, no se decide.
-					local descriptivas = {}
-					for _, p in ipairs(skelPrem[id]) do
-						table.insert(descriptivas, string.format("%s(%s)", p.ref, p.modal))
+						print(string.format("         └ premisas: %s", table.concat(detail, " · ")))
+						-- TRIAJE DEL FALLO (P25): el fallo no se queda en aviso,
+						-- se enruta con sus salidas, igual que un término flotante.
+						print("         └ triaje: (1) la conclusión no manda — re-tipar el claim;")
+						print("                   (2) una premisa carga y está mal tipada (alcance amplio si es axioma);")
+						print("                   (3) falta una premisa que cargue el deber — añadirla.")
 					end
-					print(string.format("         └ premisas: %s", table.concat(descriptivas, " · ")))
-					print(
-						"         └ triaje: (1) la conclusión es descriptiva, no prescriptiva — re-tipar el esqueleto;"
-					)
-					print(
-						"                   (2) una premisa es prescriptiva y está mal tipada — re-tipar la premisa (alcance amplio si es axioma);"
-					)
-					print("                   (3) falta una premisa que cargue el deber — añadirla.")
 				end
 			end
 		end
 	end
 	print(
 		string.format(
-			"\n  Descargo sobre esqueletos: %d claim(s) con esqueleto, %d obligación(es) sin descargar.",
-			skelChecked,
-			skelFlags
+			"\n  Descargo deóntico: %d claim(s) que MANDAN sobre %d, %d obligación(es) sin descargar.",
+			dischargeChecked,
+			#ids,
+			dischargeFlags
 		)
 	)
 
