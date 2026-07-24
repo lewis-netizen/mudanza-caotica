@@ -1023,7 +1023,11 @@ do
 			end
 		elseif region == "3.0" then
 			-- claims de diseño: | ID | Sección | Claim | Derivación |
-			local did = line:match("^| (D%d+) |")
+			-- Se exige `§` en la columna 2: §3.0 contiene también el REGISTRO
+			-- de modalidad ratificada (| D18 | constitutivo | juego | …), que
+			-- tiene la misma forma de fila y el parser leía como claim con
+			-- derivación rota (DL-124). Distinguir por la sección, no por el ID.
+			local did = line:match("^| (D%d+) | §")
 			if did then
 				local cells = {}
 				for cell in line:gmatch("|([^|]*)") do
@@ -2203,6 +2207,118 @@ if table.find(process.args, "--facts") then
 	dump("deferral", {})
 
 	print(string.format("EDB volcado en %s/ — 18 relaciones.", dir))
+	process.exit(0)
+end
+
+-- `--modality` (P28, DL-123): deriva la modalidad de cada claim de su FORMA,
+-- igual que `axiom_type_mismatch` hace con los axiomas. La lección de DL-122:
+-- los axiomas ya venían marcados por forma verbal y tiparlos a mano era
+-- innecesario. Aquí se mide cuánto de eso vale para los 24 claims.
+-- Lo que NINGUNA forma determina se reporta como INDETERMINADO — no se adivina.
+-- Que la ausencia de marcador signifique «descriptivo» es la convención de
+-- RFC 2119, pero adoptarla es del PO: por eso se listan, no se asumen.
+if table.find(process.args, "--modality") then
+	local FORMS = {
+		{ pat = "está prohibid", tipo = "prohibitivo" },
+		{ pat = "lo prohibido", tipo = "prohibitivo" },
+		{ pat = "no puede", tipo = "prohibitivo" },
+		{ pat = "ninguna ", tipo = "prohibitivo" },
+		{ pat = "ningún ", tipo = "prohibitivo" },
+		{ pat = "nunca", tipo = "prohibitivo" },
+		{ pat = "no entra", tipo = "prohibitivo" },
+		{ pat = "no castiga", tipo = "prohibitivo" },
+		{ pat = "debe ", tipo = "obligatorio" },
+		{ pat = "cuenta como", tipo = "constitutivo" },
+		{ pat = "solo cuenta si", tipo = "constitutivo" },
+		{ pat = "cuentan como", tipo = "constitutivo" },
+		{ pat = "vive en", tipo = "descriptivo-locativo" },
+		{ pat = "vive entre", tipo = "descriptivo-estructural" },
+		{ pat = "se vive como", tipo = "descriptivo-fenomenológico" },
+	}
+	print("Modalidad derivada de la FORMA (P28) — lo indeterminado es del PO\n")
+	local ids = {}
+	for id in pairs(designClaims) do
+		table.insert(ids, id)
+	end
+	table.sort(ids, function(a, b)
+		return tonumber(a:sub(2)) < tonumber(b:sub(2))
+	end)
+	local determined, undetermined = 0, {}
+	for _, id in ipairs(ids) do
+		local txt = (designClaims[id].enunciado or ""):lower()
+		-- Una forma en SUBORDINADA no tipa el claim: D22 dice «momentos QUE
+		-- CUENTAN como contenido» — MENCIONA la noción constitutiva de D2, no la
+		-- ES. Su predicado principal es «la calidad es la frecuencia», empírico.
+		-- Sin este filtro el matcher tipaba D22 constitutivo: superficie leída
+		-- como estructura, el error que Maiden–Sutcliffe documentan (DL-110).
+		txt = txt:gsub("que cuentan? como", " ")
+		local hits = {}
+		for _, f in ipairs(FORMS) do
+			if txt:find(f.pat, 1, true) and not table.find(hits, f.tipo) then
+				table.insert(hits, f.tipo)
+			end
+		end
+		if #hits == 1 then
+			determined += 1
+			print(string.format("  %-4s %s", id, hits[1]))
+		elseif #hits > 1 then
+			-- Varias formas en un enunciado: la prohibitiva DOMINA (una
+			-- prohibición que además define sigue prohibiendo), pero se muestra
+			-- el conflicto en vez de esconderlo.
+			determined += 1
+			print(string.format("  %-4s %s   ⚠ formas múltiples: %s", id, hits[1], table.concat(hits, " + ")))
+		else
+			table.insert(undetermined, id)
+		end
+	end
+	-- Regla de tipado por DEFECTO (PO, DL-123): lo no marcado se trata
+	-- PROVISIONALMENTE como descriptivo — no se afirma que lo sea. El default
+	-- es DERROTABLE y su condición de derrota ya está mecanizada: si un claim
+	-- así aparece como premisa de un deber que no se sostiene sin él, el
+	-- descargo falla, y ese fallo es la evidencia que exige re-tiparlo.
+	-- El registro de §3.0 se LEE, no se repite aquí: si el PO re-tipa un claim,
+	-- este modo lo refleja sin tocar código. Distingue la FUENTE del tipado
+	-- (forma · defecto · PO), que es lo que separa derivado de asumido (P27).
+	local ratified = {}
+	do
+		local inTable = false
+		for _, line in ipairs(readLines("docs/AI_CONTEXT_MASTER.md")) do
+			if line:match("^| Claim | Modalidad | Dominio | Fuente del tipado |") then
+				inTable = true
+			elseif inTable then
+				if not line:match("^|") then
+					inTable = false
+				else
+					local id, modal, dom, src = line:match("^| (D%d+) | ([^|]+) | ([^|]+) | ([^|]+) |")
+					if id then
+						ratified[id] = {
+							modal = (modal:gsub("^%s+", ""):gsub("%s+$", "")),
+							dom = (dom:gsub("^%s*%**", ""):gsub("%**%s*$", "")),
+							po = src:find("PO ", 1, true) ~= nil,
+						}
+					end
+				end
+			end
+		end
+	end
+	local prov, byPO = {}, {}
+	for _, id in ipairs(undetermined) do
+		local r = ratified[id]
+		if r and r.po then
+			table.insert(byPO, id)
+			print(string.format("  %-4s %-13s [%s]  ← ratificado PO", id, r.modal, r.dom))
+		else
+			table.insert(prov, id)
+			local dom = if r then r.dom else "juego"
+			print(string.format("  %-4s %-13s [%s]  (por defecto, provisional)", id, "descriptivo", dom))
+		end
+	end
+	print(string.format("\n  DERIVADOS por forma:        %d de %d.", determined, #ids))
+	print(string.format("  RATIFICADOS por el PO:      %d — %s", #byPO, table.concat(byPO, " · ")))
+	print(string.format("  PROVISIONALES por defecto:  %d — %s", #prov, table.concat(prov, " · ")))
+	print(
+		"\n  El default es DERROTABLE, no una aserción: el sistema los TRATA como\n  descriptivos hasta que haya evidencia en contrario. El chequeo de descargo\n  es el detector de derrota — si uno funda un deber que no se sostiene sin él,\n  la obligación no descarga y ese fallo exige re-tiparlo."
+	)
 	process.exit(0)
 end
 

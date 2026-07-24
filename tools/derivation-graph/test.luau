@@ -102,6 +102,16 @@ local cases = {
 		-- lo que queda sin probar cuando la cadena termina, el análogo de los
 		-- `Axiom` que Coq reporta. Si crece sin declararse, el corpus asumió
 		-- algo nuevo en silencio.
+		-- DL-124: el modo LEE el registro ratificado de §3.0 en vez de repetir
+		-- los tipos en código. Fija que la lectura funcione: si dejara de leerlo,
+		-- D18 caería al default y el veredicto cambiaría en silencio.
+		name = "línea base de --modality (registro ratificado leído)",
+		mode = "--modality",
+		expect = "RATIFICADOS por el PO:      3",
+		expectPass = true,
+		apply = function() end,
+	},
+	{
 		name = "línea base de --assumptions (TCB de diseño)",
 		mode = "--assumptions",
 		expect = "Base ratificada total: 14 hoja(s)",
