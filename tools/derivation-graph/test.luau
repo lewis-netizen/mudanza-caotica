@@ -69,7 +69,7 @@ local cases = {
 		-- (se actualiza esta cifra en el diff), no un efecto colateral.
 		name = "línea base de --provenance (veredicto pinneado)",
 		mode = "--provenance",
-		expect = "6 claim(s) con términos flotantes",
+		expect = "7 claim(s) con términos flotantes",
 		expectPass = true,
 		apply = function() end,
 	},
@@ -114,7 +114,7 @@ local cases = {
 	{
 		name = "línea base de --assumptions (TCB de diseño)",
 		mode = "--assumptions",
-		expect = "Base ratificada total: 14 hoja(s)",
+		expect = "Base ratificada total: 12 hoja(s)",
 		expectPass = true,
 		apply = function() end,
 	},
@@ -199,7 +199,7 @@ local cases = {
 		-- pasaría la línea base por estar roto.
 		name = "--provenance responde a un término sin premisa",
 		mode = "--provenance",
-		expect = "7 claim(s) con términos flotantes",
+		expect = "8 claim(s) con términos flotantes",
 		expectPass = true,
 		apply = function()
 			replaceOnce(
@@ -536,6 +536,20 @@ local cases = {
 		-- declara por juicio. Declarar C3 como constitutivo cuando dice «se vive
 		-- como» —fenomenológico— debe encenderla. Es el error que el agente
 		-- cometió a mano, ahora imposible de repetir en silencio.
+		-- DL-126: una premisa es una PROPOSICIÓN; una entidad es un TÉRMINO, y
+		-- los términos son componentes DENTRO de proposiciones, no premisas.
+		-- Devolver `[Object]` a la derivación de D12 debe encenderla.
+		name = "premise_not_proposition (entidad citada como premisa)",
+		expect = "✗ premise_not_proposition",
+		apply = function()
+			replaceOnce(
+				MASTER,
+				"| R-ESP · C1b — USA el término `Object` (§2.3), que no es premisa",
+				"| R-COMP · C1b + [Object] — USA el término `Object` (§2.3), que no es premisa"
+			)
+		end,
+	},
+	{
 		name = "axiom_type_mismatch (tipo declarado ≠ forma verbal)",
 		expect = "✗ axiom_type_mismatch",
 		apply = function()
