@@ -6269,4 +6269,43 @@ Libre:       —
 Referencias: §5.13, §2.7, §5.11, DL-107, DL-115, DL-116
 ```
 
+### DL-118
+
+```
+ID:          DL-118
+Fecha:       2026-07-24
+Domain:      TECH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    Al abrir el PR de esta rama, dos contratos fallaron —
+             validate-pr-labels y contract-enforcement-change— y siguieron en
+             rojo TRAS añadir las labels correctas.
+Contenido:   CAUSA: el workflow dispara en [opened, synchronize,
+             ready_for_review]. Ninguno de esos eventos ocurre al ETIQUETAR,
+             y ambos contratos dependen justamente de las labels. Resultado:
+             etiquetar después de abrir dejaba el check en rojo PARA SIEMPRE
+             —el veredicto no se recomputaba aunque la condición ya se
+             cumpliera— y `gh run rerun` lo rechaza.
+             Es la misma clase que X16 (arnés fuera del gate): un contrato
+             cuyo veredicto no se recomputa cuando cambia aquello de lo que
+             depende no está verificando, está congelado.
+             FIX: `labeled` y `unlabeled` añadidos a los tipos de evento.
+Hipótesis:   Un contrato debe re-evaluarse ante cambios de su propia entrada;
+             si no, su verde o su rojo es un accidente de cuándo corrió.
+Razón:       CONTINGENCY P5 — defecto observado al mergear (2026-07-24).
+Impacto:     p2-implementation.yml dispara también en labeled/unlabeled.
+             Header sin cambio (solo este DL).
+             NO CIERRA: no se auditó si OTROS contratos dependen de entradas
+             que tampoco disparan el workflow (p. ej. cambios de estado del
+             PR). El patrón «veredicto congelado» merece barrido — anotado
+             como candidato, no ejecutado.
+Ejecución:   CONFIRM
+Costo:       C1
+Pipeline:    P5
+Ticket:      —
+Modifica:    —
+Libre:       Barrer otros contratos por veredicto congelado → candidato.
+Referencias: §5.12, DL-052, DL-100, DL-105
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->
