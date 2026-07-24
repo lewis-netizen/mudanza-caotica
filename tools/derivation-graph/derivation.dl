@@ -54,7 +54,20 @@ covered(D) :- derives(_, D).
 covered(D) :- affects(D, _).
 
 .decl uncovered(dl:Node)
-uncovered(D) :- modifies(D, S), impl_section(S), !covered(D).
+uncovered(D) :- modifies(D, S), impl_section(S), !exempt_section(S), !covered(D).
+
+// Exenciones de obligación de ticket, con su procedencia (estaban solo en
+// comentarios de check.luau; el modelo no las tenía y por eso discrepaba):
+//  · §4.15 — registro de gluing, gobernado por unglued_claim/glue_dangling
+//    (DL-062).
+//  · §3.1–§3.9 — comentario NO NORMATIVO desde DL-061: prosa que no obliga no
+//    puede generar obligación de implementación. Exención DERIVADA.
+//  · §3.0 — normativa, pero el grafo no guarda historia del sello: no sabe qué
+//    sello había antes, luego no puede derivar obligación del cambio (DL-063).
+//    Exención ACOTADA por la zona Z4, no un fallback.
+.decl exempt_section(sec:Node)
+exempt_section("§4.15").
+exempt_section(S) :- node(S, "section"), section_major(S, 3).
 
 // (5) DIFERIMIENTO ACOTADO (F4.5, DL-050) — un stale solo se difiere mediante
 //     una fila autorizada en deferrals.txt: (ticket, dl, autorizado_por, hasta).
@@ -93,7 +106,17 @@ has_design_or_tech_source(T) :- derives(T, P), section_major(P, 3).
 has_design_or_tech_source(T) :- derives(T, P), section_major(P, 4).
 
 .decl level_skip(t:Node)
-level_skip(T) :- node(T, "ticket"), derives(T, _), !has_design_or_tech_source(T).
+level_skip(T) :- node(T, "ticket"), derives(T, _), !has_design_or_tech_source(T),
+                 !qa_ticket(T).
+
+// Exención QA: DESCUBIERTA por Soufflé, no especificada (DL-119). check.luau
+// la aplicaba (`not id:match("^QA%-")`) sin comentario, sin DL y sin mención
+// en el master: comportamiento de la implementación ausente de la
+// especificación. Se encoda aquí para que el desacuerdo deje de ser silencioso,
+// PERO su legitimidad está sin ratificar — el PO decide si se declara o se
+// retira (ver DL-119, «Libre»).
+.decl qa_ticket(t:Node)
+qa_ticket(T) :- node(T, "ticket"), match("QA-.*", T).
 
 // (8) COHERENCIA DE DOMINIO (F5) — el Domain del DL debe ser coherente con
 //     el nivel de lo que Modifica: §3 ⇒ DESIGN|BOTH; §4 ⇒ TECH|BOTH.
@@ -205,7 +228,11 @@ unknown_rule(N, R) :- claim(N, R), !rule_registered(R).
 claimed_section(S) :- design_claim(_, S, _).
 
 .decl unclaimed_section(sec:Node)
-unclaimed_section(S) :- node(S, "section"), section_major(S, 3), !claimed_section(S).
+// §3 (el capítulo) y §3.0 (la TABLA de claims) no son subsecciones comentadas:
+// la totalidad se exige de §3.1–§3.9, que son las que comentan claims. Sin esta
+// distinción el modelo marcaba la propia capa normativa como «sin claim».
+unclaimed_section(S) :- node(S, "section"), section_major(S, 3),
+                        S != "§3", S != "§3.0", !claimed_section(S).
 
 .output dangling
 .output orphan
