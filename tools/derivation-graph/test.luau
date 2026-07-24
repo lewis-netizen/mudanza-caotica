@@ -147,11 +147,21 @@ local cases = {
 		-- no marcadores léxicos. D17 concluye `obligatorio` desde dos premisas
 		-- `descriptivo` — salto ser→deber que la deóntica léxica no ve porque
 		-- «es legible» no lleva marcador. Fija que el chequeo lo siga viendo.
-		name = "descargo: obligación sin premisa que cargue norma (D17)",
+		-- Regresión de DL-122: C1a es PRESCRIPTIVO (ratificado por el PO) y por
+		-- eso D17 descarga. Volver a leerlo como descripción —el error de
+		-- clasificar por gramática donde no hay marcador— debe reencender el
+		-- fallo de descargo.
+		name = "descargo: obligación desde premisas descriptivas (regresión C1a)",
 		mode = "--provenance",
 		expect = "⚠ DESCARGO D17",
 		expectPass = true,
-		apply = function() end,
+		apply = function()
+			replaceOnce(
+				MASTER,
+				"| ↑ C1a | jugadores / sistemas | qué CUENTA como sistema: solo lo que provoca su interacción | constitutivo | universal |\n\n**Descargo",
+				"| ↑ C1a | jugadores / sistemas | qué CUENTA como sistema: solo lo que provoca su interacción | descriptivo | universal |\n\n**Descargo"
+			)
+		end,
 	},
 	{
 		name = "X9: bloqueo con premisas ya disponibles (regresión D18)",
@@ -505,6 +515,21 @@ local cases = {
 		-- Un DL que selló claims sin declarar la naturaleza del cambio: la
 		-- obligación (¿re-implementar?) queda sin acto declarado. Quitar el
 		-- Resello de DL-093 (el resello cosmético) lo dispara.
+		-- P28 (DL-122): el tipo del axioma se DERIVA de su forma verbal, no se
+		-- declara por juicio. Declarar C3 como constitutivo cuando dice «se vive
+		-- como» —fenomenológico— debe encenderla. Es el error que el agente
+		-- cometió a mano, ahora imposible de repetir en silencio.
+		name = "axiom_type_mismatch (tipo declarado ≠ forma verbal)",
+		expect = "✗ axiom_type_mismatch",
+		apply = function()
+			replaceOnce(
+				MASTER,
+				"| ↑ C3 | restricción | intrínseca se VIVE como oportunidad, impuesta como cerradura | descriptivo-fenomenológico |",
+				"| ↑ C3 | restricción | intrínseca se VIVE como oportunidad, impuesta como cerradura | constitutivo |"
+			)
+		end,
+	},
+	{
 		name = "reseal_undeclared (sella §3.0 sin Resello)",
 		expect = "✗ reseal_undeclared",
 		apply = function()

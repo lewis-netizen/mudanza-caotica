@@ -6505,4 +6505,113 @@ Libre:       Curva de degradación → playtest.
 Referencias: §2.3, §4.13, DL-027, DL-047, DL-120
 ```
 
+### DL-122
+
+```
+ID:          DL-122
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Resello:     cosmético
+Contexto:    Dos ratificaciones del PO sobre hallazgos abiertos: la exención
+             QA que Soufflé destapó (DL-119) y la modalidad de C1a, que el
+             chequeo de descargo señaló sin poder resolver (DL-113).
+Contenido:   (1) EXENCIÓN QA — DECLARADA (PO 2026-07-24). El dato que la
+             decide: afecta a UN solo ticket. QA-001/002/003 ya citan §3.x;
+             solo QA-004 (publicar) carece de fuente §3/§4/DL. Y su base ya
+             estaba escrita en §5.5: «QA-xxx no es un dominio: son hitos
+             transversales de integración, playtest y publicación». No
+             implementan un claim, luego exigirles fuente de diseño produciría
+             una DERIVACIÓN FALSA — habría que inventar un claim que
+             «publicar» realiza, metiendo una arista espuria en el grafo.
+             Lo que faltaba no era la exención: era su CITA a nivel de regla.
+             Declarada en §5.4/§5.5, en el código y en el .dl.
+             (2) C1a ES PRESCRIPTIVO (PO 2026-07-24). Con ello D17 DESCARGA:
+             0 obligaciones sin descargar. `bearsNorm` acepta ahora
+             `prescriptivo`.
+             DIAGNÓSTICO DEL ERROR, que el PO pidió: el agente aplicó DOS
+             CRITERIOS DISTINTOS en la misma tabla sin advertirlo. Para los
+             claims leyó la FUERZA (D8 dice «está prohibida» → prohibitivo);
+             para los axiomas, al no haber marcador, cayó de vuelta a la
+             GRAMÁTICA: «los jugadores SON el contenido» es cópula, luego
+             descriptivo. Pero «los sistemas existen SOLO PARA provocar su
+             interacción» es TELEOLÓGICO: fija un fin que restringe qué puede
+             ser un sistema. Es fuerza normativa en indicativo.
+             O sea: fuerza donde estaba marcada, gramática donde no — y donde
+             no había marcador es justo donde hacía falta el juicio.
+             CAUSA DE FONDO: no existía criterio para asignar modalidad. Se
+             leyó la frase y se eligió etiqueta. Es la clase que la auditoría
+             nombró (DL-115): celda a mano, computable en principio, escrita a
+             ojo. Es el argumento más fuerte a favor de P28 — con convención
+             marcada, la modalidad de C1a viviría EN EL AXIOMA, no en el
+             criterio del agente.
+             LO QUE SÍ FUNCIONÓ: el chequeo de descargo (P24) cazó el SÍNTOMA
+             —D17 concluía obligatorio desde premisas descriptivas— pero no
+             podía decir cuál de las tres salidas era la verdadera. La máquina
+             halló la inconsistencia; el PO resolvió la causa. Esa división es
+             exactamente el techo declarado en DL-110.
+Hipótesis:   Clasificar por gramática donde falta marcador es sistemáticamente
+             erróneo para enunciados teleológicos; marcar la modalidad en el
+             enunciado (P28) elimina el punto donde el criterio puede
+             bifurcarse sin que nadie lo note.
+Razón:       Ratificación del PO (2026-07-24).
+Impacto:     Exención QA declarada en §5.4/§5.5 + código + .dl; C1a
+             prescriptivo; `bearsNorm` acepta prescriptivo; D17 DESCARGA.
+             Mutación de regresión: revertir C1a a descriptivo reenciende el
+             fallo. check 47 reglas, test 65/65. Header v5.94.
+             (3) TAXONOMÍA DE LOS CUATRO AXIOMAS (PO, 2026-07-24), que
+             reemplaza el `prescriptivo` provisional de (2):
+                 C1a → constitutivo             C1b → descriptivo-locativo
+                 C2′ → descriptivo-estructural  C3  → descriptivo-fenomenológico
+             `constitutivo` es MÁS FUERTE que `prescriptivo`: C1a no manda que
+             los sistemas provoquen interacción —lo que implicaría que podrían
+             incumplir— sino que define QUÉ CUENTA como sistema en este juego.
+             Es la forma «X cuenta como Y en C» de Searle, y por eso funda
+             normatividad sin falacia naturalista: las reglas de estatus
+             especifican poderes y obligaciones directamente. Las
+             `descriptivo-*` NO fundan deberes.
+             (4) EL TIPADO SE MECANIZA (PO: «tipar axiomas debería mecanizarse»).
+             Y al mirarlo, los cuatro axiomas YA llevan formas verbales
+             distintas que determinan su tipo — no hace falta reescribirlos,
+             basta LEERLOS: «existen solo para»→constitutivo, «reside
+             en»→locativo, «vive entre»→estructural, «se vive
+             como»→fenomenológico. Regla axiom_type_mismatch: el esqueleto ya
+             no DECLARA la modalidad del axioma por juicio, la CONTRASTA contra
+             su texto. Mueve esa fila de ASUMIDA a DERIVADA (§5.13, P27) — y el
+             tipado a mano del agente era innecesario desde el principio.
+             (5) D23 NECESITA PREMISA CONSTITUTIVA (PO). Precisión del PO sobre
+             el encuadre del agente: la taxonomía NO GENERA el problema — el
+             defecto de D23 existe desde que se escribió. Lo que hace es volver
+             explícito que una derivación depende de una premisa no
+             identificada. (Decir que la taxonomía «predice un problema nuevo»
+             era como decir que un detector crea lo que mide.)
+             D23 derivaba una PROHIBICIÓN de [D4] (descriptivo) + C3
+             (fenomenológico): salto ser→deber. Añadido C1a: el fundamento
+             constitutivo. C3 dice cómo se VIVE una restricción, D4 qué cuenta
+             como acoplamiento, C1a qué cuenta como sistema — solo la tercera
+             funda el deber. Importaba: D8 se apoya en D23, luego la cadena de
+             la prohibición central del carry colgaba de ahí.
+             DEFECTO DEL INSTRUMENTO, cazado por su propia mutación: el patrón
+             usaba `C%d%a?′?`, pero el prima de C2′ son TRES bytes UTF-8 y el
+             `?` de Lua aplica solo al último — el patrón exigía los dos
+             primeros y no casaba NADA. La regla daba 0 por no mirar, no por
+             estar limpia: un verde VACÍO. Sin la mutación habría pasado por
+             bueno. Es X14 en otra forma: no un guardián que no suma, sino uno
+             que no ve.
+             NO CIERRA: la mecanización cubre los AXIOMAS (4 formas verbales
+             reconocidas); la modalidad de los CLAIMS sigue declarada a mano en
+             el esqueleto, y P28 (convención para claims) sigue pendiente. Y
+             las 4 formas son un catálogo cerrado por inspección: un axioma
+             futuro con otra forma no se tiparía — quedaría sin derivar, no
+             mal derivado.
+Ejecución:   CONFIRM
+Costo:       C2
+Pipeline:    P5
+Ticket:      —
+Modifica:    §3.0, §5.4
+Libre:       Modalidad de C1b, C2′ y C3 → PO (P28).
+Referencias: §3.0, §5.4, §5.5, DL-110, DL-113, DL-115, DL-119
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

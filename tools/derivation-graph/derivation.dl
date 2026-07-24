@@ -109,12 +109,13 @@ has_design_or_tech_source(T) :- derives(T, P), section_major(P, 4).
 level_skip(T) :- node(T, "ticket"), derives(T, _), !has_design_or_tech_source(T),
                  !qa_ticket(T).
 
-// Exención QA: DESCUBIERTA por Soufflé, no especificada (DL-119). check.luau
-// la aplicaba (`not id:match("^QA%-")`) sin comentario, sin DL y sin mención
-// en el master: comportamiento de la implementación ausente de la
-// especificación. Se encoda aquí para que el desacuerdo deje de ser silencioso,
-// PERO su legitimidad está sin ratificar — el PO decide si se declara o se
-// retira (ver DL-119, «Libre»).
+// Exención QA: descubierta por Soufflé (DL-119) y RATIFICADA por el PO
+// (2026-07-24, DL-122). Su base ya estaba escrita en §5.5 —«QA-xxx no es un
+// dominio: son hitos transversales de integración, playtest y publicación»—:
+// no implementan un claim, luego exigirles fuente §3/§4 forzaría una
+// derivación FALSA. De hecho solo afecta a QA-004 (publicar); los otros tres
+// ya citan §3.x. Lo que faltaba no era la exención sino su cita a nivel de
+// regla.
 .decl qa_ticket(t:Node)
 qa_ticket(T) :- node(T, "ticket"), match("QA-.*", T).
 
