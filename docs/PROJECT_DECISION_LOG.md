@@ -6347,10 +6347,38 @@ Razón:       CONTINGENCY P5 — P20, alcance elegido por el PO (2026-07-24).
 Impacto:     Modo `--facts`; job contract-souffle-diverse en CI. P20 pasa de
              deuda del PO a trabajo del agente: el bloqueo era el toolchain y
              el runner lo provee. check 47 reglas, test 65/65. Header v5.93.
-             NO CIERRA: aún no ha corrido — su primer resultado llega con el
-             CI de este PR. Si Soufflé discrepa, uno de los dos miente y eso
-             es exactamente lo que P20 existe para descubrir. Y no cubre
-             parseo, ni las 31 reglas no modeladas.
+             PRIMER RESULTADO (corrió, y encontró cuatro cosas):
+             (1) DEFECTOS DEL EXTRACTOR, código escrito hoy: `section_major`
+                 NUNCA emitía filas —los nodos de sección llevan el § y el
+                 patrón no casaba— y `glue` omitía las realizaciones en prosa.
+             (2) DERIVA DEL MODELO: el .dl conflacionaba «tiene realización»
+                 con «nombra un módulo», luego no podía representar la prosa
+                 que DL-062 admitió. Separadas `glue_row` y `glue`. El modelo
+                 llevaba meses desfasado porque nunca se ejecutaba.
+             (3) EXENCIONES QUE SOLO VIVÍAN EN EL CÓDIGO: las de `uncovered`
+                 (§3.x, §4.15) y `unclaimed_section` (§3, §3.0) están
+                 justificadas y citan DLs, pero solo en comentarios de
+                 check.luau. Encodadas en el modelo CON su procedencia.
+             (4) EL HALLAZGO DE FONDO — COMPORTAMIENTO NO ESPECIFICADO:
+                 check.luau exime a los tickets QA de `level_skip` sin
+                 comentario, sin DL y sin mención en el master. La
+                 implementación carga una regla que la especificación no
+                 dice. Encodada en el .dl y marcada DESCUBIERTA Y SIN
+                 RATIFICAR: el desacuerdo deja de ser silencioso, pero su
+                 legitimidad la decide el PO. Ningún mecanismo del agente
+                 podía hallarlo: su validador y sus mutaciones comparten el
+                 mismo supuesto.
+             VEREDICTO FINAL: relaciones de salida vacías — Soufflé concuerda
+             con check.luau.
+             COBERTURA EFECTIVA MENOR DE LO ANUNCIADO: Soufflé avisa que 4 de
+             las 16 relaciones (claim_bad_derivation, unknown_premise,
+             rule_arity, claim_cycle) están DECLARADAS SIN REGLA — se vacían
+             por construcción, no por verificación. La concordancia real es
+             sobre 12, no 16. Otro decorativo, hallado por el mismo mecanismo
+             que halló el primero.
+             NO CIERRA: no cubre parseo (extractor compartido), ni las 31
+             reglas no modeladas, ni las 4 declaradas sin regla. Y la exención
+             QA espera decisión del PO.
 Ejecución:   CONFIRM
 Costo:       C3
 Pipeline:    P5
