@@ -1224,6 +1224,45 @@ do
 	table.sort(ids)
 	for _, id in ipairs(ids) do
 		local ax = axes[id]
+		-- La justificación de partición IMPLICA un conteo (P27, DL-117): una
+		-- dicotomía tiene 2 valores, un 2×2 tiene 4, los subconjuntos no
+		-- vacíos de n fuentes tienen 2^n−1. Eso vuelve la celda COMPUTABLE, y
+		-- una celda computable escrita a mano es la peor categoría de la
+		-- auditoría (DL-115): se comprueba contra el dominio real en vez de
+		-- creerse. `árbol` queda sin comprobar — su conteo no se parsea de
+		-- forma robusta: sigue ASUMIDA y así se declara en §5.13.
+		do
+			local just = ax.cierre:match("—%s*(.+)$")
+			if just then
+				local nVals = #(ax.dominio or {})
+				local expected = nil
+				if just:match("^dicotomía") then
+					expected = 2
+				elseif just:match("2×2") then
+					expected = 4
+				else
+					local braces = just:match("subconjuntos no vacíos de {(.-)}")
+					if braces then
+						local n = 1
+						for _ in braces:gmatch(",") do
+							n += 1
+						end
+						expected = (2 ^ n) - 1
+					end
+				end
+				if expected and nVals ~= expected then
+					table.insert(
+						closureUnjustified,
+						id
+							.. string.format(
+								" → la partición declarada implica %d valores, el dominio tiene %d",
+								expected,
+								nVals
+							)
+					)
+				end
+			end
+		end
 		local base = ax.cierre:match("^(%a+)")
 		if base == "cerrado" and not ax.cierre:match("—%s*%S") then
 			table.insert(closureUnjustified, id .. " → `cerrado` sin justificación de partición (enumerado por inspección — Z6)")

@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.91 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.92 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -1813,6 +1813,22 @@ rule_missing · rule_undeclared
 
 La respuesta que da la literatura no es recursión infinita sino **minimizar la TCB**: encoger lo que debe *confiarse* hasta que un humano pueda auditarlo de una sentada. El caso de referencia lleva la TCB de un verificador de pruebas de ~50.000 líneas a ~50.
 
+**Tipado de las celdas gobernadas (P27, DL-117).** La auditoría (DL-115) midió ~499 celdas mantenidas a mano que el validador consume como verdad, y nombró el problema: el corpus es estructuralmente **una hoja de cálculo grande**, con la tasa de error por celda que Panko documenta (1–5%). El movimiento de GSN es **tipar** cada nodo — `Solution` (evidencia) vs `Assumption` (asumido) — porque hoy son indistinguibles. La peor categoría es la tercera: **computable pero escrita a mano**.
+
+| Celda gobernada | Tipo | Cómo se sostiene |
+|---|---|---|
+| Sello de claim (§3.0) | **derivada** | se computa del enunciado y se compara (`claim_seal_mismatch`) |
+| Justificación de cierre de eje (§2.7) | **derivada** (parcial) | la partición implica un conteo y se comprueba contra el dominio — salvo `árbol`, que sigue asumida |
+| `Salda` del plan (§5.11) | **derivada** (parcial) | cruzada contra el tipo del objetivo (`plan_limit_unsound`) y contra la deuda abierta (`plan_uncovered_debt`) |
+| Gluing claim→módulo (§4.15) | **derivada** (parcial) | el módulo debe existir (`glue_dangling`) y todo sistema trazar a un claim (`module_underived`) |
+| `DL-Ref` de ticket | **derivada** (parcial) | bidireccionalidad exigida (`stale`) |
+| Derivación de claim (§3.0) | **ASUMIDA** | qué regla y qué premisas es juicio; la forma se comprueba, la elección no |
+| Modalidad del esqueleto (§3.0) | **ASUMIDA** | qué afirma un axioma es juicio del PO — el agente no debe autorarlo (P28) |
+| `Ratificada` (§2.9), zonas, elecciones | **ASUMIDA** | actos del PO por definición: son la entrada, no la salida |
+| `Sellado por`, `Resello` | **ASUMIDA** | historia y naturaleza del cambio: no reconstruibles del estado actual |
+
+La dirección de reducción es mover filas de ASUMIDA a derivada **cuando son computables**, no añadir reglas que comprueben la forma de más celdas asumidas — eso último AUMENTA la superficie en vez de reducirla, que es el error que la auditoría halló en el propio trabajo del agente.
+
 **Nuestra TCB, medida.** Lo que debe confiarse hoy para que la garantía valga:
 
 | Componente | Tamaño | Riesgo dominante |
@@ -1856,7 +1872,7 @@ La respuesta que da la literatura no es recursión infinita sino **minimizar la 
 | P19 | Reducir la TCB (§5.13): mover parsers de confiados a comprobados con invariantes de forma | — | X12 (acota) | hecho (DL-095) |
 | P18 | Ratificar el re-tipado de Z1 (se reveló como dos capas) y si X9 merece zona propia | — | Z1 | pospuesto (PO 2026-07-23) |
 | P26 | Análogo de `Print Assumptions` (Coq/Lean): para un veredicto dado, enumerar en qué celdas ASERTADAS A MANO descansa. Hoy el aparato no puede decirlo | — | X12 (acota) | hecho (DL-116) |
-| P27 | Tipar cada celda gobernada como DERIVADA o ASUMIDA (estilo GSN: Solution vs Assumption). Hoy son indistinguibles, y una celda computable escrita a mano es la peor categoría | P26 | X12 (acota) | pendiente |
+| P27 | Tipar cada celda gobernada como DERIVADA o ASUMIDA (estilo GSN: Solution vs Assumption). Hoy son indistinguibles, y una celda computable escrita a mano es la peor categoría | P26 | X12 (acota) | hecho (DL-117) |
 | P28 | Modalidad de los axiomas (C1a…C3): la autoró el agente en los esqueletos y es juicio sobre qué AFIRMA un axioma → ratificación del PO | — | Z1 | pendiente (PO) |
 | P22 | Declarar la CONDICIÓN DE DESCARGO de cada regla R-* (hoy están tipadas solo por aridad: 0/1/≥2 premisas; ninguna dice qué debe cumplirse para que la inferencia sea válida) | — | Z1 | hecho (DL-110) |
 | P23 | Esqueleto formal por claim (sujeto · predicado · modalidad · alcance) — el mínimo que hace COMPROBABLE un descargo sin lógica completa. Piloto sobre 3 claims antes de extender | P22 | Z1 | hecho (DL-111) |

@@ -6214,4 +6214,59 @@ Libre:       Qué claims merecen corroboración independiente (segunda
 Referencias: §5.13, §5.11, DL-090, DL-115
 ```
 
+### DL-117
+
+```
+ID:          DL-117
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P27 — tipar cada celda gobernada como DERIVADA o ASUMIDA (el
+             movimiento de GSN: Solution vs Assumption), tras la auditoría
+             que halló ~499 celdas a mano indistinguibles entre sí.
+Contenido:   TABLA DE TIPADO en §5.13, y con ella la dirección de reducción.
+             La peor categoría no es «asumida» —hay celdas que DEBEN serlo:
+             ratificaciones, elecciones, zonas; son la ENTRADA del sistema—
+             sino la tercera: COMPUTABLE PERO ESCRITA A MANO.
+             MECANIZADA UNA: la justificación de partición de un eje IMPLICA
+             un conteo (dicotomía→2, 2×2→4, subconjuntos no vacíos de n
+             fuentes→2^n−1). Se comprueba contra el dominio real en vez de
+             creerse. Las cinco cuadran. `árbol` queda sin comprobar —su
+             conteo no se parsea de forma robusta— y se DECLARA asumida en la
+             tabla en vez de fingir cobertura.
+             DERIVADAS (total o parcialmente): sello, justificación de cierre,
+             `Salda` del plan, gluing, `DL-Ref` de ticket.
+             ASUMIDAS por naturaleza: derivación de claim (qué regla es
+             juicio), modalidad del esqueleto (del PO, P28), ratificaciones,
+             `Sellado por` y `Resello` (historia, no reconstruible).
+             LA CORRECCIÓN DE RUMBO, que es lo que más vale de este paso: la
+             dirección es mover filas de ASUMIDA a derivada CUANDO SON
+             COMPUTABLES — no añadir reglas que comprueben la FORMA de más
+             celdas asumidas. Eso último AUMENTA la superficie en vez de
+             reducirla, y es exactamente el error que la auditoría halló en
+             el trabajo del propio agente durante esta sesión: Resello en 7
+             DLs, anclas en 17 tickets, justificaciones en 5 ejes, esqueletos
+             — todo forma comprobada sobre contenido nuevo asumido.
+Hipótesis:   Tipar hace visible qué se confía y por qué; y distinguir
+             «asumida por naturaleza» de «computable escrita a mano» da un
+             criterio para reducir la TCB en vez de solo enumerarla.
+Razón:       CONTINGENCY P5 — P27 en autonomía tras la auditoría (2026-07-24).
+Impacto:     §5.13 gana la tabla de tipado; closure_unjustified comprueba
+             ahora el CONTEO implicado por la partición; mutación añadida.
+             P27 hecho. check 47 reglas, test 65/65. Header v5.92.
+             NO CIERRA: se convirtió UNA clase de celda de asumida a
+             computable. El resto de las derivadas son PARCIALES (comprueban
+             una propiedad, no la corrección). Y las asumidas-por-naturaleza
+             no se reducen: son la entrada del sistema, y su corrección es
+             del PO por definición (M11).
+Ejecución:   CONFIRM
+Costo:       C2
+Pipeline:    P5
+Ticket:      —
+Modifica:    §5.13
+Libre:       —
+Referencias: §5.13, §2.7, §5.11, DL-107, DL-115, DL-116
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

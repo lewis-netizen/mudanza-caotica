@@ -387,6 +387,20 @@ local cases = {
 		end,
 	},
 	{
+		-- P27 (DL-117): la partición declarada IMPLICA un conteo, luego la
+		-- celda es computable y se comprueba en vez de creerse. Declarar
+		-- dicotomía sobre un dominio de 3 valores debe encenderla.
+		name = "closure_unjustified (partición que no cuadra con el dominio)",
+		expect = "✗ closure_unjustified",
+		apply = function()
+			replaceOnce(
+				MASTER,
+				"| `el sistema` · `los jugadores` · `ambos` | cerrado — subconjuntos no vacíos de {sistema, jugadores} |",
+				"| `el sistema` · `los jugadores` · `ambos` | cerrado — dicotomía: sistema vs jugadores |"
+			)
+		end,
+	},
+	{
 		name = "axis_domain_thin (eje de un solo valor)",
 		expect = "✗ axis_domain_thin",
 		apply = function()
