@@ -386,6 +386,57 @@ jobs:
       - name: Verify derivation graph integrity + freshness
         run: lune run tools/derivation-graph/check.luau
 
+  # ── P20 (DL-119): implementación DIVERSA sobre el fragmento relacional ──────
+  # `derivation.dl` declaraba 17 `.input` y su contrato («toda relación de
+  # SALIDA debe quedar vacía») NUNCA se había ejecutado: no había generador de
+  # hechos ni un solo .facts. Era documentación con forma de verificador.
+  # Aquí Soufflé —cuyo evaluador NO escribió el agente— evalúa las 16 reglas
+  # modeladas sobre el mismo EDB. Si discrepa de check.luau, uno de los dos
+  # miente y el desacuerdo es la señal.
+  # ALCANCE: el extractor reusa el parser de check.luau, luego esto compra
+  # diversidad de EVALUACIÓN DE REGLAS, no de parseo (declarado en DL-119).
+  contract-souffle-diverse:
+    name: "Contract: Soufflé (evaluación diversa, DL-119)"
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: CompeyDev/setup-rokit@v0.2.1
+        with:
+          token: ${{ github.token }}
+          cache: "true"
+      # Soufflé NO está en los repos de Ubuntu (`apt-get install souffle` da
+      # «Unable to locate package»). Se distribuye por release propio. Se pinea
+      # la versión: el evaluador es parte de la TCB de este contrato, y una
+      # versión flotante haría que su veredicto cambiara sin que nada lo declare.
+      - name: Install Soufflé 2.5
+        run: |
+          curl -fsSL -o souffle.deb \
+            https://github.com/souffle-lang/souffle/releases/download/2.5/x86_64-ubuntu-2404-souffle-2.5-Linux.deb
+          sudo apt-get update -qq
+          sudo apt-get install -y ./souffle.deb
+          souffle --version
+      - name: Extract EDB from the corpus
+        run: lune run tools/derivation-graph/check.luau --facts .facts-out
+      - name: Evaluate derivation.dl and require every output relation EMPTY
+        run: |
+          mkdir -p .souffle-out
+          souffle -F .facts-out -D .souffle-out tools/derivation-graph/derivation.dl
+          FAIL=0
+          for f in .souffle-out/*.csv; do
+            if [ -s "$f" ]; then
+              echo "❌ $(basename "$f" .csv): Soufflé deriva $(wc -l < "$f") fila(s) — debe quedar VACÍA"
+              cat "$f"
+              FAIL=1
+            fi
+          done
+          if [ "$FAIL" -eq 1 ]; then
+            echo ""
+            echo "Soufflé discrepa de check.luau (que dio verde). Uno de los dos miente."
+            exit 1
+          fi
+          echo "✅ Las 16 relaciones de salida vacías — Soufflé concuerda con check.luau."
+
   # ── Meta-frontera: cambios al enforcement son explícitos (DL-052) ────────────
   # Evolucionar el sistema formal (validador, deferrals, workflows, hooks) es
   # una decisión META — el sistema no puede validar sus propias reglas, pero SÍ

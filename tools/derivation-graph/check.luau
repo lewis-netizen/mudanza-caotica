@@ -1997,6 +1997,133 @@ if table.find(process.args, "--provenance") then
 	process.exit(0)
 end
 
+-- `--facts <dir>` (P20, DL-119): vuelca el EDB parseado como ficheros .facts
+-- (TSV) para que Soufflé evalúe `derivation.dl`. El .dl declaraba 17 `.input`
+-- y NUNCA se había ejecutado: no existía generador de hechos ni un solo
+-- .facts. Era un contrato («toda relación de salida debe quedar vacía») que
+-- nada comprobaba.
+-- ALCANCE HONESTO: el extractor reusa ESTE parser, luego Soufflé hereda su
+-- lectura del corpus. La diversidad que esto compra es de EVALUACIÓN DE
+-- REGLAS —¿computa este Luau lo que el modelo declarativo dice?— no de
+-- parseo. Declarado en DL-119, no insinuado.
+if table.find(process.args, "--facts") then
+	local idx = table.find(process.args, "--facts")
+	local dir = process.args[idx + 1] or ".facts-out"
+	if not fs.isDir(dir) then
+		fs.writeDir(dir)
+	end
+	local function dump(name, rows)
+		local out = {}
+		for _, r in ipairs(rows) do
+			table.insert(out, table.concat(r, "\t"))
+		end
+		fs.writeFile(dir .. "/" .. name .. ".facts", #out > 0 and (table.concat(out, "\n") .. "\n") or "")
+	end
+	local function sortedKeys(t)
+		local ks = {}
+		for k in pairs(t) do
+			table.insert(ks, k)
+		end
+		table.sort(ks)
+		return ks
+	end
+
+	local rNode, rImpl, rMajor = {}, {}, {}
+	for _, n in ipairs(sortedKeys(nodes)) do
+		table.insert(rNode, { n, nodes[n] })
+		if nodes[n] == "section" then
+			-- los nodos de sección llevan el § en el nombre («§3.8»): sin
+			-- quitarlo el patrón no casa y section_major sale VACÍA, que fue
+			-- el defecto que Soufflé destapó en la primera corrida (DL-119).
+			local maj = tonumber(n:match("^§?(%d+)"))
+			if maj then
+				table.insert(rMajor, { n, maj })
+				if maj == 3 or maj == 4 then
+					table.insert(rImpl, { n })
+				end
+			end
+		end
+	end
+	dump("node", rNode)
+	dump("section_major", rMajor)
+	dump("impl_section", rImpl)
+	dump("derives", derives)
+	dump("affects", affects)
+	dump("modifies", modifies)
+
+	local rDomain, rFree = {}, {}
+	for _, d in ipairs(sortedKeys(dlDomain)) do
+		table.insert(rDomain, { d, dlDomain[d] })
+	end
+	for _, d in ipairs(sortedKeys(declaresFree)) do
+		table.insert(rFree, { d })
+	end
+	dump("dl_domain", rDomain)
+	dump("declares_free", rFree)
+
+	local rSrc, rDecl = {}, {}
+	for _, m in ipairs(sortedKeys(srcModules)) do
+		table.insert(rSrc, { m })
+	end
+	for _, m in ipairs(sortedKeys(declaredModules)) do
+		table.insert(rDecl, { m })
+	end
+	dump("src_module", rSrc)
+	dump("declared_module", rDecl)
+	dump("glue", glueTargets)
+	local rGlueRow = {}
+	for _, d in ipairs(sortedKeys(gluedClaims)) do
+		table.insert(rGlueRow, { d })
+	end
+	dump("glue_row", rGlueRow)
+
+	local rClaim, rPrem = {}, {}
+	for _, name in ipairs(sortedKeys(f8Claims)) do
+		local raw = f8Claims[name].raw or ""
+		local formal = raw
+		local dash = formal:find(" — ", 1, true)
+		if dash then
+			formal = formal:sub(1, dash - 1)
+		end
+		local rule = formal:match("^(R%-%u+)")
+		table.insert(rClaim, { name, rule or "?" })
+		local premStr = formal:match("·%s*(.+)$")
+		if premStr then
+			for tok in premStr:gmatch("[^+]+") do
+				tok = tok:gsub("^%s+", ""):gsub("%s+$", "")
+				if tok ~= "" then
+					table.insert(rPrem, { name, tok:match("^%[(.+)%]$") or tok })
+				end
+			end
+		end
+	end
+	dump("claim", rClaim)
+	dump("claim_premise", rPrem)
+
+	local rRules, rElec = {}, {}
+	for _, r in ipairs(sortedKeys(f8Rules)) do
+		table.insert(rRules, { r })
+	end
+	for _, e in ipairs(sortedKeys(f8Elections)) do
+		table.insert(rElec, { e })
+	end
+	dump("rule_registered", rRules)
+	dump("election", rElec)
+
+	local rDesign = {}
+	for _, d in ipairs(sortedKeys(designClaims)) do
+		table.insert(rDesign, { d, designClaims[d].sec or "", designClaims[d].deriv or "" })
+	end
+	dump("design_claim", rDesign)
+
+	-- deferrals.txt quedó VACÍO al saldarlos (DL-101): la relación existe y no
+	-- tiene filas. Emitir el fichero vacío es correcto, omitirlo rompería Soufflé.
+	dump("deferral", {})
+
+	print(string.format("EDB volcado en %s/ — 18 relaciones.", dir))
+	process.exit(0)
+end
+
 -- `--assumptions` (P26, DL-116): el análogo de `Print Assumptions` (Coq) /
 -- `#print axioms` (Lean). Para cada claim recorre sus premisas
 -- TRANSITIVAMENTE hasta las hojas y reporta dos cosas distintas:

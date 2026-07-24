@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.92 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.93 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -1867,7 +1867,7 @@ La dirección de reducción es mover filas de ASUMIDA a derivada **cuando son co
 | P15 | Enforcement de las clases de escape: X2 deóntica mecanizada; X8/X12/X13 re-tipados como límites (no deuda); resto ontológico (no admite regla) | P12 | X3 (acota) · X4 (acota) · X8 (acota) | hecho (DL-106) |
 | P16 | §2.2 (Test Oficial) tipado como conformance M1→M2: deja de fundar desde prosa (M4) | P1 | DL-061 | hecho (DL-097) |
 | P17 | Reconciliar los 16 diferimientos de `deferrals.txt` — vencen 2026-08-11 y romperán el build en bloque | P9 | DL-050 | hecho (DL-101) |
-| P20 | Implementación DIVERSA (DDC): NO ejecutable por el agente — una segunda implementación suya sería gemela en criterio. Reencuadrado: ejecutar `derivation.dl` en Soufflé, cuya semántica no define el agente (requiere toolchain) — cubre FIDELIDAD DE IMPLEMENTACIÓN (¿check.luau computa lo que derivation.dl declara?), NO contenido: no habría cazado X13, cuyo defecto vivía en el corpus y ambas implementaciones lo leerían igual (DL-114) | — | X12 (acota) | deuda declarada (PO 2026-07-23) |
+| P20 | Implementación DIVERSA (DDC): NO ejecutable por el agente — una segunda implementación suya sería gemela en criterio. Reencuadrado: ejecutar `derivation.dl` en Soufflé, cuya semántica no define el agente (requiere toolchain) — cubre FIDELIDAD DE IMPLEMENTACIÓN (¿check.luau computa lo que derivation.dl declara?), NO contenido: no habría cazado X13, cuyo defecto vivía en el corpus y ambas implementaciones lo leerían igual (DL-114) | — | X12 (acota) | hecho (DL-119: 12 reglas concordando en CI) |
 | P21 | Clasificar cada regla como LINGÜÍSTICA (forma, decidible) u ONTOLÓGICA (contenido, aproximada), y generalizar el metamodelado estricto: toda premisa cross-nivel debe ser instanciación declarada | P12 | X14 | hecho (DL-108) |
 | P19 | Reducir la TCB (§5.13): mover parsers de confiados a comprobados con invariantes de forma | — | X12 (acota) | hecho (DL-095) |
 | P18 | Ratificar el re-tipado de Z1 (se reveló como dos capas) y si X9 merece zona propia | — | Z1 | pospuesto (PO 2026-07-23) |
