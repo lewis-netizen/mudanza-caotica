@@ -515,6 +515,21 @@ local cases = {
 		-- Un DL que selló claims sin declarar la naturaleza del cambio: la
 		-- obligación (¿re-implementar?) queda sin acto declarado. Quitar el
 		-- Resello de DL-093 (el resello cosmético) lo dispara.
+		-- P28 (DL-122): el tipo del axioma se DERIVA de su forma verbal, no se
+		-- declara por juicio. Declarar C3 como constitutivo cuando dice «se vive
+		-- como» —fenomenológico— debe encenderla. Es el error que el agente
+		-- cometió a mano, ahora imposible de repetir en silencio.
+		name = "axiom_type_mismatch (tipo declarado ≠ forma verbal)",
+		expect = "✗ axiom_type_mismatch",
+		apply = function()
+			replaceOnce(
+				MASTER,
+				"| ↑ C3 | restricción | intrínseca se VIVE como oportunidad, impuesta como cerradura | descriptivo-fenomenológico |",
+				"| ↑ C3 | restricción | intrínseca se VIVE como oportunidad, impuesta como cerradura | constitutivo |"
+			)
+		end,
+	},
+	{
 		name = "reseal_undeclared (sella §3.0 sin Resello)",
 		expect = "✗ reseal_undeclared",
 		apply = function()

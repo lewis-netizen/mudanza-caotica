@@ -508,6 +508,75 @@ do
 	end
 end
 
+-- ── tipo de axioma DERIVADO de su forma verbal (P28, DL-122) ────────────────
+-- El agente tipó los axiomas A MANO y se equivocó: leyó FUERZA donde había
+-- marcador y GRAMÁTICA donde no. El PO señaló que tipar axiomas debe
+-- MECANIZARSE — y al mirarlo, los cuatro ya llevan formas verbales distintas
+-- que determinan su tipo. No hace falta reescribirlos: basta LEERLOS.
+--   «existen solo para» → constitutivo   (qué CUENTA como X; forma de Searle)
+--   «reside en»         → locativo       (dónde vive el valor, no cuánto)
+--   «vive entre»        → estructural    (entre qué polos se sitúa)
+--   «se vive como»      → fenomenológico (cómo se EXPERIMENTA)
+-- Esto mueve la modalidad de los axiomas de ASUMIDA a DERIVADA (§5.13, P27):
+-- el esqueleto ya no la declara por juicio, la CONTRASTA contra el texto.
+local axiomTypeMismatch = {}
+do
+	local FORMS = {
+		{ pat = "se vive como", tipo = "descriptivo-fenomenológico" },
+		{ pat = "existen solo para", tipo = "constitutivo" },
+		{ pat = "reside en", tipo = "descriptivo-locativo" },
+		{ pat = "vive entre", tipo = "descriptivo-estructural" },
+	}
+	local axiomText = {}
+	for _, line in ipairs(readLines("docs/AI_CONTEXT_MASTER.md")) do
+		local name, def = line:match("^| %*%*[^*]+%*%* %((C[^%)]+)%) | (.+) |%s*$")
+		if name and def then
+			axiomText[name] = def:lower()
+		end
+	end
+	local inSkel = false
+	for _, line in ipairs(readLines("docs/AI_CONTEXT_MASTER.md")) do
+		if line:match("^| Claim | Sujeto | Predicado | Modalidad | Alcance |") then
+			inSkel = true
+		elseif inSkel then
+			if not line:match("^|") then
+				inSkel = false
+			else
+				-- `C[^ |]+` y no `C%d%a?′?`: el prima de C2′ son TRES bytes UTF-8 y
+				-- el `?` de Lua aplica solo al último, luego el patrón exigía los
+				-- dos primeros y fallaba en C1a y C3. La regla daba 0 por no
+				-- casar NADA — un verde vacío, no un verde verificado (DL-122).
+				local ref, modal = line:match("^| ↑ (C[^ |]+) |[^|]*|[^|]*| ([^|]+) |")
+				if ref and modal then
+					modal = (modal:gsub("^%s+", ""):gsub("%s+$", ""))
+					local txt = axiomText[ref]
+					if txt then
+						local derived = nil
+						for _, f in ipairs(FORMS) do
+							if txt:find(f.pat, 1, true) then
+								derived = f.tipo
+								break
+							end
+						end
+						if derived and derived ~= modal then
+							table.insert(
+								axiomTypeMismatch,
+								string.format(
+									"%s → el esqueleto declara `%s`, pero su forma verbal deriva `%s`",
+									ref,
+									modal,
+									derived
+								)
+							)
+						end
+					end
+				end
+			end
+		end
+	end
+end
+table.sort(axiomTypeMismatch)
+
 -- ── naturaleza del re-sello (Z4 obligación, P13, DL-104) ────────────────────
 -- El sello (DL-063) hace VISIBLE que un claim cambió; «Sellado por» (DL-073)
 -- lo atribuye a un DL. La OBLIGACIÓN del cambio —¿exige re-implementar?— NO se
@@ -2433,6 +2502,9 @@ reportViolations("domain_mismatch (Domain del DL vs nivel que Modifica)", domain
 	return r[1] .. " (Domain " .. r[3] .. ") modifica " .. r[2]
 end)
 reportViolations("table_shape (fila con columnas != cabecera — misparse en potencia)", tableShape, function(r)
+	return r
+end)
+reportViolations("axiom_type_mismatch (tipo declarado != forma verbal del axioma)", axiomTypeMismatch, function(r)
 	return r
 end)
 reportViolations("reseal_undeclared (DL sella §3.0 sin declarar Resello:)", resealUndeclared, function(r)

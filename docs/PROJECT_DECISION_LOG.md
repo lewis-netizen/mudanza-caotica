@@ -6560,9 +6560,51 @@ Impacto:     Exención QA declarada en §5.4/§5.5 + código + .dl; C1a
              prescriptivo; `bearsNorm` acepta prescriptivo; D17 DESCARGA.
              Mutación de regresión: revertir C1a a descriptivo reenciende el
              fallo. check 47 reglas, test 65/65. Header v5.94.
-             NO CIERRA: solo C1a fue ratificado. C1b, C2′ y C3 siguen sin
-             modalidad declarada, y P28 (la convención) sigue pendiente — esto
-             resuelve una instancia, no la clase.
+             (3) TAXONOMÍA DE LOS CUATRO AXIOMAS (PO, 2026-07-24), que
+             reemplaza el `prescriptivo` provisional de (2):
+                 C1a → constitutivo             C1b → descriptivo-locativo
+                 C2′ → descriptivo-estructural  C3  → descriptivo-fenomenológico
+             `constitutivo` es MÁS FUERTE que `prescriptivo`: C1a no manda que
+             los sistemas provoquen interacción —lo que implicaría que podrían
+             incumplir— sino que define QUÉ CUENTA como sistema en este juego.
+             Es la forma «X cuenta como Y en C» de Searle, y por eso funda
+             normatividad sin falacia naturalista: las reglas de estatus
+             especifican poderes y obligaciones directamente. Las
+             `descriptivo-*` NO fundan deberes.
+             (4) EL TIPADO SE MECANIZA (PO: «tipar axiomas debería mecanizarse»).
+             Y al mirarlo, los cuatro axiomas YA llevan formas verbales
+             distintas que determinan su tipo — no hace falta reescribirlos,
+             basta LEERLOS: «existen solo para»→constitutivo, «reside
+             en»→locativo, «vive entre»→estructural, «se vive
+             como»→fenomenológico. Regla axiom_type_mismatch: el esqueleto ya
+             no DECLARA la modalidad del axioma por juicio, la CONTRASTA contra
+             su texto. Mueve esa fila de ASUMIDA a DERIVADA (§5.13, P27) — y el
+             tipado a mano del agente era innecesario desde el principio.
+             (5) D23 NECESITA PREMISA CONSTITUTIVA (PO). Precisión del PO sobre
+             el encuadre del agente: la taxonomía NO GENERA el problema — el
+             defecto de D23 existe desde que se escribió. Lo que hace es volver
+             explícito que una derivación depende de una premisa no
+             identificada. (Decir que la taxonomía «predice un problema nuevo»
+             era como decir que un detector crea lo que mide.)
+             D23 derivaba una PROHIBICIÓN de [D4] (descriptivo) + C3
+             (fenomenológico): salto ser→deber. Añadido C1a: el fundamento
+             constitutivo. C3 dice cómo se VIVE una restricción, D4 qué cuenta
+             como acoplamiento, C1a qué cuenta como sistema — solo la tercera
+             funda el deber. Importaba: D8 se apoya en D23, luego la cadena de
+             la prohibición central del carry colgaba de ahí.
+             DEFECTO DEL INSTRUMENTO, cazado por su propia mutación: el patrón
+             usaba `C%d%a?′?`, pero el prima de C2′ son TRES bytes UTF-8 y el
+             `?` de Lua aplica solo al último — el patrón exigía los dos
+             primeros y no casaba NADA. La regla daba 0 por no mirar, no por
+             estar limpia: un verde VACÍO. Sin la mutación habría pasado por
+             bueno. Es X14 en otra forma: no un guardián que no suma, sino uno
+             que no ve.
+             NO CIERRA: la mecanización cubre los AXIOMAS (4 formas verbales
+             reconocidas); la modalidad de los CLAIMS sigue declarada a mano en
+             el esqueleto, y P28 (convención para claims) sigue pendiente. Y
+             las 4 formas son un catálogo cerrado por inspección: un axioma
+             futuro con otra forma no se tiparía — quedaría sin derivar, no
+             mal derivado.
 Ejecución:   CONFIRM
 Costo:       C2
 Pipeline:    P5

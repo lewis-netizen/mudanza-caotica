@@ -506,7 +506,7 @@ Este es el fallo de prueba que la vía de obligaciones buscaba, y su resolución
 | D20 | §3.8 | Los criterios de éxito del MVP se miden; no se derivan. | — empírico → playtest | ac7a1f | DL-063 |
 | D21 | §3.9 | La evolución del juego fortalece la interacción entre jugadores o la creación de contenido por jugadores. | R-ESP · [Jugadores como Fuente de Contenido] | 5a56fd | DL-069 |
 | D22 | §3.2 | La calidad del loop es la frecuencia de momentos que cuentan como contenido; el umbral concreto es empírico. | R-COMP · C1a + [D2] | 8c9248 | DL-065 |
-| D23 | §3.3 | Lo que no cuenta como acoplamiento no puede ser una restricción impuesta. | R-COMP · [D4] + C3 | c990f7 | DL-093 |
+| D23 | §3.3 | Lo que no cuenta como acoplamiento no puede ser una restricción impuesta. | R-COMP · [D4] + C3 + C1a — C1a aporta el fundamento CONSTITUTIVO: qué cuenta como sistema de este juego. C3 dice cómo se VIVE una restricción (fenomenológico) y D4 qué cuenta como acoplamiento (descriptivo); ninguna funda un deber por sí sola (DL-122) | c990f7 | DL-093 |
 | D24 | §3.1 | La forma del objetivo debe sostener la decisión compartida durante toda la ronda: una forma que la agota antes del final contradice la ambigüedad interpretable. | R-ESP · C2′ | f82b10 | DL-084 |
 
 ### 3.1 Core Loop
@@ -1800,7 +1800,7 @@ claim_bad_derivation · unknown_rule · unknown_premise · rule_arity · claim_c
 claim_seal_mismatch · seal_unprovenanced · seal_provenance_inconsistent
 election_malformed · election_axis_dup · election_compound · election_value_off_axis
 election_axis_unregistered · election_unratified_cited
-axis_malformed · axis_domain_thin · closure_unjustified
+axis_malformed · axis_domain_thin · closure_unjustified · axiom_type_mismatch
 meta_law_malformed · zone_malformed · zone_expired
 blocked_claim_dangling · vocab_banned_term · vocab_malformed · contract_missing
 plan_dangling · plan_uncovered_debt · plan_limit_unsound · table_shape · module_underived · ticket_design_prose · reseal_undeclared
