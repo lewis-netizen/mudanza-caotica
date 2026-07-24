@@ -32,3 +32,4 @@ lefthook-local.yml
 # OS
 .DS_Store
 Thumbs.db.dgtest-sandbox/
+.facts-out/

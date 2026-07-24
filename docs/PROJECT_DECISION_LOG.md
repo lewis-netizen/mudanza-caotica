@@ -6308,4 +6308,57 @@ Libre:       Barrer otros contratos por veredicto congelado → candidato.
 Referencias: §5.12, DL-052, DL-100, DL-105
 ```
 
+### DL-119
+
+```
+ID:          DL-119
+Fecha:       2026-07-24
+Domain:      TECH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    P20 — implementación diversa. El PO eligió empezar por las 16
+             reglas que `derivation.dl` ya modela, en vez de extenderlo a las
+             47 de check.luau.
+Contenido:   HALLAZGO AL ABRIRLO: `derivation.dl` NUNCA SE HABÍA EJECUTADO.
+             Declaraba 17 `.input` y su cabecera fijaba un contrato —«toda
+             relación de SALIDA debe quedar VACÍA»— pero no existía generador
+             de hechos, ni un solo .facts, ni job que lo corriera. Era
+             documentación con forma de verificador: el artefacto decorativo
+             más grande del aparato, de la misma clase que el guardián
+             decorativo (X14) y el veredicto congelado (DL-118), pero a escala
+             de artefacto entero.
+             HECHO: modo `--facts <dir>` que vuelca el EDB parseado como TSV
+             (17 relaciones, 1.532 hechos) + job de CI que instala Soufflé,
+             extrae, evalúa y EXIGE que toda relación de salida quede vacía.
+             El contrato pasa de enunciado a comprobado.
+             ALCANCE, declarado y no insinuado: el extractor REUSA el parser
+             de check.luau. Luego Soufflé hereda su lectura del corpus y esto
+             compra diversidad de EVALUACIÓN DE REGLAS —¿computa este Luau lo
+             que el modelo declarativo dice?— NO de parseo. Un error de
+             parseo lo heredarían ambos y coincidirían. Es más estrecho de lo
+             que «implementación diversa» sugiere, y por eso P20 salda X12
+             (acota) y NO X13 (DL-114).
+             Cobertura: 16 de 47 reglas. Extender el .dl a las 31 restantes
+             queda para después de ver si el mecanismo rinde sobre estas 16.
+Hipótesis:   Un contrato que nadie ejecuta no es un contrato; ejecutarlo con
+             un evaluador que el agente no escribió convierte la coincidencia
+             entre los dos en evidencia, y la discrepancia en señal.
+Razón:       CONTINGENCY P5 — P20, alcance elegido por el PO (2026-07-24).
+Impacto:     Modo `--facts`; job contract-souffle-diverse en CI. P20 pasa de
+             deuda del PO a trabajo del agente: el bloqueo era el toolchain y
+             el runner lo provee. check 47 reglas, test 65/65. Header v5.93.
+             NO CIERRA: aún no ha corrido — su primer resultado llega con el
+             CI de este PR. Si Soufflé discrepa, uno de los dos miente y eso
+             es exactamente lo que P20 existe para descubrir. Y no cubre
+             parseo, ni las 31 reglas no modeladas.
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §5.11
+Libre:       Extender `derivation.dl` a las 31 reglas restantes → tras ver el
+             rendimiento sobre las 16.
+Referencias: §5.11, §5.13, DL-090, DL-114, DL-118
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->
