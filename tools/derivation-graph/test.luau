@@ -570,6 +570,17 @@ local cases = {
 		end,
 	},
 	{
+		-- DL-115: un paso que declara SALDAR un límite inherente se contradice
+		-- con el tipado del límite. Es la clase que dejó pasar «P20 salda X13»
+		-- —celda mantenida a mano que nadie cruzaba contra lo que el mecanismo
+		-- puede dar—. Quitar la marca `(acota)` de P19 lo dispara.
+		name = "plan_limit_unsound (declara cerrar un límite)",
+		expect = "✗ plan_limit_unsound",
+		apply = function()
+			replaceOnce(MASTER, "| — | X12 (acota) | hecho (DL-095) |", "| — | X12 | hecho (DL-095) |")
+		end,
+	},
+	{
 		name = "plan_uncovered_debt",
 		expect = "✗ plan_uncovered_debt",
 		apply = function()

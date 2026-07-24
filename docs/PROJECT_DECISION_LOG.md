@@ -6070,4 +6070,85 @@ Libre:       Resolución de D17 → PO (ver DL-113).
 Referencias: §5.11, §2.8, DL-090, DL-108, DL-112, DL-113
 ```
 
+### DL-115
+
+```
+ID:          DL-115
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    Auditoría del aparato pedida por el PO tras el error «P20 salda
+             X13». Su diagnóstico: un acto MANUAL que debió tener enforcement.
+             Y su dicotomía para el tipo de los axiomas: o lo define el PO, o
+             era mecanizable y se hizo a mano sin reja. Pidió NO documentarse
+             solo con lo ocurrido, sino buscar estructuras isomorfas.
+Contenido:   ISOMORFOS HALLADOS (los tres apuntan al mismo hueco):
+             · Coq `Print Assumptions` / Lean `#print axioms`: enumeran de qué
+               supuestos NO probados depende un resultado. El aparato NO tiene
+               análogo: no puede decir en qué aserciones a mano descansa un
+               veredicto.
+             · GSN / assurance cases: tipan los nodos como Goal, Solution
+               (evidencia), Assumption y Undeveloped. Aquí las celdas
+               derivadas y las asumidas son INDISTINGUIBLES.
+             · Eliminative Argumentation: defeaters, razones explícitas para
+               dudar. El registro de escapes se le parece pero es POST-HOC.
+             · Panko (13 estudios, 1995–2004): tasa de error por celda 5.2% de
+               media; 1–2% en celdas de fórmula bajo auditoría estricta; 94% de
+               las hojas contienen ≥1 error. Cell-by-cell inspection es la
+               ÚNICA técnica demostrada eficaz.
+             DEFINICIÓN HOLÍSTICA DEL PROBLEMA: el corpus es, estructuralmente,
+             UNA HOJA DE CÁLCULO GRANDE. 499 celdas gobernadas mantenidas a
+             mano que el validador consume como verdad —verifica su FORMA,
+             nunca que su CONTENIDO esté justificado—. A la tasa de Panko se
+             esperan 5–26 errores de contenido; esta sesión encontró ~10 de esa
+             clase exacta (P20, D17, D11, §2.2, GAM-006, capacidad≈demanda,
+             ProfileStoreConfig, D18…): ~2%, DENTRO de su banda empírica.
+             EL PROBLEMA ESCONDIDO, y es incómodo: cada regla añadida esta
+             sesión AUMENTÓ la superficie manual (Resello en 7 DLs, anclas D-n
+             en 17 tickets, justificación de cierre en 5 ejes, esqueletos)
+             mientras el agente creía estar aumentando rigor. La forma se
+             enforza; el contenido de cada celda nueva es una oportunidad de
+             error nueva.
+             APLICADA LA DICOTOMÍA DEL PO a los dos casos:
+             · P20/X13 = MECANIZABLE-PERO-MANUAL. X13 estaba tipado `límite`
+               (ninguna regla lo cierra), luego cualquier paso que declarara
+               saldarlo se contradecía con su tipado — comprobable, no juicio.
+               Regla plan_limit_unsound.
+             · Modalidad de los axiomas = GENUINAMENTE DEL PO. Que C1a sea
+               descriptivo o prescriptivo es juicio sobre qué afirma un
+               axioma; el agente no debió autorarlo como hecho.
+             LA REGLA DESTAPÓ 11 INSTANCIAS, no 1. Al re-tipar X1–X4, X8, X9,
+             X12 como límites (DL-106, DL-108) quedaron 11 filas del plan
+             declarando cerrarlos, y el corpus siguió verde porque nada cruzaba
+             el plan contra el tipado de los escapes. Verificadas una a una:
+             las 11 ACOTAN, ninguna cierra. Marcadas `(acota)`.
+             DEFECTO DEL INSTRUMENTO, hallado al construirlo: el parser
+             descartaba la anotación (`salda[s] = true`), así que la marca era
+             inverificable. Ahora guarda el TROZO de celda de cada ítem — no la
+             celda entera, para no atribuir la marca a los vecinos.
+Hipótesis:   Cruzar lo que un paso DECLARA saldar contra lo que el tipo del
+             objetivo PERMITE convierte una celda de confianza en una
+             comprobable; y nombrar el corpus como hoja de cálculo da la tasa
+             base con la que dimensionar el resto de la superficie manual.
+Razón:       CONTINGENCY P5 — auditoría pedida por el PO (2026-07-24).
+Impacto:     plan_limit_unsound (47 reglas); parser de `Salda` conserva la
+             anotación por ítem; 11 filas del plan corregidas a `(acota)`;
+             P20 re-acotado (DL-114). check 47 reglas, test 63/63. Header
+             v5.90.
+             NO CIERRA: se cerró UNA celda de confianza de ~499. Falta el
+             análogo de `Print Assumptions` (P26) y el tipado
+             derivada/asumida al estilo GSN (P27) — sin ellos no se puede
+             decir en qué aserciones a mano descansa un veredicto. Y la
+             modalidad de los axiomas sigue autorada por el agente: es del PO
+             (P28).
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §5.11, §5.12
+Libre:       Modalidad de los axiomas → PO (P28).
+Referencias: §5.11, §5.12, §5.13, DL-106, DL-108, DL-114
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

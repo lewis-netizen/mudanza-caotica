@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.89 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.90 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -1803,7 +1803,7 @@ election_axis_unregistered · election_unratified_cited
 axis_malformed · axis_domain_thin · closure_unjustified
 meta_law_malformed · zone_malformed · zone_expired
 blocked_claim_dangling · vocab_banned_term · vocab_malformed · contract_missing
-plan_dangling · plan_uncovered_debt · table_shape · module_underived · ticket_design_prose · reseal_undeclared
+plan_dangling · plan_uncovered_debt · plan_limit_unsound · table_shape · module_underived · ticket_design_prose · reseal_undeclared
 rule_missing · rule_undeclared
 ```
 
@@ -1834,7 +1834,7 @@ La respuesta que da la literatura no es recursión infinita sino **minimizar la 
 
 | ID | Trabajo | Depende de | Salda | Estado |
 |---|---|---|---|---|
-| P1 | Recorrer la cola de refinamiento del vocabulario (§2.9) hasta que deje de exponer clases nuevas | — | Z1 · X1 | hecho (DL-083) |
+| P1 | Recorrer la cola de refinamiento del vocabulario (§2.9) hasta que deje de exponer clases nuevas | — | Z1 · X1 (acota) | hecho (DL-083) |
 | P2 | Disolver o confirmar E4–E11: aplicar el criterio de optimalidad buscando el predicado discriminante | P1 | DL-064 | hecho (DL-084) |
 | P3 | Desbloquear D9 y D10 (exige ratificar E11/E9, si sobreviven a P2) | P2 | D9 · D10 | hecho (DL-094) |
 | P4 | ~~Desbloquear D18: postulado N2 de verificabilidad~~ — no existía tal bloqueo: D18 deriva de [D17] + [MT0] | — | — | disuelto (DL-080) |
@@ -1844,21 +1844,24 @@ La respuesta que da la literatura no es recursión infinita sino **minimizar la 
 | P8 | Derivar el conjunto de sistemas de §4 en una pasada holística | P3 · P5 | DL-053 | hecho (DL-098) |
 | P9 | Re-anclar TICKETS a claims D-n | P8 | DL-061 | hecho (DL-099) |
 | P10 | QA-001: playtest que mide lo empírico (D20, D22) y verifica conformance de comportamiento M0↔M1 y ontológica M1↔M2 | P7 | D20 · X17 · Z4 · Z1 | pendiente |
-| P11 | Mecanizar la detección de X9: para un claim bloqueado, buscar si alguna combinación de premisas existentes cubriría su conclusión | P1 | X9 | hecho (DL-102) |
-| P12 | Mecanizar el triaje MT0 sobre términos flotantes (extraer definición · primitivo faltante · empírico) — el paso que aún hace el agente a mano en la metaherramienta | P1 | Z1 · X1 · X2 · X9 | hecho (DL-103) |
+| P11 | Mecanizar la detección de X9: para un claim bloqueado, buscar si alguna combinación de premisas existentes cubriría su conclusión | P1 | X9 (acota) | hecho (DL-102) |
+| P12 | Mecanizar el triaje MT0 sobre términos flotantes (extraer definición · primitivo faltante · empírico) — el paso que aún hace el agente a mano en la metaherramienta | P1 | Z1 · X1 (acota) · X2 (acota) · X9 (acota) | hecho (DL-103) |
 | P13 | Mitad de obligación de Z4: acto declarativo Resello (el delta NO deriva la obligación — DL-093; el residuo es ontológico) | — | Z4 | hecho (DL-104) |
 | P14 | Cerrar Z6: derivar el dominio de cada eje como partición demostrada, no enumerada por inspección | P2 | Z6 | hecho (DL-107) |
-| P15 | Enforcement de las clases de escape: X2 deóntica mecanizada; X8/X12/X13 re-tipados como límites (no deuda); resto ontológico (no admite regla) | P12 | X3 · X4 · X8 | hecho (DL-106) |
+| P15 | Enforcement de las clases de escape: X2 deóntica mecanizada; X8/X12/X13 re-tipados como límites (no deuda); resto ontológico (no admite regla) | P12 | X3 (acota) · X4 (acota) · X8 (acota) | hecho (DL-106) |
 | P16 | §2.2 (Test Oficial) tipado como conformance M1→M2: deja de fundar desde prosa (M4) | P1 | DL-061 | hecho (DL-097) |
 | P17 | Reconciliar los 16 diferimientos de `deferrals.txt` — vencen 2026-08-11 y romperán el build en bloque | P9 | DL-050 | hecho (DL-101) |
-| P20 | Implementación DIVERSA (DDC): NO ejecutable por el agente — una segunda implementación suya sería gemela en criterio. Reencuadrado: ejecutar `derivation.dl` en Soufflé, cuya semántica no define el agente (requiere toolchain) — cubre FIDELIDAD DE IMPLEMENTACIÓN (¿check.luau computa lo que derivation.dl declara?), NO contenido: no habría cazado X13, cuyo defecto vivía en el corpus y ambas implementaciones lo leerían igual (DL-114) | — | X12 | deuda declarada (PO 2026-07-23) |
+| P20 | Implementación DIVERSA (DDC): NO ejecutable por el agente — una segunda implementación suya sería gemela en criterio. Reencuadrado: ejecutar `derivation.dl` en Soufflé, cuya semántica no define el agente (requiere toolchain) — cubre FIDELIDAD DE IMPLEMENTACIÓN (¿check.luau computa lo que derivation.dl declara?), NO contenido: no habría cazado X13, cuyo defecto vivía en el corpus y ambas implementaciones lo leerían igual (DL-114) | — | X12 (acota) | deuda declarada (PO 2026-07-23) |
 | P21 | Clasificar cada regla como LINGÜÍSTICA (forma, decidible) u ONTOLÓGICA (contenido, aproximada), y generalizar el metamodelado estricto: toda premisa cross-nivel debe ser instanciación declarada | P12 | X14 | hecho (DL-108) |
-| P19 | Reducir la TCB (§5.13): mover parsers de confiados a comprobados con invariantes de forma | — | X12 | hecho (DL-095) |
+| P19 | Reducir la TCB (§5.13): mover parsers de confiados a comprobados con invariantes de forma | — | X12 (acota) | hecho (DL-095) |
 | P18 | Ratificar el re-tipado de Z1 (se reveló como dos capas) y si X9 merece zona propia | — | Z1 | pospuesto (PO 2026-07-23) |
+| P26 | Análogo de `Print Assumptions` (Coq/Lean): para un veredicto dado, enumerar en qué celdas ASERTADAS A MANO descansa. Hoy el aparato no puede decirlo | — | X12 (acota) | pendiente |
+| P27 | Tipar cada celda gobernada como DERIVADA o ASUMIDA (estilo GSN: Solution vs Assumption). Hoy son indistinguibles, y una celda computable escrita a mano es la peor categoría | P26 | X12 (acota) | pendiente |
+| P28 | Modalidad de los axiomas (C1a…C3): la autoró el agente en los esqueletos y es juicio sobre qué AFIRMA un axioma → ratificación del PO | — | Z1 | pendiente (PO) |
 | P22 | Declarar la CONDICIÓN DE DESCARGO de cada regla R-* (hoy están tipadas solo por aridad: 0/1/≥2 premisas; ninguna dice qué debe cumplirse para que la inferencia sea válida) | — | Z1 | hecho (DL-110) |
 | P23 | Esqueleto formal por claim (sujeto · predicado · modalidad · alcance) — el mínimo que hace COMPROBABLE un descargo sin lógica completa. Piloto sobre 3 claims antes de extender | P22 | Z1 | hecho (DL-111) |
 | P24 | Chequeo de descargo: obligación no descargada = SEÑAL de qué falta definir (el movimiento de Llano: el fallo dirige el descubrimiento) | P23 | Z1 | hecho (DL-113) |
-| P25 | Enrutar obligaciones no descargadas al triaje MT0, para que el fallo de prueba alimente la cola de refinamiento igual que un término flotante | P24 | X1 | hecho (DL-114) |
+| P25 | Enrutar obligaciones no descargadas al triaje MT0, para que el fallo de prueba alimente la cola de refinamiento igual que un término flotante | P24 | X1 (acota) | hecho (DL-114) |
 
 La columna **Salda** ancla cada paso a la deuda declarada que resuelve. `plan_uncovered_debt` verifica lo inverso y es la validación de objetividad que el plan sí admite: **toda zona abierta, toda clase de escape sin regla y todo claim bloqueado debe aparecer en algún paso**. Lo que el plan no puede probar sigue siendo su completitud frente a deuda **no declarada** — eso es X8 y no se cierra con más filas.
 
