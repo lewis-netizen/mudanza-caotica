@@ -1922,12 +1922,15 @@ if table.find(process.args, "--provenance") then
 		end
 	end
 	local function bearsNorm(m)
-		-- `prescriptivo` cuenta (DL-122): un enunciado teleológico —«los sistemas
-		-- existen SOLO PARA provocar la interacción»— fija un fin que restringe
-		-- lo que puede ser un sistema. Es fuerza normativa en indicativo, y
-		-- leerlo como descripción fue el error que el PO corrigió: se clasificó
-		-- por GRAMÁTICA donde no había marcador, y por FUERZA donde sí lo había.
-		return m == "prohibitivo" or m == "obligatorio" or m == "electivo" or m == "prescriptivo"
+		-- `constitutivo` cuenta (DL-122, taxonomía del PO). No es prescripción:
+		-- C1a no manda que los sistemas provoquen interacción — define QUÉ
+		-- CUENTA como sistema en este juego. Es la forma «X cuenta como Y en C»
+		-- de Searle, y por eso funda normatividad sin falacia naturalista: las
+		-- reglas de estatus especifican poderes y obligaciones directamente.
+		-- Las `descriptivo-*` (locativo, estructural, fenomenológico) NO fundan:
+		-- describen dónde vive el valor, qué estructura tiene la decisión, o
+		-- cómo se VIVE una restricción — ninguna dice qué debe ser el caso.
+		return m == "prohibitivo" or m == "obligatorio" or m == "electivo" or m == "constitutivo"
 	end
 	local skelFlags, skelChecked = 0, 0
 	do

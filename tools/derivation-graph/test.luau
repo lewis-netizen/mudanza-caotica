@@ -158,8 +158,8 @@ local cases = {
 		apply = function()
 			replaceOnce(
 				MASTER,
-				"| ↑ C1a | jugadores / sistemas | son el contenido; los sistemas existen SOLO PARA provocar su interacción | prescriptivo | universal |\n\n**Descargo",
-				"| ↑ C1a | jugadores / sistemas | son el contenido; los sistemas existen SOLO PARA provocar su interacción | descriptivo | universal |\n\n**Descargo"
+				"| ↑ C1a | jugadores / sistemas | qué CUENTA como sistema: solo lo que provoca su interacción | constitutivo | universal |\n\n**Descargo",
+				"| ↑ C1a | jugadores / sistemas | qué CUENTA como sistema: solo lo que provoca su interacción | descriptivo | universal |\n\n**Descargo"
 			)
 		end,
 	},

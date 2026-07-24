@@ -459,14 +459,14 @@ Esto **no** vuelve el entailment "no binarizable" (corrección de metamodelado, 
 |---|---|---|---|---|
 | D8 | regla que impide iniciar la interacción | está prohibida | prohibitivo | universal |
 | ↑ [D23] | lo que no cuenta como acoplamiento | no puede ser restricción impuesta | prohibitivo | universal |
-| ↑ C1a | jugadores / sistemas | son el contenido; los sistemas existen SOLO PARA provocar su interacción | prescriptivo | universal |
-| ↑ C3 | restricción | intrínseca se vive oportunidad, impuesta se vive cerradura | descriptivo | universal |
+| ↑ C1a | jugadores / sistemas | qué CUENTA como sistema: solo lo que provoca su interacción | constitutivo | universal |
+| ↑ C3 | restricción | intrínseca se VIVE como oportunidad, impuesta como cerradura | descriptivo-fenomenológico | universal |
 | D14 | el juego ante el fallo | no castiga | prohibitivo | universal |
-| ↑ C3 | restricción | (ídem) | descriptivo | universal |
+| ↑ C3 | restricción | (ídem) | descriptivo-fenomenológico | universal |
 | ↑ E3 | tratamiento de la derrota (A3) | `ausente` | electivo | universal |
 | D17 | el estado del juego | es legible para el jugador | obligatorio | universal |
-| ↑ C2′ | la decisión compartida | vive entre lo determinado y lo aleatorio | descriptivo | universal |
-| ↑ C1a | jugadores / sistemas | son el contenido; los sistemas existen SOLO PARA provocar su interacción | prescriptivo | universal |
+| ↑ C2′ | la decisión compartida | vive entre lo determinado y lo aleatorio | descriptivo-estructural | universal |
+| ↑ C1a | jugadores / sistemas | qué CUENTA como sistema: solo lo que provoca su interacción | constitutivo | universal |
 
 **Descargo del piloto, corrido a mano.** Tres resultados, y los tres informativos:
 
