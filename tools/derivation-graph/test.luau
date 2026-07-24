@@ -562,7 +562,7 @@ local cases = {
 		name = "plan_uncovered_debt",
 		expect = "✗ plan_uncovered_debt",
 		apply = function()
-			replaceOnce(MASTER, "| P7 | D20 · X17 · Z4 · Z1 | pendiente |", "| P7 | D20 · X17 · Z4 | pendiente |")
+			replaceOnce(MASTER, "| P7 | D20 · X17 · Z4 · Z1 | pendiente |", "| P7 | D20 · X17 · Z1 | pendiente |")
 		end,
 	},
 	{

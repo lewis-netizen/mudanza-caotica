@@ -1,6 +1,6 @@
 ﻿# AI_CONTEXT_MASTER — Mudanza Caótica
 
-**Versión:** 5.84 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
+**Versión:** 5.85 | **Plataforma:** Roblox | **Plazo:** vertical slice completo al **2026-08-11** (reloj reiniciado el 2026-07-11 — DL-024)
 
 Este documento es la **única fuente de verdad** del proyecto. Los agentes deben leerlo completo antes de responder cualquier petición. No existe documento externo que lo complemente o contradiga.
 
@@ -243,12 +243,16 @@ Cómo se deriva el diseño desde los Principios Congelados (§2.1). Es transvers
 
 La capa normativa del diseño se **autora directamente en forma** (DL-055): cada claim derivado cita una regla de este catálogo. Las reglas son **sintácticas** — su aplicabilidad se decide desde la estructura del claim (aridad y clase de las premisas), no por juicio. Un paso que no pueda expresarse con una regla del catálogo **se descompone hasta que pueda**. Añadir o cambiar una regla es un acto constitucional (validación del PO) y exige soporte en el validador (tripwire DL-052 + mutation test DL-056).
 
-| Regla | Forma | Condición sintáctica |
-|---|---|---|
-| R-POST | postulado | 0 premisas. Se ratifica, no se deriva (axiomas N0; método/arquitectura N2). |
-| R-ESP | especialización | exactamente 1 premisa (axioma o claim), sin elecciones; restringe su alcance. |
-| R-COMP | composición | ≥ 2 premisas (axiomas o claims), sin elecciones. |
-| R-ELEC | composición con elección | ≥ 2 premisas: ≥ 1 axioma/claim y ≥ 1 elección (E-n). La conclusión se marca ⚠ composite. |
+| Regla | Forma | Condición sintáctica | Condición de descargo (qué hace VÁLIDA la inferencia) |
+|---|---|---|---|
+| R-POST | postulado | 0 premisas. Se ratifica, no se deriva (axiomas N0; método/arquitectura N2). | **Ratificación registrada.** Un postulado no se prueba: se asume. Su descargo es que la asunción sea un acto declarado y atribuible, nunca un supuesto silencioso. |
+| R-ESP | especialización | exactamente 1 premisa (axioma o claim), sin elecciones; restringe su alcance. | **Sin predicado nuevo, alcance estrictamente menor.** Si la conclusión introduce un predicado ausente de la premisa, no es especialización: es un claim nuevo disfrazado (y el predicado nuevo no tiene fundamento). |
+| R-COMP | composición | ≥ 2 premisas (axiomas o claims), sin elecciones. | **Cobertura y contribución.** (a) todo elemento de la conclusión proviene de alguna premisa; (b) CADA premisa aporta — una premisa que no aporta nada que las otras no den ya vuelve decorativa la composición. |
+| R-ELEC | composición con elección | ≥ 2 premisas: ≥ 1 axioma/claim y ≥ 1 elección (E-n). La conclusión se marca ⚠ composite. | **La elección debe cargar.** Si la conclusión se sostiene igual con otro valor del eje, la elección es decorativa y el claim no es electivo: está mal tipado. |
+
+**Estado del descargo (P22, DL-110).** Estas condiciones se declaran aquí para que su incumplimiento sea NOMBRABLE; el validador hoy comprueba solo la columna sintáctica. Distinguirlas importa: la sintáctica dice si la regla *aplica*, la de descargo si la inferencia *vale*. Sin la segunda no hay fallo de prueba que minar — que es justo la señal que dirige el descubrimiento de invariantes en la literatura (Llano–Ireland–Pease: el análisis de proof-failure guía qué conjeturar).
+
+**Resultado negativo medido, no supuesto (DL-110).** Se intentó descargar la contribución de R-COMP por vía léxica, dos veces: (1) sobre el vocabulario controlado → 20 flags, dominados por su ~31% de cobertura; (2) sobre palabras de contenido con raíz de 6 bytes → 12 flags, dominados por morfología irregular (`impone`/`impuesta` en D8←D23) y por axiomas que aportan FUNDAMENTO sin compartir superficie (C1b en D1, D2, D5). **La contribución no es descargable léxicamente**: medir superficie donde el aporte es profundo es el error que Maiden–Sutcliffe documentan como propio del novato. El detector se retiró en vez de shipear ruido. El descargo exige el esqueleto formal de P23.
 
 **Registro de Ejes (Z2, DL-064).** Un eje es un **tipo**: un nombre y el **dominio** de valores que admite. Sin dominio enumerado, "el valor elegido pertenece a su eje" no es comprobable, y "¿es el mejor valor?" no es una pregunta respondible — de ahí que el registro de ejes preceda a cualquier juicio de optimalidad. Un eje con un solo valor no es un eje: es una consecuencia disfrazada de elección (`axis_domain_thin`).
 
@@ -1825,6 +1829,10 @@ La respuesta que da la literatura no es recursión infinita sino **minimizar la 
 | P21 | Clasificar cada regla como LINGÜÍSTICA (forma, decidible) u ONTOLÓGICA (contenido, aproximada), y generalizar el metamodelado estricto: toda premisa cross-nivel debe ser instanciación declarada | P12 | X14 | hecho (DL-108) |
 | P19 | Reducir la TCB (§5.13): mover parsers de confiados a comprobados con invariantes de forma | — | X12 | hecho (DL-095) |
 | P18 | Ratificar el re-tipado de Z1 (se reveló como dos capas) y si X9 merece zona propia | — | Z1 | pospuesto (PO 2026-07-23) |
+| P22 | Declarar la CONDICIÓN DE DESCARGO de cada regla R-* (hoy están tipadas solo por aridad: 0/1/≥2 premisas; ninguna dice qué debe cumplirse para que la inferencia sea válida) | — | Z1 | hecho (DL-110) |
+| P23 | Esqueleto formal por claim (sujeto · predicado · modalidad · alcance) — el mínimo que hace COMPROBABLE un descargo sin lógica completa. Piloto sobre 3 claims antes de extender | P22 | Z1 | pendiente |
+| P24 | Chequeo de descargo: obligación no descargada = SEÑAL de qué falta definir (el movimiento de Llano: el fallo dirige el descubrimiento) | P23 | Z1 | pendiente |
+| P25 | Enrutar obligaciones no descargadas al triaje MT0, para que el fallo de prueba alimente la cola de refinamiento igual que un término flotante | P24 | X1 | pendiente |
 
 La columna **Salda** ancla cada paso a la deuda declarada que resuelve. `plan_uncovered_debt` verifica lo inverso y es la validación de objetividad que el plan sí admite: **toda zona abierta, toda clase de escape sin regla y todo claim bloqueado debe aparecer en algún paso**. Lo que el plan no puede probar sigue siendo su completitud frente a deuda **no declarada** — eso es X8 y no se cierra con más filas.
 

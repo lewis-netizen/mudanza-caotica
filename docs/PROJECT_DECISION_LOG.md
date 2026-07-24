@@ -5734,4 +5734,78 @@ Libre:       Armonizar hook local con CI (misma config) → candidato a ticket.
 Referencias: §5.10, DL-108
 ```
 
+### DL-110
+
+```
+ID:          DL-110
+Fecha:       2026-07-24
+Domain:      BOTH
+Tipo:        PROPOSAL
+Estado:      DECISION
+Contexto:    El PO aportó literatura sobre heurísticas de descubrimiento de
+             invariantes (Llano–Ireland–Pease; Broy; Arora–Sabetzadeh–Briand;
+             Abbott; Daikon; DbA/CBR/schema-driven) y eligió la vía de
+             OBLIGACIONES DE PRUEBA: derivaciones que se prueban y cuyo fallo
+             dirige el descubrimiento. Aclaró el encuadre: se mecaniza lo
+             mecanizable; el techo de la capa ontológica es donde entra su
+             juicio, como PROPONEDOR o RATIFICADOR (patrón ya usado en la
+             reducción de la TCB).
+Contenido:   DIAGNÓSTICO: no hay señal de proof-failure que minar porque las
+             reglas R-* están tipadas SOLO POR ARIDAD (0/1/≥2 premisas).
+             Ninguna declara qué debe cumplirse para que la inferencia VALGA.
+             La sintáctica dice si la regla APLICA; faltaba la de descargo,
+             que dice si la inferencia VALE.
+             P22: declaradas las cuatro condiciones de descargo (§2.1):
+             · R-POST → ratificación registrada (un postulado no se prueba;
+               su descargo es que la asunción sea acto declarado).
+             · R-ESP  → sin predicado nuevo, alcance estrictamente menor.
+             · R-COMP → cobertura Y contribución (cada premisa aporta).
+             · R-ELEC → la elección debe CARGAR (si la conclusión se sostiene
+               con otro valor del eje, el claim está mal tipado).
+             RESULTADO NEGATIVO MEDIDO, no supuesto: se intentó descargar la
+             contribución de R-COMP por vía léxica DOS veces.
+             (1) sobre vocabulario controlado → 20 flags, dominados por su
+                 ~31% de cobertura: medía el vocabulario, no la ociosidad.
+             (2) sobre palabras de contenido (raíz 6 bytes) → 12 flags,
+                 dominados por morfología irregular (impone/impuesta, D8←D23)
+                 y por AXIOMAS que aportan fundamento sin compartir
+                 superficie (C1b en D1, D2, D5).
+             La contribución NO es descargable léxicamente. Es exactamente el
+             error que Maiden–Sutcliffe documentan como del novato: enfocarse
+             en propiedades de superficie donde el aporte es profundo. El
+             detector se RETIRÓ en vez de shipear 12 falsos positivos.
+             DATO QUE REORIENTA EL PROGRAMA (Arora et al. 2019): los modelos
+             de dominio detectan lo AUSENTE con sensibilidad >4× la de lo
+             SUB-ESPECIFICADO. Mapea exacto sobre los cubos del triaje
+             (PRIMITIVO? vs REDUCIBLE) y explica el patrón de la sesión: los
+             defectos que cazó el PO (D11 con el anti-poder inline, §2.2 mal
+             tipada, GAM-005 derogado, capacidad≈demanda) son TODOS
+             sub-especificación, ninguno ausencia. No fue azar: es asimetría
+             estructural medida.
+             PLAN: P22 (descargo declarado) → P23 (esqueleto formal por claim:
+             sujeto·predicado·modalidad·alcance, piloto sobre 3 antes de
+             extender) → P24 (chequeo de descargo: obligación no descargada =
+             señal) → P25 (enrutar al triaje MT0).
+Hipótesis:   Declarar la condición de descargo hace NOMBRABLE su
+             incumplimiento; sin ella no hay fallo que minar. El esqueleto
+             formal mínimo (P23) es lo que la vuelve comprobable sin exigir
+             lógica completa.
+Razón:       CONTINGENCY P5 — el PO eligió la vía de obligaciones de prueba y
+             pidió diseñar el plan y seguirlo (2026-07-24).
+Impacto:     §2.1 gana la columna de descargo + el resultado negativo; plan
+             gana P22–P25; P22 hecho. check 46 reglas, test 61/61. Header
+             v5.85.
+             NO CIERRA: el descargo está DECLARADO, no comprobado. Comprobarlo
+             exige P23. Y el descargo de R-COMP quedó demostrado NO
+             mecanizable por superficie — si P23 no lo vuelve comprobable,
+             es techo, y ahí entra el PO (proponedor/ratificador).
+Ejecución:   CONFIRM
+Costo:       C3
+Pipeline:    P5
+Ticket:      —
+Modifica:    §2.1
+Libre:       Qué 3 claims pilotea P23 → se propondrá con el piloto.
+Referencias: §2.1, §2.10, §5.11, DL-055, DL-075, DL-103
+```
+
 <!-- Entradas rechazadas por SCRATCHPAD_INTAKE. No eliminar hasta revisión del PO. -->

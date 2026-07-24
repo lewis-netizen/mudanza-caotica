@@ -1809,6 +1809,7 @@ if table.find(process.args, "--provenance") then
 		print("\n  Auditoría deóntica: ninguna prohibición desde solo premisas descriptivas (X2 limpio).")
 	end
 
+
 	-- COLA DE REFINAMIENTO (DL-078). El movimiento de CEGAR: la brecha entre
 	-- lo modelado y lo real dirige qué definir después. El orden es por
 	-- frecuencia — el término más usado gana más cobertura al definirse, que
