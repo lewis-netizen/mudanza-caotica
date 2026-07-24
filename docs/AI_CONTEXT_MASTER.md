@@ -453,6 +453,14 @@ Esto **no** vuelve el entailment "no binarizable" (corrección de metamodelado, 
 
 **Esta tabla es la capa normativa de §3.** Los claims se autoran en forma (M4): cada uno cita una regla del catálogo §2.7 sobre premisas que resuelven a axiomas (`C1a`…), elecciones (`E1`…) o claims (`[D-n]`, `[Nombre]` de §2.1). Las subsecciones §3.1–§3.9 son **comentario no normativo**: explican y ejemplifican estos claims, no fundan nada. Verificado por las mismas reglas F8 que §2.1 (`claim_*`) más totalidad (`unclaimed_section`: toda subsección de §3 tiene ≥1 claim o marcador legítimo).
 
+**Regla de tipado por defecto (PO, 2026-07-24 — DL-123).** *Un enunciado cuya forma lingüística no exprese explícitamente una modalidad constitutiva o normativa se clasifica **provisionalmente** como descriptivo, salvo que exista una regla de derivación que justifique otra modalidad.*
+
+No dice que lo no marcado **sea** descriptivo: dice que el sistema lo **trata** como descriptivo **hasta que haya evidencia en contrario**. Es un default **derrotable**, no una aserción — y su condición de derrota ya está mecanizada: **el chequeo de descargo ES el detector de derrota.** Si un claim provisionalmente descriptivo aparece como premisa de un deber que no se sostiene sin él, la obligación no descarga, y ese fallo es la evidencia que exige re-tipar. El default no esconde el problema: lo hace aflorar donde importa.
+
+**La modalidad viene del predicado principal**, nunca de una expresión subordinada o citada. «La calidad del loop es la frecuencia de momentos *que cuentan como* contenido» **no es** constitutivo: lo constitutivo está siendo **referenciado**, no enunciado.
+
+**Justificación ≠ modalidad.** Son preguntas distintas: de qué se deriva un claim, y qué TIPO de enunciado es. Un claim perfectamente justificado puede seguir siendo descriptivo — que D17 descargue desde C1a no lo vuelve obligatorio.
+
 **Esqueletos formales — PILOTO (P23, DL-111).** El descargo de §2.1 no es comprobable sobre prosa: hace falta el mínimo de estructura que lo vuelva decidible. El esqueleto no formaliza el claim entero (no es lógica completa) — extrae las cuatro coordenadas de las que dependen las condiciones de descargo. Piloto sobre 3 claims, uno por regla, elegidos por poner a prueba justo donde la vía léxica falló.
 
 | Claim | Sujeto | Predicado | Modalidad | Alcance |

@@ -6632,7 +6632,11 @@ Contenido:   Modo `--modality`: deriva la modalidad de cada claim de su FORMA y
              · prohibitivo: D8, D11, D12, D13, D14, D15, D16, D23
              · constitutivo: D2, D4     · obligatorio: D24
              · descriptivo-locativo: D1
-             INDETERMINADOS (12): D3, D5, D6, D7, D9, D10, D17, D18, D19, D20,
+             REPARTO FINAL: 12 derivados por forma; 6 provisionales por la
+             regla de tipado por defecto (D3, D5, D6, D7, D9, D10); 6 en
+             revisión del PO (D17-D22).
+             INDETERMINADOS antes de la regla: D3, D5, D6, D7, D9, D10, D17,
+             D18, D19, D20,
              D21, D22. Bajo RFC 2119 la AUSENCIA de marcador significa
              «descriptivo», pero ADOPTAR esa convención es acto del PO — se
              listan, no se asumen. La diferencia con los axiomas es real: los

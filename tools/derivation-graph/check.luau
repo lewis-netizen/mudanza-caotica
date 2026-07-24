@@ -2267,10 +2267,26 @@ if table.find(process.args, "--modality") then
 			table.insert(undetermined, id)
 		end
 	end
-	print(string.format("\n  DERIVADOS por forma: %d de %d.", determined, #ids))
-	print(string.format("  INDETERMINADOS (%d): %s", #undetermined, table.concat(undetermined, " · ")))
+	-- Regla de tipado por DEFECTO (PO, DL-123): lo no marcado se trata
+	-- PROVISIONALMENTE como descriptivo — no se afirma que lo sea. El default
+	-- es DERROTABLE y su condición de derrota ya está mecanizada: si un claim
+	-- así aparece como premisa de un deber que no se sostiene sin él, el
+	-- descargo falla, y ese fallo es la evidencia que exige re-tiparlo.
+	local UNDER_REVIEW = { D17 = true, D18 = true, D19 = true, D20 = true, D21 = true, D22 = true }
+	local prov, review = {}, {}
+	for _, id in ipairs(undetermined) do
+		if UNDER_REVIEW[id] then
+			table.insert(review, id)
+		else
+			table.insert(prov, id)
+			print(string.format("  %-4s descriptivo (por defecto, provisional)", id))
+		end
+	end
+	print(string.format("\n  DERIVADOS por forma:        %d de %d.", determined, #ids))
+	print(string.format("  PROVISIONALES por defecto:  %d — %s", #prov, table.concat(prov, " · ")))
+	print(string.format("  EN REVISIÓN DEL PO:         %d — %s", #review, table.concat(review, " · ")))
 	print(
-		"  Ninguna forma los determina. Bajo RFC 2119 la AUSENCIA de marcador\n  significa «descriptivo» — pero adoptar esa convención es acto del PO, no\n  inferencia del agente. Se listan, no se asumen."
+		"\n  El default es DERROTABLE, no una aserción: el sistema los TRATA como\n  descriptivos hasta que haya evidencia en contrario. El chequeo de descargo\n  es el detector de derrota — si uno funda un deber que no se sostiene sin él,\n  la obligación no descarga y ese fallo exige re-tiparlo."
 	)
 	process.exit(0)
 end
